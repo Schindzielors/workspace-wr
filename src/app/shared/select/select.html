@@ -11,7 +11,7 @@
     <span class="select__value" [class.select__value--placeholder]="!selecionado()">
       {{ selecionado()?.label ?? placeholder() }}
     </span>
-    <app-icon [name]="aberto() ? 'caret-up' : 'caret-down'" [size]="16" />
+    <app-icon [name]="aberto() ? 'keyboard_arrow_up' : 'keyboard_arrow_down'" [size]="16" />
   </button>
 
   @if (aberto()) {

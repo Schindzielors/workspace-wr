@@ -45,13 +45,13 @@
                 <div class="nav-item">
                   <span class="nav-item__handle" cdkDragHandle
                     title="Arraste para reordenar" aria-label="Arraste para reordenar">
-                    <app-icon name="list" [size]="20" />
+                    <app-icon name="drag_indicator" [size]="20" />
                   </span>
                   <button type="button" class="nav-item__open" [title]="favorito.titulo"
                     (click)="abrirFavorito(favorito)">
                     <span class="nav-item__content">
                       <span class="nav-item__path">
-                        <app-icon name="folder-open" [size]="16" />
+                        <app-icon name="folder_open" [size]="16" />
                         <span>{{ favorito.categoria }}</span>
                         @if (favorito.subcategoria) {
                           <span class="nav-item__separator">/</span>
@@ -132,7 +132,7 @@
 
     <!-- Painéis -->
     <app-home-section
-      icon="grid-nine"
+      icon="apps"
       titulo="Painéis"
       descricao="Tenha um acesso rápido aos seus painéis favoritos que mais utiliza no dia a dia."
       [total]="paineis()?.length ?? null"
@@ -148,7 +148,7 @@
               <li>
                 <button type="button" class="nav-item nav-item--painel" [title]="painel.titulo"
                   [disabled]="!podeAbrirPainel(painel)" (click)="abrirPainel(painel)">
-                  <app-icon class="nav-item__handle" name="list" [size]="20" />
+                  <app-icon class="nav-item__handle" name="drag_indicator" [size]="20" />
                   <span class="nav-item__title">{{ painel.titulo }}</span>
                 </button>
               </li>
@@ -157,7 +157,7 @@
         } @else {
           <!-- Texto do Figma "Home - Sem painel favoritado" -->
           <div class="empty">
-            <span class="empty__icon"><app-icon name="grid-nine" [size]="20" /></span>
+            <span class="empty__icon"><app-icon name="apps" [size]="20" /></span>
             <p class="empty__title">Nenhum Painel criado</p>
             <p class="empty__text">Solicite a criação de um painel para agilizar o seu dia a dia.</p>
           </div>

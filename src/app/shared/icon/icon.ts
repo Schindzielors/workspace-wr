@@ -1,62 +1,38 @@
-import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input } from '@angular/core';
 
 /**
- * Ícones da biblioteca Phosphor (peso "regular"), a mesma usada no Figma.
+ * Nome de um ícone do Google Material Symbols (estilo "Outlined"), a família
+ * de ícones do Angular Material. Lista completa: https://fonts.google.com/icons
  *
- * Os SVGs ficam em `public/icons` (licença MIT da Phosphor ao lado). Para
- * adicionar um ícone, copie o SVG e inclua o nome no tipo abaixo:
- *   cp node_modules/@phosphor-icons/core/assets/regular/<nome>.svg public/icons/
- * Ícones preenchidos vêm da pasta `fill` (ex.: star-fill.svg).
- *
- * O ícone é aplicado como máscara CSS, então herda a cor do texto
- * (`currentColor`) e acompanha estados como ativo e hover.
+ * Use o nome em snake_case, como aparece no site (ex.: "home", "settings",
+ * "local_shipping"). A fonte vem do pacote `material-symbols` (servida pelo
+ * próprio Workspace, sem depender do Google Fonts), então qualquer ícone da
+ * lista funciona sem copiar arquivo.
  */
-export type IconName =
-  | 'arrow-elbow-down-left'
-  | 'arrows-down-up'
-  | 'bell'
-  | 'camera'
-  | 'caret-double-left'
-  | 'caret-double-right'
-  | 'caret-down'
-  | 'caret-up'
-  | 'caret-up-down'
-  | 'check'
-  | 'copy'
-  | 'eye'
-  | 'eye-slash'
-  | 'folder-open'
-  | 'gas-pump'
-  | 'gear'
-  | 'grid-nine'
-  | 'house'
-  | 'list'
-  | 'magnifying-glass'
-  | 'map-trifold'
-  | 'password'
-  | 'question'
-  | 'sign-out'
-  | 'squares-four'
-  | 'star'
-  | 'star-fill'
-  | 'truck'
-  | 'usb'
-  | 'x';
+export type IconName = string;
 
+/**
+ * Ícone do Material Symbols (ligadura da fonte variável).
+ *
+ * - herda a cor do texto (`currentColor`) e acompanha estados como ativo e hover;
+ * - `size` em px (padrão 20);
+ * - `preenchido` usa a versão cheia do ícone (ex.: estrela de favorito marcada).
+ */
 @Component({
   selector: 'app-icon',
-  template: '',
+  template: '{{ name() }}',
   styleUrl: './icon.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
+    class: 'material-symbols-outlined',
     'aria-hidden': 'true',
-    '[style.--icon-url]': 'url()',
-    '[style.--icon-size.px]': 'size()'
+    translate: 'no',
+    '[style.--icon-size.px]': 'size()',
+    '[style.--icon-fill]': 'preenchido() ? 1 : 0'
   }
 })
 export class Icon {
   readonly name = input.required<IconName>();
   readonly size = input(20);
-
-  protected readonly url = computed(() => `url("icons/${this.name()}.svg")`);
+  readonly preenchido = input(false);
 }

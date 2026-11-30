@@ -25,19 +25,19 @@ const PALAVRAS = [
 const SLIDES: Slide[] = [
   {
     destaque: 2,
-    icone: 'folder-open',
+    icone: 'folder_open',
     titulo: 'Gestão centralizada',
     texto: 'Reúna seus processos logísticos em uma única plataforma e facilite o acesso às informações do dia a dia.'
   },
   {
     destaque: 3,
-    icone: 'gas-pump',
+    icone: 'local_gas_station',
     titulo: 'Operação sob controle',
     texto: 'Acompanhe entregas, frota e abastecimento com informações sempre atualizadas.'
   },
   {
     destaque: 4,
-    icone: 'map-trifold',
+    icone: 'map',
     titulo: 'Tudo em um só lugar',
     texto: 'Acesse os sistemas da Datapar com um único login e trabalhe com várias telas abertas.'
   }

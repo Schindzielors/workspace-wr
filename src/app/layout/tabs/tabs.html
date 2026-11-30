@@ -29,7 +29,7 @@
     [title]="podeAbrirUniao() ? 'Unir guias (tela dividida)' : 'Abra pelo menos 2 guias para unir'"
     [attr.aria-label]="uniaoAberta() ? 'Fechar união de guias' : 'Unir guias'"
     (click)="alternarUniao()">
-    <app-icon [name]="uniaoAberta() ? 'x' : 'copy'" [size]="16" />
+    <app-icon [name]="uniaoAberta() ? 'close' : 'content_copy'" [size]="16" />
   </button>
 </div>
 

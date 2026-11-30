@@ -10,7 +10,7 @@
           <span class="header__company-branch">{{ visaoService.rotulo()?.subtitulo ?? 'Datapar' }}</span>
         </span>
       </span>
-      <app-icon class="header__company-caret" name="caret-up-down" [size]="20" />
+      <app-icon class="header__company-caret" name="unfold_more" [size]="20" />
     </button>
 
     <div class="header__container">
@@ -24,7 +24,7 @@
       <div class="header__user-area">
         <button type="button" class="header__apps" title="Aplicações (em desenvolvimento)"
           aria-label="Aplicações (em desenvolvimento)" disabled>
-          <app-icon name="squares-four" [size]="20" />
+          <app-icon name="grid_view" [size]="20" />
         </button>
 
         <!-- Menu do usuário: Configurações, Notificações, Ajuda, Sair. -->
@@ -37,7 +37,7 @@
             <strong class="header__user-name">{{ usuarioService.primeiroNome() || 'Usuário' }}</strong>
             <span class="header__user-role">{{ usuarioService.perfil()?.cargo ?? '' }}</span>
           </span>
-          <app-icon class="header__user-caret" name="caret-down" [size]="16" />
+          <app-icon class="header__user-caret" name="keyboard_arrow_down" [size]="16" />
         </button>
       </div>
     </div>
@@ -47,7 +47,7 @@
       [attr.aria-expanded]="paletteOpen()" aria-keyshortcuts="Control+K Meta+K"
       title="Buscar (Ctrl+K)" (click)="openPalette()">
       <span class="header__search-placeholder">Telas, sistemas e comandos...</span>
-      <app-icon name="magnifying-glass" [size]="20" />
+      <app-icon name="search" [size]="20" />
     </button>
   </header>
 
@@ -67,7 +67,7 @@
       @if (menuCollapsed()) {
         <aside class="menu-collapsed" aria-label="Menu recolhido">
         <button type="button" class="menu-expand" (click)="toggleMenu()" title="Exibir menu" aria-label="Exibir menu">
-          <app-icon name="caret-double-right" [size]="16" />
+          <app-icon name="keyboard_double_arrow_right" [size]="16" />
         </button>
       </aside>
       }

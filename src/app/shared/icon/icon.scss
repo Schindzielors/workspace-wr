@@ -1,9 +1,20 @@
 :host {
-  display: inline-block;
+  display: inline-flex;
   flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
   width: var(--icon-size, 20px);
   height: var(--icon-size, 20px);
-  background-color: currentColor;
-  -webkit-mask: var(--icon-url) center / contain no-repeat;
-  mask: var(--icon-url) center / contain no-repeat;
+  overflow: hidden;
+  font-size: var(--icon-size, 20px);
+  line-height: 1;
+  user-select: none;
+
+  // Fonte variável: FILL (contorno/cheio), peso, grade e tamanho ótico.
+  // O tamanho ótico vai de 20 a 48: abaixo de 20 usa o desenho de 20.
+  font-variation-settings:
+    'FILL' var(--icon-fill, 0),
+    'wght' 400,
+    'GRAD' 0,
+    'opsz' 20;
 }

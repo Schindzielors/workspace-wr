@@ -9,7 +9,7 @@
       aria-expanded="true" aria-controls="busca-resultados"
       [attr.aria-activedescendant]="idAtivo()"
       [value]="termo()" (input)="atualizarTermo($event)" />
-    <app-icon name="magnifying-glass" [size]="18" />
+    <app-icon name="search" [size]="18" />
   </label>
 
   <!-- Filtros -->
@@ -65,10 +65,10 @@
   <!-- Atalhos -->
   <footer class="palette__footer" aria-hidden="true">
     <span class="palette__hint">
-      <kbd><app-icon name="arrows-down-up" [size]="14" /></kbd> Navegação
+      <kbd><app-icon name="swap_vert" [size]="14" /></kbd> Navegação
     </span>
     <span class="palette__hint">
-      <kbd><app-icon name="arrow-elbow-down-left" [size]="14" /></kbd> Abrir
+      <kbd><app-icon name="keyboard_return" [size]="14" /></kbd> Abrir
     </span>
     <span class="palette__hint">
       Fechar <kbd>esc</kbd>
