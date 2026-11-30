@@ -89,7 +89,7 @@ export class CommandPalette {
     })),
     { filtro: 'favoritos', rotulo: 'Favoritos', icon: 'star' },
     { filtro: 'conectores', rotulo: 'Conectores', icon: 'usb' },
-    { filtro: 'paineis', rotulo: 'Painéis', icon: 'grid-nine' }
+    { filtro: 'paineis', rotulo: 'Painéis', icon: 'apps' }
   ]);
 
   /** Todos os itens pesquisáveis, montados a partir dos dados já carregados. */
@@ -292,7 +292,7 @@ export class CommandPalette {
     return this.paineis().map(painel => ({
       chave: `painel-${painel.id}`,
       titulo: painel.titulo,
-      icon: 'grid-nine',
+      icon: 'apps',
       grupo: 'Painéis',
       filtro: 'paineis',
       acao: this.acaoTela(`painel-${painel.id}`, painel.titulo, painel.sistema, painel.rota)

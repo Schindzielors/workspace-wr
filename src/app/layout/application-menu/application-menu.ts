@@ -81,7 +81,7 @@ export class ApplicationMenu {
   @Input() application?: WorkspaceApplication;
 
   get applicationIconName(): IconName {
-    return this.application ? applicationIcon(this.application) : 'squares-four';
+    return this.application ? applicationIcon(this.application) : 'grid_view';
   }
 
   toggleSystemSection(): void {

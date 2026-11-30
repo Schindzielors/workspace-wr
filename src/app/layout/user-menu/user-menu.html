@@ -13,17 +13,17 @@
 
   <div class="user-menu__items">
     <button type="button" class="user-menu__item" role="menuitem" (click)="escolhido.emit('configuracoes')">
-      <app-icon name="gear" [size]="16" /> Configurações
+      <app-icon name="settings" [size]="16" /> Configurações
     </button>
     <button type="button" class="user-menu__item" role="menuitem" (click)="escolhido.emit('notificacoes')">
-      <app-icon name="bell" [size]="16" /> Notificações
+      <app-icon name="notifications" [size]="16" /> Notificações
     </button>
     <button type="button" class="user-menu__item" role="menuitem" disabled title="Ajuda (em desenvolvimento)">
-      <app-icon name="question" [size]="16" /> Ajuda
+      <app-icon name="help" [size]="16" /> Ajuda
     </button>
     <button type="button" class="user-menu__item user-menu__item--danger" role="menuitem"
       (click)="sair.emit()">
-      <app-icon name="sign-out" [size]="16" /> Sair
+      <app-icon name="logout" [size]="16" /> Sair
     </button>
   </div>
 </div>

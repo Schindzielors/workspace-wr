@@ -31,7 +31,7 @@
                 <button type="button" class="campo__olho" (click)="mostrarSenha.set(!mostrarSenha())"
                   [attr.aria-label]="mostrarSenha() ? 'Ocultar senha' : 'Mostrar senha'"
                   [attr.aria-pressed]="mostrarSenha()">
-                  <app-icon [name]="mostrarSenha() ? 'eye-slash' : 'eye'" [size]="16" />
+                  <app-icon [name]="mostrarSenha() ? 'visibility_off' : 'visibility'" [size]="16" />
                 </button>
               </div>
               <button type="button" class="form__link" (click)="redefinirAberto.set(true)">
@@ -72,7 +72,7 @@
                 <button type="button" class="campo__olho" (click)="mostrarNovaSenha.set(!mostrarNovaSenha())"
                   [attr.aria-label]="mostrarNovaSenha() ? 'Ocultar senha' : 'Mostrar senha'"
                   [attr.aria-pressed]="mostrarNovaSenha()">
-                  <app-icon [name]="mostrarNovaSenha() ? 'eye-slash' : 'eye'" [size]="16" />
+                  <app-icon [name]="mostrarNovaSenha() ? 'visibility_off' : 'visibility'" [size]="16" />
                 </button>
               </div>
             </div>
@@ -87,7 +87,7 @@
                 <button type="button" class="campo__olho" (click)="mostrarConfirmacao.set(!mostrarConfirmacao())"
                   [attr.aria-label]="mostrarConfirmacao() ? 'Ocultar senha' : 'Mostrar senha'"
                   [attr.aria-pressed]="mostrarConfirmacao()">
-                  <app-icon [name]="mostrarConfirmacao() ? 'eye-slash' : 'eye'" [size]="16" />
+                  <app-icon [name]="mostrarConfirmacao() ? 'visibility_off' : 'visibility'" [size]="16" />
                 </button>
               </div>
             </div>
@@ -99,7 +99,7 @@
                   <li class="criterio"
                     [class.criterio--ok]="avaliandoSenha() && criterio.ok"
                     [class.criterio--falha]="avaliandoSenha() && !criterio.ok">
-                    <app-icon [name]="avaliandoSenha() && !criterio.ok ? 'x' : 'check'" [size]="14" />
+                    <app-icon [name]="avaliandoSenha() && !criterio.ok ? 'close' : 'check'" [size]="14" />
                     {{ criterio.texto }}
                     <span class="visualmente-oculto">
                       {{ !avaliandoSenha() ? '' : criterio.ok ? '(atendido)' : '(não atendido)' }}

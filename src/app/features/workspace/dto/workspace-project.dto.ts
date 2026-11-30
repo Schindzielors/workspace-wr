@@ -18,7 +18,7 @@ export interface WorkspaceProjectDto {
    */
   urlPortal?: string | null;
 
-  /** Ícone da aplicação na navegação (ex.: "map", "truck"). */
+  /** Ícone da aplicação na navegação: nome do Material Symbols (ex.: "map", "local_shipping"). */
   icon?: string | null;
 
   /**

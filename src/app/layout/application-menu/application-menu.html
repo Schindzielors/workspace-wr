@@ -10,11 +10,11 @@
         <label class="sidebar__search">
           <input type="search" aria-label="Pesquisar menus" placeholder="Pesquisar"
             [value]="searchTerm()" (input)="updateSearch($event)" />
-          <app-icon name="magnifying-glass" [size]="18" />
+          <app-icon name="search" [size]="18" />
         </label>
         <button type="button" class="sidebar__collapse" (click)="collapseRequested.emit()"
           title="Ocultar menu" aria-label="Ocultar menu">
-          <app-icon name="caret-double-left" [size]="16" />
+          <app-icon name="keyboard_double_arrow_left" [size]="16" />
         </button>
       </div>
 
@@ -25,7 +25,7 @@
             <button type="button" class="sidebar__section-title"
               [attr.aria-expanded]="favoritesSectionOpen()" (click)="toggleFavoritesSection()">
               <span>Favoritos</span>
-              <app-icon [name]="favoritesSectionOpen() ? 'caret-up' : 'caret-down'" [size]="14" />
+              <app-icon [name]="favoritesSectionOpen() ? 'keyboard_arrow_up' : 'keyboard_arrow_down'" [size]="14" />
             </button>
 
             @if (favoritesSectionOpen()) {
@@ -58,7 +58,7 @@
         <button type="button" class="sidebar__section-title"
           [attr.aria-expanded]="systemSectionOpen()" (click)="toggleSystemSection()">
           <span>Sistema</span>
-          <app-icon [name]="systemSectionOpen() ? 'caret-up' : 'caret-down'" [size]="14" />
+          <app-icon [name]="systemSectionOpen() ? 'keyboard_arrow_up' : 'keyboard_arrow_down'" [size]="14" />
         </button>
 
         @if (systemSectionOpen()) {
@@ -86,9 +86,9 @@
         [attr.aria-expanded]="isOpen(item)"
         [title]="item.title"
         (click)="toggleItem(item)">
-        <app-icon class="menu-item__folder-icon" name="folder-open" [size]="18" />
+        <app-icon class="menu-item__folder-icon" name="folder_open" [size]="18" />
         <span class="menu-item__title">{{ item.title }}</span>
-        <app-icon class="menu-item__caret" [name]="isOpen(item) ? 'caret-up' : 'caret-down'" [size]="14" />
+        <app-icon class="menu-item__caret" [name]="isOpen(item) ? 'keyboard_arrow_up' : 'keyboard_arrow_down'" [size]="14" />
       </button>
 
       @if (isOpen(item)) {
@@ -117,7 +117,7 @@
             [attr.aria-label]="(isFavorito(item) ? 'Remover dos favoritos: ' : 'Favoritar: ') + item.title"
             [title]="isFavorito(item) ? 'Remover dos favoritos' : 'Favoritar'"
             (click)="toggleFavorito($event, item)">
-            <app-icon [name]="isFavorito(item) ? 'star-fill' : 'star'" [size]="14" />
+            <app-icon name="star" [preenchido]="isFavorito(item)" [size]="14" />
           </button>
         }
       </div>
