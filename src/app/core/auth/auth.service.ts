@@ -18,13 +18,26 @@ const CHAVE_TOKEN = 'workspace.auth.token';
 /** Chave usada para avisar outras abas do navegador sobre o logout. */
 const CANAL_LOGOUT = 'workspace.logout';
 
+/** Canal entre as abas do Workspace para compartilhar a sessão (BroadcastChannel). */
+const CANAL_SESSAO = 'workspace.sessao';
+
+/** Quanto a aba nova espera as outras responderem com o token. */
+const ESPERA_SESSAO_MS = 300;
+
+type MensagemSessao =
+  | { tipo: 'pedir-token' }
+  | { tipo: 'token'; token: string };
+
 /**
  * Sessão do usuário:
  *
  * - Login pelo `POST /api/WorkspaceLogin`, que devolve o JWT (mesmo token
  *   do TokenController, válido para toda a API).
- * - O token fica no `sessionStorage`: o F5 não desloga, cada aba do
- *   navegador tem a sua sessão e fechar a aba encerra a sessão.
+ * - O token fica no `sessionStorage`: o F5 não desloga e fechar todas as
+ *   abas do Workspace encerra a sessão.
+ * - Uma aba nova pede o token às abas já abertas (BroadcastChannel), então
+ *   abrir o Workspace em outra guia não pede login de novo. Um login feito
+ *   numa aba também entra nas abas que estavam na tela de login.
  * - Vai em `Authorization: Bearer` (interceptor). Sem cookie, então o CORS
  *   "CorsWithoutCredentials" da API já atende.
  * - Quando o token vence (`exp` do JWT) ou a API responde 401, a sessão
@@ -42,6 +55,11 @@ export class AuthService {
 
   readonly estado = computed<AuthEstado>(() => this._accessToken() ? 'autenticado' : 'anonimo');
 
+  private readonly canal = criarCanal();
+
+  /** Enquanto `restaurar()` espera as outras abas, as respostas vão só para ele. */
+  private restaurando = false;
+
   constructor() {
     // Logout em outra aba: esta aba volta para o login também.
     window.addEventListener('storage', evento => {
@@ -49,6 +67,8 @@ export class AuthService {
         this.encerrarLocalmente();
       }
     });
+
+    this.canal?.addEventListener('message', evento => this.aoReceberDoCanal(evento.data as MensagemSessao));
   }
 
   /** Token atual (usado pelo interceptor). */
@@ -67,17 +87,27 @@ export class AuthService {
     return url.startsWith(this.urlLogin);
   }
 
-  /** Antes do app iniciar: recupera o token salvo, se ainda for válido. */
-  restaurar(): Promise<void> {
+  /**
+   * Antes do app iniciar: recupera o token salvo na aba, se ainda for válido.
+   * Sem token (aba nova), pede às outras abas do Workspace.
+   */
+  async restaurar(): Promise<void> {
     const token = lerToken();
 
     if (token && segundosRestantes(token) > 0) {
       this.iniciarSessao(token);
-    } else {
-      removerToken();
+      return;
     }
 
-    return Promise.resolve();
+    removerToken();
+
+    this.restaurando = true;
+    const tokenDeOutraAba = await this.pedirTokenAsOutrasAbas();
+    this.restaurando = false;
+
+    if (tokenDeOutraAba) {
+      this.iniciarSessao(tokenDeOutraAba);
+    }
   }
 
   /** POST /api/WorkspaceLogin. Erros chegam como `Error` com a mensagem para a tela. */
@@ -96,6 +126,7 @@ export class AuthService {
         }
 
         this.iniciarSessao(resposta.accessToken);
+        this.anunciarToken(resposta.accessToken);
         return { tipo: 'autenticado' as const };
       }),
       catchError(erro => throwError(() => new Error(this.mensagemDe(erro, 'Login ou senha inválidos.'))))
@@ -108,7 +139,10 @@ export class AuthService {
     const headers = new HttpHeaders({ Authorization: `Bearer ${tokenTemporario}` });
 
     return this.http.post<void>(`${this.urlLogin}/NovaSenha`, body, { headers }).pipe(
-      map(() => this.iniciarSessao(tokenTemporario)),
+      map(() => {
+        this.iniciarSessao(tokenTemporario);
+        this.anunciarToken(tokenTemporario);
+      }),
       catchError(erro =>
         throwError(() => new Error(this.mensagemDe(erro, 'Não foi possível salvar a nova senha. Tente novamente.')))
       )
@@ -153,6 +187,65 @@ export class AuthService {
 
     window.location.hash = '#/login';
     window.location.reload();
+  }
+
+  // ---------------------------------------------------------------------
+  // Sessão compartilhada entre abas
+  // ---------------------------------------------------------------------
+
+  /** Pergunta às outras abas pelo token; `null` se nenhuma responder a tempo. */
+  private pedirTokenAsOutrasAbas(): Promise<string | null> {
+    const canal = this.canal;
+
+    if (!canal) {
+      return Promise.resolve(null);
+    }
+
+    return new Promise(resolve => {
+      const aoResponder = (evento: MessageEvent<MensagemSessao>) => {
+        const mensagem = evento.data;
+
+        if (mensagem?.tipo === 'token' && segundosRestantes(mensagem.token) > 0) {
+          concluir(mensagem.token);
+        }
+      };
+
+      const timer = setTimeout(() => concluir(null), ESPERA_SESSAO_MS);
+
+      function concluir(token: string | null): void {
+        clearTimeout(timer);
+        canal!.removeEventListener('message', aoResponder);
+        resolve(token);
+      }
+
+      canal.addEventListener('message', aoResponder);
+      canal.postMessage({ tipo: 'pedir-token' } satisfies MensagemSessao);
+    });
+  }
+
+  /** Login feito nesta aba: as abas que estão na tela de login entram também. */
+  private anunciarToken(token: string): void {
+    this.canal?.postMessage({ tipo: 'token', token } satisfies MensagemSessao);
+  }
+
+  private aoReceberDoCanal(mensagem: MensagemSessao): void {
+    const tokenAtual = this._accessToken();
+
+    // Aba nova pedindo a sessão: responde se esta aba estiver logada.
+    if (mensagem?.tipo === 'pedir-token') {
+      if (tokenAtual && segundosRestantes(tokenAtual) > 0) {
+        this.canal?.postMessage({ tipo: 'token', token: tokenAtual } satisfies MensagemSessao);
+      }
+      return;
+    }
+
+    // Login feito em outra aba: esta aba, se estiver no login, entra também.
+    // Recarrega para iniciar o app já autenticado (mesmo caminho do F5).
+    if (mensagem?.tipo === 'token' && !tokenAtual && !this.restaurando && segundosRestantes(mensagem.token) > 0) {
+      salvarToken(mensagem.token);
+      window.location.hash = '#/';
+      window.location.reload();
+    }
   }
 
   // ---------------------------------------------------------------------
@@ -210,6 +303,14 @@ export class AuthService {
 // -----------------------------------------------------------------------
 // Armazenamento e leitura do JWT
 // -----------------------------------------------------------------------
+
+function criarCanal(): BroadcastChannel | null {
+  try {
+    return typeof BroadcastChannel === 'undefined' ? null : new BroadcastChannel(CANAL_SESSAO);
+  } catch {
+    return null;
+  }
+}
 
 function lerToken(): string | null {
   try {
