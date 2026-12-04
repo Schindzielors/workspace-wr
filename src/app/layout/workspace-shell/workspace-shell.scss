@@ -48,7 +48,7 @@
 }
 
 .header__company:hover {
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--dp-color-bg-tint-weak);
 }
 
 .header__company:focus-visible {
@@ -70,6 +70,7 @@
   min-width: 0;
 }
 
+/* Figma ".Header/Avatar" da empresa: 40x40, bg/static-black, raio lg. */
 .header__logo {
   display: flex;
   align-items: center;
@@ -78,7 +79,7 @@
   width: 40px;
   height: 40px;
   padding: 4px;
-  border-radius: 8px;
+  border-radius: var(--dp-radius-lg);
   background: var(--header-logo-bg);
   color: var(--dp-color-text-static-white);
   font-size: var(--font-size-sm);
@@ -93,6 +94,7 @@
   white-space: nowrap;
 }
 
+/* paragraph/sm/medium (14px) em text/static-white. */
 .header__company-name {
   color: var(--header-text);
   font-size: var(--font-size-md);
@@ -100,12 +102,13 @@
   line-height: var(--line-height-text);
 }
 
+/* paragraph/xs/medium (12px) em text/static-white a 80% de opacidade. */
 .header__company-branch {
-  color: var(--header-user-secondary);
-  font-family: var(--font-family-caption);
+  color: var(--header-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-caption-xs);
+  line-height: var(--line-height-text);
+  opacity: 0.8;
 }
 
 .header__company-caret {
@@ -129,17 +132,19 @@
 }
 
 /*
- * "Search bar": até 282px, centralizada no espaço livre entre a navegação e o
- * usuário (margin auto). No fluxo do header, encolhe antes de cobrir os botões.
+ * Figma ".Header/SearchBar": 380x40, bg/tint-weak, raio lg, padding 8/16,
+ * gap 16. Fica à direita (margin-left auto) e 32px antes dos botões do
+ * usuário (16 do gap + 16 de margem). Encolhe antes de cobrir a navegação.
  */
 .header__search {
   display: flex;
-  flex: 0 10 282px;
+  flex: 0 10 380px;
   align-items: center;
+  gap: 16px;
   min-width: 180px;
-  margin: 0 auto;
   height: 40px;
-  border-radius: 8px;
+  margin: 0 16px 0 auto;
+  border-radius: var(--dp-radius-lg);
   background: var(--header-control-bg);
   color: var(--header-placeholder-text);
   overflow: hidden;
@@ -155,7 +160,7 @@
 }
 
 .header__search:hover {
-  background: var(--color-neutral-strong);
+  background: var(--dp-color-bg-tint-medium);
 }
 
 .header__search:focus-visible {
@@ -163,6 +168,7 @@
   outline-offset: 2px;
 }
 
+/* paragraph/sm/regular (14px, linha 1.5) em text/static-white. */
 .header__search-placeholder {
   flex: 1 1 auto;
   min-width: 0;
@@ -172,7 +178,7 @@
   font-family: var(--font-family-sans);
   font-size: var(--font-size-md);
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-paragraph-sm);
+  line-height: var(--line-height-text);
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -190,20 +196,37 @@
   flex: 0 0 auto;
 }
 
-.header__apps {
+/* Figma "Header Icon Button": 40x40, padding 4, raio lg, sem borda; ícone 20 icon/static-white. */
+.header__icon-button {
   display: flex;
+  flex: 0 0 auto;
   align-items: center;
   justify-content: center;
   width: 40px;
   height: 40px;
   padding: 4px;
-  border: 1px solid var(--header-apps-border);
-  border-radius: 8px;
+  border: 0;
+  border-radius: var(--dp-radius-lg);
   background: transparent;
   color: var(--header-apps-icon);
+  cursor: pointer;
 }
 
-.header__apps:disabled {
+.header__icon-button:not(:disabled):hover,
+.header__icon-button[aria-expanded="true"] {
+  background: var(--dp-color-bg-tint-weak);
+}
+
+.header__icon-button:not(:disabled):active {
+  background: var(--dp-color-bg-tint-medium);
+}
+
+.header__icon-button:focus-visible {
+  outline: 2px solid var(--header-focus);
+  outline-offset: 2px;
+}
+
+.header__icon-button:disabled {
   cursor: not-allowed;
 }
 
@@ -264,10 +287,12 @@
   font-weight: var(--font-weight-medium);
 }
 
+/* paragraph/xs/regular em text/static-white a 80%. */
 .header__user-role {
-  color: var(--header-user-secondary);
+  color: var(--header-text);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-regular);
+  opacity: 0.8;
 }
 
 .header__user-caret {
@@ -329,6 +354,10 @@
     justify-content: center;
     min-width: 40px;
     margin: 0 0 0 auto;
+  }
+
+  .header__user-area {
+    gap: 8px;
   }
 
   .header__search-placeholder {
