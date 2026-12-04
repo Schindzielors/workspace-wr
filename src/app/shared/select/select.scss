@@ -5,10 +5,10 @@
 }
 
 .select__label {
-  color: var(--color-neutral-intense);
-  font-size: var(--select-label-font-size, var(--font-size-sm));
+  color: var(--dp-color-text-strongest);
+  font-size: var(--select-label-font-size, 14px);
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-text);
+  line-height: 1.5;
 }
 
 .select {
@@ -21,33 +21,39 @@
   justify-content: space-between;
   gap: 8px;
   width: 100%;
-  /* O login usa campos maiores (--select-height: 40px). */
-  height: var(--select-height, 36px);
+  /* DS "Select" Small: 40px, borda field/border, radius lg, 14px. */
+  height: var(--select-height, 40px);
   padding: 0 12px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: var(--surface-panel);
-  color: var(--color-neutral-maximum);
-  font-size: var(--select-font-size, var(--font-size-sm));
+  border: 1px solid var(--dp-color-field-border-default);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-field-bg-default);
+  color: var(--dp-color-text-strongest);
+  font-family: var(--dp-font-body);
+  font-size: var(--select-font-size, 14px);
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
 }
 
+.select__trigger:hover:not(:disabled) {
+  border-color: var(--dp-color-field-border-hover);
+}
+
 .select__trigger:disabled {
-  background: var(--color-neutral-very-soft);
+  border-color: var(--dp-color-field-border-disabled);
+  background: var(--dp-color-field-bg-disabled);
   cursor: not-allowed;
 }
 
-.select__trigger:disabled .select__value--placeholder,
+.select__trigger:disabled .select__value,
 .select__trigger:disabled app-icon {
-  color: var(--color-neutral-subtle);
+  color: var(--dp-color-field-text-disabled);
 }
 
 .select--open .select__trigger,
 .select__trigger:focus-visible {
-  border-color: var(--color-brand-secondary-base);
+  border-color: var(--dp-color-field-border-focus);
   outline: none;
-  box-shadow: 0 0 0 3px var(--color-brand-secondary-soft);
 }
 
 .select__value {
@@ -58,11 +64,13 @@
 }
 
 .select__value--placeholder {
-  color: var(--color-neutral-subtle-2);
+  color: var(--dp-color-field-text-placeholder);
 }
 
+/* Icon/caret-down 20px. */
 .select__trigger app-icon {
-  color: var(--color-neutral-base);
+  flex: 0 0 auto;
+  color: var(--dp-color-text-strong);
 }
 
 /*
@@ -76,25 +84,26 @@
   padding: 4px;
   overflow-y: auto;
   list-style: none;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: var(--surface-panel);
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-surface-default);
   box-shadow: 0 8px 24px rgba(3, 7, 18, 0.12);
   scrollbar-width: thin;
-  scrollbar-color: var(--color-neutral-light) transparent;
+  scrollbar-color: var(--dp-color-bg-weak) transparent;
 }
 
 .select__option {
   padding: 8px;
-  border-radius: 6px;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-text);
+  border-radius: var(--dp-radius-md);
+  color: var(--dp-color-text-strongest);
+  font-family: var(--dp-font-body);
+  font-size: 14px;
+  line-height: 1.5;
   cursor: pointer;
 }
 
 .select__option--active {
-  background: var(--color-neutral-soft);
+  background: var(--dp-color-bg-weaker);
 }
 
 .select__option--selected {

@@ -89,7 +89,7 @@ export class CommandPalette {
     })),
     { filtro: 'favoritos', rotulo: 'Favoritos', icon: 'star' },
     { filtro: 'conectores', rotulo: 'Conectores', icon: 'usb' },
-    { filtro: 'paineis', rotulo: 'Painéis', icon: 'apps' }
+    { filtro: 'paineis', rotulo: 'Painéis', icon: 'grid_on' }
   ]);
 
   /** Todos os itens pesquisáveis, montados a partir dos dados já carregados. */
@@ -152,6 +152,12 @@ export class CommandPalette {
   atualizarTermo(event: Event): void {
     this.termo.set((event.target as HTMLInputElement).value);
     this.indiceAtivo.set(0);
+  }
+
+  limparBusca(): void {
+    this.termo.set('');
+    this.indiceAtivo.set(0);
+    this.searchInput().nativeElement.focus();
   }
 
   selecionarFiltro(filtro: PaletteFiltro): void {
@@ -292,7 +298,7 @@ export class CommandPalette {
     return this.paineis().map(painel => ({
       chave: `painel-${painel.id}`,
       titulo: painel.titulo,
-      icon: 'apps',
+      icon: 'grid_on',
       grupo: 'Painéis',
       filtro: 'paineis',
       acao: this.acaoTela(`painel-${painel.id}`, painel.titulo, painel.sistema, painel.rota)
