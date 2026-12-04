@@ -15,105 +15,78 @@
   padding: 12px;
 }
 
-/* Duas linhas com a mesma grade de 3 colunas (1416px -> 3 x 464px). */
-.home__top,
+/* Três colunas iguais (1416px -> 3 x 464px), gap 12. */
 .home__columns {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-}
-
-.home__top {
-  flex: 0 0 auto;
-}
-
-.home__columns {
   flex: 1 1 0;
+  gap: 12px;
   min-height: 0;
 }
 
 /* ---------------------------------------------------------------- */
-/* Saudação                                                          */
+/* Saudação — Figma "Greeting Container"                             */
 /* ---------------------------------------------------------------- */
 
+/* bg/weaker, borda border/weak, raio xl (12), padding 16/24. */
 .greeting {
-  grid-column: span 2;
+  position: relative;
   display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 24px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 12px;
-  background: var(--surface-panel);
+  flex: 0 0 auto;
+  align-items: flex-start;
+  padding: 16px 24px;
+  overflow: hidden;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+  background: var(--dp-color-bg-weaker);
 }
 
-/* Heading/H4: 28px semibold, line-height 1.3. */
+/* Título e frase na mesma linha, alinhados pela base, gap 16. */
+.greeting__message {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: flex-end;
+  gap: 16px;
+  min-width: 0;
+  /* Não passa por baixo do caminhão. */
+  padding-right: 160px;
+}
+
+/* heading/sm: Exo 2 28px semibold, linha 1.3, text/strongest. */
 .greeting__title {
+  flex: 0 0 auto;
   margin: 0;
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
   font-family: var(--font-family-display);
   font-size: var(--font-size-h4);
   font-weight: var(--font-weight-semibold);
   line-height: 1.3;
+  white-space: nowrap;
 }
 
-/* Paragraph/sm/regular. */
-.greeting__message {
+/* paragraph/sm/regular (14px, linha 1.5), text/strong. */
+.greeting__text {
+  min-width: 0;
   margin: 0;
-  color: var(--color-neutral-strong);
+  color: var(--dp-color-text-strong);
   font-size: var(--font-size-md);
-  line-height: var(--line-height-paragraph-sm);
-}
-
-/* ---------------------------------------------------------------- */
-/* Banner: feedback-info/very-strong, 120px, texto H5 + logo branco  */
-/* ---------------------------------------------------------------- */
-
-.banner {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  min-height: 120px;
-  padding: 0 24px;
-  overflow: hidden;
-  border-radius: 12px;
-  background: var(--dp-color-bg-header);
-  color: var(--dp-color-text-static-white);
-}
-
-.banner__text {
-  max-width: 294px;
-  margin: 0;
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-h5);
-  font-weight: var(--font-weight-semibold);
-  line-height: 1.3;
-}
-
-.banner__text--muted {
-  color: var(--dp-color-institutional-200);
+  line-height: var(--line-height-text);
 }
 
 /*
- * Logotipo provisório em texto. Trocar pelo arquivo exportado do Figma
- * ("Footer Logo", 102x20) quando disponível.
+ * Imagem "Truck" (164x68 no Figma, encostada à direita e centralizada na
+ * vertical, cortada pela borda do card). Exportada do Figma em 2x já com a
+ * sombra e o degradê para o fundo bg/weaker.
  */
-.logo {
-  flex: 0 0 auto;
-  font-size: 20px;
-  font-style: italic;
-  font-weight: 800;
-  line-height: 20px;
-  letter-spacing: -0.5px;
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 3px;
-}
-
-.banner__logo {
-  color: #ffffff;
+.greeting__truck {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 170px;
+  height: auto;
+  transform: translateY(-50%);
+  pointer-events: none;
+  user-select: none;
 }
 
 /* ---------------------------------------------------------------- */
@@ -163,9 +136,10 @@
   outline-offset: 2px;
 }
 
+/* Ícone "list" 20px em icon/weak. */
 .nav-item__handle {
   display: flex;
-  color: var(--color-neutral-subtle-2);
+  color: var(--dp-color-icon-weak);
 }
 
 /* Favoritos: alça de arrastar + botão que abre a tela. */
@@ -179,7 +153,7 @@
 }
 
 .list--favoritos .nav-item__handle:hover {
-  color: var(--color-neutral-strong);
+  color: var(--dp-color-icon-strong);
 }
 
 .nav-item__open {
@@ -202,7 +176,7 @@
 }
 
 .nav-item__open:hover .nav-item__title {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-primary-strong);
 }
 
 /* Arrastar e soltar (Angular CDK). */
@@ -242,14 +216,14 @@
   min-width: 0;
 }
 
-/* Caminho: FolderOpen 16 + "Categoria / Sub", 14px regular subtle 2. */
+/* Caminho: folder-open 16 + "Categoria / Sub" (14px regular, "/" 12px), text/medium. */
 .nav-item__path {
   display: flex;
   align-items: center;
   gap: 4px;
   min-width: 0;
   overflow: hidden;
-  color: var(--color-neutral-subtle-2);
+  color: var(--dp-color-text-medium);
   font-size: var(--font-size-md);
   line-height: var(--line-height-text);
   white-space: nowrap;
@@ -259,11 +233,11 @@
   font-size: var(--font-size-sm);
 }
 
-/* Título: 16px medium neutral/intense, com reticências. */
+/* Título: paragraph/md/medium (16px), text/strongest, com reticências. */
 .nav-item__title {
   min-width: 0;
   overflow: hidden;
-  color: var(--color-neutral-intense);
+  color: var(--dp-color-text-strongest);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-text);
@@ -272,22 +246,27 @@
 }
 
 .nav-item:not(:disabled):hover .nav-item__title {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-primary-strong);
 }
 
 /* ---------------------------------------------------------------- */
 /* Card de conector                                                  */
 /* ---------------------------------------------------------------- */
 
+/* Figma "Card": 217px de altura, surface/default, borda border/weak, raio xl (12). */
 .connector {
+  display: flex;
+  flex-direction: column;
+  min-height: 217px;
   overflow: hidden;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 12px;
-  background: var(--surface-panel);
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+  background: var(--dp-color-surface-default);
 }
 
 .connector__body {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
   gap: 12px;
   padding: 16px;
@@ -299,12 +278,11 @@
   justify-content: space-between;
 }
 
-/* Espaço do logo: moldura com padding 2 + caixa 36x36. */
+/* Logo: moldura com padding 2 + caixa 36x36 (borda border/weakest, sombra x_small). */
 .connector__logo-frame {
   display: flex;
   padding: 2px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
+  border-radius: var(--dp-radius-lg);
 }
 
 .connector__logo {
@@ -314,13 +292,19 @@
   width: 36px;
   height: 36px;
   overflow: hidden;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 6px;
+  border: 1px solid var(--dp-color-border-weakest);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-surface-default);
+  color: var(--dp-color-icon-strongest);
+  box-shadow:
+    0 1px 2px rgba(3, 41, 82, 0.04),
+    0 2px 4px rgba(3, 41, 82, 0.04),
+    0 4px 8px rgba(3, 41, 82, 0.06);
 }
 
 .connector__logo img {
-  width: 100%;
-  height: 100%;
+  width: 20px;
+  height: 20px;
   object-fit: contain;
 }
 
@@ -331,16 +315,18 @@
   line-height: var(--line-height-text);
 }
 
+/* paragraph/md/medium, text/strongest. */
 .connector__name {
   margin: 0;
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
   font-size: var(--font-size-lg);
   font-weight: var(--font-weight-medium);
 }
 
+/* paragraph/sm/regular, text/medium. */
 .connector__description {
   margin: 0;
-  color: var(--color-neutral-base);
+  color: var(--dp-color-text-medium);
   font-size: var(--font-size-md);
 }
 
@@ -349,35 +335,50 @@
   align-items: center;
   justify-content: space-between;
   padding: 16px;
-  border-top: 1px solid var(--color-neutral-light);
+  border-top: 1px solid var(--dp-color-border-weak);
 }
 
+/* paragraph/xs/medium, text/medium. */
 .connector__category {
-  color: var(--color-neutral-base);
+  color: var(--dp-color-text-medium);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-text);
 }
 
+/* Button do DS, primary, tamanho xs: padding 6/12, raio lg, paragraph/xs/semibold + caret-right 16. */
 .connector__button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 6px 12px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: var(--color-neutral-very-soft);
-  color: var(--color-neutral-maximum);
+  border: 0;
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-button-bg-primary-default);
+  color: var(--dp-color-button-text-primary-default);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-text);
+}
+
+.connector__button:not(:disabled):hover {
+  background: var(--dp-color-button-bg-primary-hover);
 }
 
 .connector__button:disabled {
   cursor: not-allowed;
 }
 
-/* Tags de status: padding 4/8, raio 6, Text/SM/Medium. */
+/*
+ * Tag do DS, tamanho Small: pílula com borda, padding 2/8,
+ * paragraph/xs/medium. Cores por status (tons success, warning, neutral, info, brand).
+ */
 .tag {
-  padding: 4px 8px;
-  border-radius: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-full);
+  background: var(--dp-color-bg-weak);
+  color: var(--dp-color-text-strong);
   font-size: var(--font-size-sm);
   font-weight: var(--font-weight-medium);
   line-height: var(--line-height-text);
@@ -385,69 +386,232 @@
 }
 
 .tag[data-status="ativo"] {
-  background: var(--color-feedback-success-very-soft);
-  color: var(--color-feedback-success-intense);
+  border-color: var(--dp-color-border-success-weak);
+  background: var(--dp-color-bg-success-weakest);
+  color: var(--dp-color-text-success-strong);
 }
 
 .tag[data-status="em-analise"] {
-  background: var(--color-feedback-warning-very-soft);
-  color: var(--color-feedback-warning-intense);
+  border-color: var(--dp-color-border-warning-weak);
+  background: var(--dp-color-bg-warning-weakest);
+  color: var(--dp-color-text-warning-strong);
 }
 
-.tag[data-status="inativo"] {
-  background: var(--color-neutral-very-soft);
-  color: var(--color-neutral-maximum);
+.tag[data-status="disponivel"] {
+  border-color: var(--dp-color-border-info-weak);
+  background: var(--dp-color-bg-info-weakest);
+  color: var(--dp-color-text-info-strong);
 }
 
 .tag[data-status="aguardando-configuracao"] {
-  background: var(--color-brand-secondary-very-soft);
-  color: var(--color-brand-secondary-intense);
+  border-color: var(--dp-color-border-primary-strong);
+  background: var(--dp-color-bg-primary-weakest);
+  color: var(--dp-color-text-primary-strong);
 }
 
 /* ---------------------------------------------------------------- */
 /* Estado vazio                                                      */
 /* ---------------------------------------------------------------- */
 
-.empty {
+/*
+ * Ilustração de lista vazia (Figma "Home - Primeiro acesso Full" e
+ * "Sem painel favoritado"): 5 linhas centralizadas, gap 13.8, em 3 escalas
+ * (64%, 82% e 100% via --s), a do meio destacada em amarelo, com degradê
+ * de 41px em cima e embaixo.
+ */
+.empty-illustration {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 13.8px;
   height: 100%;
-  min-height: 200px;
-  padding: 24px 16px;
-  text-align: center;
+  min-height: 260px;
+  overflow: hidden;
 }
 
-.empty__icon {
+.empty-illustration::before,
+.empty-illustration::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  left: 0;
+  height: 41.4px;
+  pointer-events: none;
+}
+
+.empty-illustration::before {
+  top: 0;
+  background: linear-gradient(to bottom, var(--dp-color-surface-default), var(--dp-color-surface-default-0));
+}
+
+.empty-illustration::after {
+  bottom: 0;
+  background: linear-gradient(to bottom, var(--dp-color-surface-default-0), var(--dp-color-surface-default));
+}
+
+.skeleton {
+  --s: 1;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 4px;
-  border-radius: 999px;
-  background: var(--color-brand-secondary-very-soft);
-  color: var(--color-brand-secondary-base);
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: calc(1.089px * var(--s)) solid var(--dp-color-border-weak);
+  border-radius: calc(13.074px * var(--s));
+  background: var(--dp-color-surface-default);
 }
 
-/* "Nenhum Painel criado": 18px semibold. */
-.empty__title {
+.skeleton--destaque {
+  border-color: var(--dp-color-bg-secondary-strong);
+  box-shadow: 0 0 6.9px 3.45px rgba(255, 194, 32, 0.08);
+}
+
+.skeleton span {
+  display: block;
+  background: var(--dp-color-bg-weaker);
+}
+
+/* Favoritos: caminho (26 + 8 + 26) e título (240x16), padding 12, gap 8. */
+.skeleton--favorito {
+  flex-direction: column;
+  gap: calc(8px * var(--s));
+  padding: calc(12px * var(--s));
+}
+
+.skeleton__path {
+  display: flex;
+  gap: calc(4px * var(--s));
+}
+
+.skeleton__path span {
+  width: calc(26px * var(--s));
+  height: calc(8px * var(--s));
+}
+
+.skeleton__path span:nth-child(2) {
+  width: calc(8px * var(--s));
+}
+
+.skeleton__line {
+  width: calc(240px * var(--s));
+  height: calc(16px * var(--s));
+}
+
+/* Painéis: linha de tabela com 5 células de 17.4px de altura (412px na escala 100%). */
+.skeleton--painel {
+  align-items: center;
+  width: calc(412px * var(--s));
+  max-width: 100%;
+  padding: calc(13.074px * var(--s)) calc(13.074px * var(--s)) calc(13.074px * var(--s)) 0;
+}
+
+.skeleton__cell {
+  flex: 0 0 auto;
+  height: calc(17.432px * var(--s));
+  margin-left: calc(8.716px * var(--s));
+}
+
+.skeleton__cell--square {
+  width: calc(17.432px * var(--s));
+  margin: 0 calc(13.074px * var(--s));
+}
+
+.skeleton__cell--grow {
+  flex: 1 1 0;
+}
+
+.skeleton__cell--md {
+  width: calc(44.668px * var(--s));
+}
+
+.skeleton__cell--sm {
+  width: calc(32.684px * var(--s));
+}
+
+/* ---------------------------------------------------------------- */
+/* Conectores sem nenhum disponível — Figma "Card banner"            */
+/* ---------------------------------------------------------------- */
+
+.connectors-banner {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+  background: var(--dp-color-institutional-800);
+}
+
+/*
+ * Fotos exportadas do Figma já no tamanho do card (464x688): fundo e, por
+ * cima do degradê, o caminhão recortado. Ancoradas no canto superior esquerdo.
+ */
+.connectors-banner__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+  pointer-events: none;
+}
+
+/* Degradê institutional/800: sólido até 15,8% e 20% de opacidade embaixo. */
+.connectors-banner__gradient {
+  position: absolute;
+  inset: -1px;
+  background: linear-gradient(to bottom, #004697 15.813%, rgba(0, 70, 151, 0.2));
+}
+
+.connectors-banner__content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+  max-width: 387px;
+  padding: 23px;
+}
+
+.connectors-banner__text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* heading/sm em text/static-white. */
+.connectors-banner__title {
   margin: 0;
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-static-white);
   font-family: var(--font-family-display);
-  font-size: var(--font-size-xl);
+  font-size: var(--font-size-h4);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+/* paragraph/sm/regular em neutral/300 (text/weaker do tema claro, fixo sobre a foto). */
+.connectors-banner__description {
+  margin: 0;
+  color: var(--dp-color-neutral-300);
+  font-size: var(--font-size-md);
+  line-height: var(--line-height-text);
+}
+
+/* Button secondary, tamanho sm: altura 40, padding 0/16, paragraph/sm/semibold. */
+.connectors-banner__button {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-button-bg-secondary-default);
+  color: var(--dp-color-button-text-secondary-default);
+  font-size: var(--font-size-md);
   font-weight: var(--font-weight-semibold);
   line-height: var(--line-height-text);
 }
 
-.empty__text {
-  max-width: 356px;
-  margin: 0;
-  color: var(--color-neutral-strong);
-  font-size: var(--font-size-lg);
-  line-height: var(--line-height-text);
+.connectors-banner__button:disabled {
+  cursor: not-allowed;
 }
 
 /* Falha ao carregar uma coluna. */
@@ -462,7 +626,7 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Rodapé: logo brand-secondary/strong + versão                     */
+/* Rodapé — Figma "Footer Container": logo (84x20) + versão          */
 /* ---------------------------------------------------------------- */
 
 .footer {
@@ -474,7 +638,9 @@
 }
 
 .footer__logo {
-  color: var(--color-brand-secondary-strong);
+  display: block;
+  width: 84px;
+  height: 20px;
 }
 
 .footer__version {
@@ -484,12 +650,13 @@
   line-height: var(--line-height-text);
 }
 
+/* paragraph/xs: rótulo regular text/strong, número medium text/strongest. */
 .footer__version-label {
-  color: var(--color-neutral-strong);
+  color: var(--dp-color-text-strong);
 }
 
 .footer__version-number {
-  color: var(--color-neutral-intense);
+  color: var(--dp-color-text-strongest);
   font-weight: var(--font-weight-medium);
 }
 
@@ -502,13 +669,12 @@
     height: auto;
   }
 
-  .home__top,
   .home__columns {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .greeting {
-    grid-column: auto;
+  .connectors-banner {
+    height: 520px;
   }
 
   /* Altura pelo conteúdo: as 3 seções empilhadas, sem passar por cima do rodapé. */
@@ -518,5 +684,18 @@
 
   .home__columns app-home-section {
     height: 520px;
+  }
+}
+
+/* Celular: saudação sem o caminhão, título e frase podem quebrar linha. */
+@media (max-width: 767px) {
+  .greeting__message {
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    padding-right: 0;
+  }
+
+  .greeting__truck {
+    display: none;
   }
 }

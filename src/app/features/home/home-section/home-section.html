@@ -8,7 +8,7 @@
       </span>
       <h2 class="section__title">{{ titulo() }}</h2>
       @if (total() !== null) {
-        <span class="section__count" [attr.aria-label]="total() + ' itens'">{{ totalFormatado() }}</span>
+        <span class="section__count" [class.section__count--vazio]="total() === 0" [attr.aria-label]="total() + ' itens'">{{ totalFormatado() }}</span>
       }
     </div>
     <p class="section__description">{{ descricao() }}</p>

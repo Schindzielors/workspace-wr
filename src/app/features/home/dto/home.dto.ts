@@ -20,7 +20,7 @@ export interface HomeConectorDto {
   descricao: string;
   categoria: string;
 
-  /** 'ATIVO' | 'EM_ANALISE' | 'INATIVO' | 'AGUARDANDO_CONFIGURACAO' */
+  /** 'ATIVO' | 'EM_ANALISE' | 'INATIVO' | 'AGUARDANDO_CONFIGURACAO' | 'DISPONIVEL' */
   status: string;
   logoUrl: string | null;
 }
