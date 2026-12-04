@@ -542,14 +542,17 @@
   background: var(--dp-color-institutional-800);
 }
 
-/* Fotos de 517x770 a partir do canto, cortadas pelo card (object-fit: cover). */
+/*
+ * Fotos exportadas do Figma já no tamanho do card (464x688): fundo e, por
+ * cima do degradê, o caminhão recortado. Ancoradas no canto superior esquerdo.
+ */
 .connectors-banner__image {
   position: absolute;
-  top: -1px;
-  left: -1px;
-  width: calc(100% + 53px);
-  height: calc(100% + 83px);
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: left top;
   pointer-events: none;
 }
 
