@@ -82,15 +82,50 @@ export class WorkspaceShell implements OnInit {
     )
   );
 
-  /** Aplicações sem menu (ex.: Rodopar) ocupam a área toda, sem menu lateral. */
-  readonly showSideMenu = computed(() =>
-    this.activeApplication()?.possuiMenu ?? true
-  );
+  /** Última aplicação com menu selecionada (ex.: WR). */
+  private readonly ultimaAplicacaoComMenuId = signal<string | undefined>(undefined);
+
+  /**
+   * Aplicação cujo menu lateral aparece. Ao ir para uma aplicação sem menu
+   * (ex.: Rodopar), o menu da última aplicação com menu continua aberto, para
+   * o usuário seguir abrindo telas sem voltar ao WR. Se ainda não houve
+   * nenhuma, usa a primeira aplicação com menu.
+   */
+  readonly menuApplication = computed(() => {
+    const ativa = this.activeApplication();
+
+    if (ativa?.possuiMenu) {
+      return ativa;
+    }
+
+    const comMenu = this.applications().filter(application => application.possuiMenu);
+    return comMenu.find(application => application.id === this.ultimaAplicacaoComMenuId()) ?? comMenu[0];
+  });
+
+  /** Sem nenhuma aplicação com menu, a área principal ocupa a largura toda. */
+  readonly showSideMenu = computed(() => !!this.menuApplication());
 
   /** Última aba ativa de cada aplicação, para voltar a ela ao reselecionar. */
   private readonly lastTabBySystem = new Map<string, string>();
 
   constructor() {
+    // Guarda a última aplicação com menu e garante os menus da que está à mostra.
+    effect(() => {
+      const application = this.menuApplication();
+
+      if (!application) {
+        return;
+      }
+
+      untracked(() => {
+        if (this.activeApplication()?.possuiMenu) {
+          this.ultimaAplicacaoComMenuId.set(application.id);
+        }
+
+        this.loadMenus(application);
+      });
+    });
+
     // Entrega token e filiais da visão aos sistemas abertos nas abas (postMessage).
     inject(WorkspaceEmbedPonteService).iniciar();
 
