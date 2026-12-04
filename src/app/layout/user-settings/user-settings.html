@@ -22,6 +22,12 @@
       }
     </label>
 
+    <!-- Função: definida pelo administrador, só leitura (Figma: campo desabilitado). -->
+    <label class="settings__field">
+      <span class="settings__label">Função</span>
+      <input class="settings__input" type="text" disabled [value]="cargo()" />
+    </label>
+
     <app-select label="Idioma" [options]="idiomas" [value]="idioma()" (valueChange)="idioma.set($event)" />
 
     @if (erro()) {

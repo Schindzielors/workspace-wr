@@ -13,7 +13,7 @@ const TAMANHO_MAXIMO_FOTO = 2 * 1024 * 1024;
 /**
  * Configurações do usuário (Figma): foto, nome e idioma.
  *
- * - O cargo é definido pelo administrador e não aparece aqui.
+ * - O cargo (Função) é definido pelo administrador: aparece só para leitura.
  * - "Salvar" só fica habilitado quando há alguma alteração.
  */
 @Component({
@@ -34,6 +34,7 @@ export class UserSettings {
 
   readonly nome = signal(this.perfil()?.nome ?? '');
   readonly idioma = signal(this.perfil()?.idioma ?? 'pt-BR');
+  readonly cargo = computed(() => this.perfil()?.cargo ?? '');
 
   /** Nova foto escolhida (ainda não enviada) e sua pré-visualização. */
   private readonly foto = signal<File | null>(null);

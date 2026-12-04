@@ -5,60 +5,64 @@
 .notifications {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 12px;
   margin: 0;
   padding: 16px;
   list-style: none;
 }
 
-/* Card de cada notificação (Figma): título, descrição e toggle. */
+/* Card de cada notificação (Figma): padding 16, radius xl, gap 16. */
 .notification {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 12px;
-  padding: 12px 16px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: var(--surface-panel);
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
 }
 
 .notification__text {
   display: flex;
+  flex: 1 1 auto;
   flex-direction: column;
+  gap: 4px;
   min-width: 0;
-  line-height: var(--line-height-text);
+  line-height: 1.5;
 }
 
+/* paragraph/md/medium. */
 .notification__title {
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
+  color: var(--dp-color-text-strongest);
+  font-size: 16px;
   font-weight: var(--font-weight-medium);
 }
 
+/* paragraph/sm/regular, text/medium. */
 .notification__description {
-  color: var(--color-neutral-base);
-  font-size: var(--font-size-xs);
+  color: var(--dp-color-text-medium);
+  font-size: 14px;
 }
 
-.notification--off .notification__title {
-  color: var(--color-neutral-intense);
+.notification app-toggle {
+  flex: 0 0 auto;
+  padding: 2px;
 }
 
 .notifications__error {
   margin: 16px 16px 0;
   padding: 10px 12px;
-  border-radius: 8px;
-  background: var(--color-feedback-error-very-soft);
-  color: var(--color-feedback-error-intense);
-  font-size: var(--font-size-sm);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-bg-danger-weakest);
+  color: var(--dp-color-text-danger-strong);
+  font-size: 14px;
 }
 
 .notifications__loading,
 .notifications__empty {
   margin: 0;
   padding: 24px 16px;
-  color: var(--color-neutral-base);
-  font-size: var(--font-size-sm);
+  color: var(--dp-color-text-medium);
+  font-size: 14px;
   text-align: center;
 }
