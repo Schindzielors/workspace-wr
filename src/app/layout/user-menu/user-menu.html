@@ -3,7 +3,7 @@
 <div class="user-menu" role="menu" aria-label="Menu do usuário">
   @if (usuarioService.perfil(); as perfil) {
     <div class="user-menu__profile">
-      <app-avatar [iniciais]="usuarioService.iniciais()" [fotoUrl]="perfil.fotoUrl" [size]="36" />
+      <app-avatar [iniciais]="usuarioService.iniciais()" [fotoUrl]="perfil.fotoUrl" [size]="40" />
       <div class="user-menu__identity">
         <strong class="user-menu__name">{{ perfil.nome }}</strong>
         <span class="user-menu__email">{{ perfil.email }}</span>

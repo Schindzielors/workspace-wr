@@ -4,7 +4,7 @@
   [attr.aria-labelledby]="id + '-titulo'"
   [attr.aria-describedby]="subtitulo() ? id + '-subtitulo' : null">
   <header class="panel__header">
-    <div>
+    <div class="panel__heading">
       <h2 class="panel__title" [id]="id + '-titulo'">
         {{ titulo() }}
         @if (tituloDetalhe()) {
@@ -16,7 +16,7 @@
       }
     </div>
     <button type="button" class="panel__close" aria-label="Fechar" title="Fechar" (click)="fechar.emit()">
-      <app-icon name="close" [size]="16" />
+      <app-icon name="close" [size]="20" />
     </button>
   </header>
 

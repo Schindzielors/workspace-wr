@@ -15,30 +15,31 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
       display: inline-flex;
     }
 
+    /* DS "Toggle": trilho 40 x 24, radius full; ligado = bg/primary/strong. */
     .toggle {
       position: relative;
-      width: 36px;
-      height: 20px;
+      width: 40px;
+      height: 24px;
       padding: 0;
       border: 0;
-      border-radius: 999px;
-      background: var(--color-neutral-light);
+      border-radius: var(--dp-radius-full);
+      background: var(--dp-color-neutral-500);
       cursor: pointer;
       transition: background 150ms ease;
     }
 
     .toggle[aria-checked='true'] {
-      background: var(--color-brand-secondary-base);
+      background: var(--dp-color-bg-primary-strong);
     }
 
     .toggle__thumb {
       position: absolute;
       top: 2px;
       left: 2px;
-      width: 16px;
-      height: 16px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
-      background: #ffffff;
+      background: var(--dp-color-white);
       box-shadow: 0 1px 2px rgba(3, 7, 18, 0.2);
       transition: transform 150ms ease;
     }
@@ -53,7 +54,7 @@ import { ChangeDetectionStrategy, Component, input, output } from '@angular/core
     }
 
     .toggle:focus-visible {
-      outline: 2px solid var(--color-feedback-info-strong);
+      outline: 2px solid var(--dp-color-border-focus);
       outline-offset: 2px;
     }
 

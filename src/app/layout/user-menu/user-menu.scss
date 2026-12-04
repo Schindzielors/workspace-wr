@@ -10,40 +10,49 @@
   inset: 0;
 }
 
-/* Abre logo abaixo do usuário, no canto direito do header. */
+/* Abre logo abaixo do usuário, no canto direito do header (Figma "Modal - Perfil", 240px). */
 .user-menu {
   position: absolute;
   top: 70px;
   right: 20px;
-  width: 232px;
-  padding: 8px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 12px;
-  background: var(--surface-panel);
-  box-shadow: 0 16px 48px rgba(3, 7, 18, 0.16), 0 2px 6px rgba(3, 7, 18, 0.06);
+  width: 240px;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+  background: var(--dp-color-surface-default);
+  box-shadow: 0 0 0 4px rgba(243, 244, 246, 0.32), 0 16px 48px rgba(3, 7, 18, 0.12);
+  font-family: var(--dp-font-body);
   animation: menu-in 120ms ease-out;
 }
 
+/* Perfil: 4px de margem, bg/weaker, radius lg, padding 14, gap 12. */
 .user-menu__profile {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px;
-  border-radius: 8px;
-  background: var(--color-neutral-very-soft);
+  gap: 12px;
+  margin: 4px 4px 0;
+  padding: 14px;
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-bg-weaker);
+}
+
+.user-menu__profile app-avatar {
+  font-size: 16px;
 }
 
 .user-menu__identity {
   display: flex;
   flex-direction: column;
+  gap: 1px;
   min-width: 0;
-  line-height: var(--line-height-text);
+  line-height: 1.5;
 }
 
 .user-menu__name {
   overflow: hidden;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
+  color: var(--dp-color-text-strongest);
+  font-size: 14px;
   font-weight: var(--font-weight-semibold);
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -51,55 +60,74 @@
 
 .user-menu__email {
   overflow: hidden;
-  color: var(--color-neutral-base);
-  font-size: var(--font-size-xs);
+  color: var(--dp-color-text-medium);
+  font-size: 12px;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
+/* Opções: botões de 40px com borda weak, radius lg, gap 4. */
 .user-menu__items {
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  margin-top: 8px;
-  padding-top: 8px;
-  border-top: 1px solid var(--color-neutral-light);
+  gap: 4px;
+  padding: 16px 4px 4px;
 }
 
 .user-menu__item {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   width: 100%;
-  padding: 8px;
-  border: 0;
-  border-radius: 6px;
+  height: 40px;
+  padding: 0 16px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
   background: transparent;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-text);
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
 }
 
 .user-menu__item:hover:not(:disabled),
 .user-menu__item:focus-visible {
-  background: var(--color-neutral-soft);
+  background: var(--dp-color-bg-weaker);
   outline: none;
 }
 
+.user-menu__item:focus-visible {
+  border-color: var(--dp-color-border-focus);
+}
+
+/* Ajuda ainda sem destino: mesmo visual do Figma, sem clique. */
 .user-menu__item:disabled {
-  color: var(--color-neutral-subtle-2);
   cursor: not-allowed;
 }
 
-/* "Sair" em vermelho (feedback error). */
+/* "Sair": botão danger (fundo vermelho, texto inverse). */
 .user-menu__item--danger {
-  color: var(--color-feedback-error-strong);
+  border-color: transparent;
+  background: var(--dp-color-button-bg-danger-default);
+  color: var(--dp-color-text-inverse);
 }
 
-.user-menu__item--danger:disabled {
-  color: var(--color-feedback-error-subtle);
+.user-menu__item--danger:hover:not(:disabled),
+.user-menu__item--danger:focus-visible {
+  background: var(--dp-color-button-bg-danger-hover);
+}
+
+.user-menu__item--danger:active {
+  background: var(--dp-color-button-bg-danger-pressed);
+}
+
+.user-menu__item--danger:focus-visible {
+  outline: 2px solid var(--dp-color-button-border-danger-focus);
+  outline-offset: 2px;
 }
 
 @keyframes menu-in {
