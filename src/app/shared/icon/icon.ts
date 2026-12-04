@@ -5,7 +5,7 @@ import { ChangeDetectionStrategy, Component, input } from '@angular/core';
  * de ícones do Angular Material. Lista completa: https://fonts.google.com/icons
  *
  * Use o nome em snake_case, como aparece no site (ex.: "home", "settings",
- * "local_shipping"). A fonte vem do pacote `material-symbols` (servida pelo
+ * "local_shipping"). A fonte fica em `src/styles/fonts/material-symbols` (servida pelo
  * próprio Workspace, sem depender do Google Fonts), então qualquer ícone da
  * lista funciona sem copiar arquivo.
  */
