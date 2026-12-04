@@ -5,8 +5,12 @@
  * A fonte fica em src/styles/fonts/material-symbols (sem pacote npm e sem depender
  * do Google Fonts): o build copia para dist/media e serve pelo próprio Workspace
  * (o caminho do url() é relativo a este arquivo). Licença Apache 2.0 na
- * mesma pasta. Para atualizar, baixe o "material-symbols-outlined.woff2" mais
- * novo e substitua o arquivo.
+ * mesma pasta.
+ *
+ * Origem: repositório oficial do Google (google/material-design-icons),
+ * arquivo variablefont/MaterialSymbolsOutlined[FILL,GRAD,opsz,wght].woff2,
+ * renomeado para material-symbols-outlined.woff2. Para atualizar, baixe o
+ * mais novo de lá e substitua o arquivo.
  */
 @font-face {
   font-family: 'Material Symbols Outlined';
