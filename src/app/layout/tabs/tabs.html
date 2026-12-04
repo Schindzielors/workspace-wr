@@ -29,7 +29,7 @@
           <!-- União recolhida (Figma "Tab Union close"): só o marcador. -->
           <button type="button" class="tab-union-closed" role="tab" aria-selected="false"
             [attr.data-cor]="item.cor"
-            [title]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title"
+            [appTooltip]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title"
             [attr.aria-label]="'Abrir guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title"
             (click)="activate(item.abas[0].id)">
             <span class="tab__chip" aria-hidden="true"></span>
@@ -51,7 +51,7 @@
       [class.tabs__union-trigger--open]="uniaoAberta()"
       aria-haspopup="dialog" [attr.aria-expanded]="uniaoAberta()"
       [disabled]="!podeAbrirUniao()"
-      [title]="podeAbrirUniao() ? 'Unir guias (tela dividida)' : 'Abra pelo menos 2 guias para unir'"
+      [appTooltip]="podeAbrirUniao() ? 'Unir guias (tela dividida)' : 'Abra pelo menos 2 guias para unir'"
       [attr.aria-label]="uniaoAberta() ? 'Fechar união de guias' : 'Unir guias'"
       (click)="alternarUniao()">
       <app-icon [name]="uniaoAberta() ? 'close' : 'select_window'" [size]="14" />
@@ -107,18 +107,18 @@
   <div class="tab__nav">
     <button type="button" class="tab__select" role="tab"
       [attr.aria-selected]="ativo"
-      [attr.title]="tab.title" (click)="activate(tab.id)">
+      [appTooltip]="tab.title" (click)="activate(tab.id)">
       <span class="tab__title">{{ tab.title }}</span>
     </button>
     <span class="tab__actions">
       <button type="button" class="tab__action tab__reload"
         [class.tab__reload--loading]="tabsService.isLoading(tab.id)"
-        [attr.aria-label]="'Atualizar ' + tab.title" title="Atualizar"
+        [attr.aria-label]="'Atualizar ' + tab.title" appTooltip="Atualizar"
         (click)="reload($event, tab.id)">
         <app-icon name="refresh" [size]="12" />
       </button>
       <button type="button" class="tab__action tab__close"
-        [attr.aria-label]="'Fechar ' + tab.title" title="Fechar"
+        [attr.aria-label]="'Fechar ' + tab.title" appTooltip="Fechar"
         (click)="close($event, tab.id)">
         <app-icon name="close" [size]="12" />
       </button>

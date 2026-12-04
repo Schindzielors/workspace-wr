@@ -76,7 +76,7 @@
     <!-- Conectores -->
     @if (conectores()?.length === 0) {
       <!-- Figma "Home - Sem Conectores para uso" > "Card banner" -->
-      <section class="connectors-banner" aria-label="Conectores">
+      <section id="home-conectores" class="connectors-banner" aria-label="Conectores">
         <img class="connectors-banner__image" src="images/home/conectores-fundo.png" alt="" (error)="esconderImagem($event)" />
         <span class="connectors-banner__gradient"></span>
         <img class="connectors-banner__image" src="images/home/conectores-caminhao.png" alt="" (error)="esconderImagem($event)" />
@@ -90,7 +90,7 @@
         </div>
       </section>
     } @else {
-    <app-home-section
+    <app-home-section id="home-conectores"
       icon="usb"
       titulo="Conectores"
       descricao="Adicione recursos e integrações ao seu sistema."
@@ -144,7 +144,7 @@
     }
 
     <!-- Painéis -->
-    <app-home-section
+    <app-home-section id="home-paineis"
       icon="grid_on"
       titulo="Painéis"
       descricao="Tenha um acesso rápido aos seus painéis favoritos que mais utiliza no dia a dia."

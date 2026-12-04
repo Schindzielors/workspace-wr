@@ -1,0 +1,132 @@
+/* Figma "Conectores" (menu do botão de aplicações do header). */
+:host {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+}
+
+/* Caixa: borda weak, radius xl, anel de 4px, padding 4, gap 4. */
+.apps-menu {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(390px, calc(100vw - 24px));
+  padding: 4px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+  background: var(--dp-color-surface-default);
+  box-shadow: 0 0 0 4px rgba(243, 244, 246, 0.32), 0 16px 48px rgba(3, 7, 18, 0.12);
+  font-family: var(--dp-font-body);
+  animation: apps-menu-in 120ms ease-out;
+}
+
+/* Card: borda weak, radius lg, padding 24, gap 24. */
+.apps-menu__card {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  width: 100%;
+  padding: 24px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.apps-menu__card:hover {
+  background: var(--dp-color-bg-weaker);
+}
+
+.apps-menu__card:focus-visible {
+  outline: 2px solid var(--dp-color-border-focus);
+  outline-offset: -2px;
+}
+
+.apps-menu__text {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.apps-menu__heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Ícone: moldura (borda weak, radius xl, padding 4) + quadro 32px primary/weakest. */
+.apps-menu__icon {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+}
+
+.apps-menu__icon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-bg-primary-weakest);
+  color: var(--dp-color-text-primary-strong);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+}
+
+/* paragraph/md/medium. */
+.apps-menu__title {
+  color: var(--dp-color-text-strongest);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+/* paragraph/sm/regular, text/strong. */
+.apps-menu__description {
+  color: var(--dp-color-text-strong);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Icon Button 40px com a seta (ArrowUpRight). */
+.apps-menu__go {
+  display: flex;
+  flex: 0 0 40px;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  color: var(--dp-color-text-strongest);
+}
+
+@keyframes apps-menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apps-menu {
+    animation: none;
+  }
+}

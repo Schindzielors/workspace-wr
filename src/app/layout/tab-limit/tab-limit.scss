@@ -1,52 +1,98 @@
-/* Aba que o usuário tentou abrir. */
+/* Figma "Personalizar Navegação" (limite de guias). */
+
+/* Guia que o usuário tentou abrir. */
 .limit__pending {
   margin: 0;
-  padding: 12px 16px 0;
+  padding: 16px 16px 0;
   overflow: hidden;
-  color: var(--color-neutral-base);
-  font-size: var(--font-size-sm);
+  color: var(--dp-color-text-medium);
+  font-size: 14px;
+  line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .limit__pending strong {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
   font-weight: var(--font-weight-medium);
 }
 
-/* ~6 guias visíveis, com rolagem (Figma). */
+/* Lista: padding 16, gap 16, ~6 guias visíveis; indicador de 4px. */
 .limit__list {
-  max-height: 252px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 222px;
   margin: 0;
-  padding: 8px;
+  padding: 16px;
   overflow-y: auto;
   list-style: none;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-neutral-light) transparent;
+  scrollbar-color: var(--dp-color-bg-weak) transparent;
 }
 
+.limit__list::-webkit-scrollbar {
+  width: 4px;
+}
+
+.limit__list::-webkit-scrollbar-thumb {
+  border-radius: var(--dp-radius-full);
+  background: var(--dp-color-bg-weak);
+}
+
+/* Checkbox do DS: 20px + paragraph/sm/regular, gap 8. */
 .limit__option {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px;
-  border-radius: 6px;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-text);
+  gap: 8px;
+  min-width: 0;
+  color: var(--dp-color-text-strongest);
+  font-family: var(--dp-font-body);
+  font-size: 14px;
+  line-height: 1.5;
   cursor: pointer;
 }
 
-.limit__option:hover {
-  background: var(--color-neutral-soft);
+.limit__box {
+  position: relative;
+  display: flex;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
 }
 
-.limit__option input {
-  width: 16px;
-  height: 16px;
+.limit__box input {
+  width: 20px;
+  height: 20px;
   margin: 0;
-  accent-color: var(--color-brand-secondary-base);
+  box-sizing: border-box;
+  border: 2px solid var(--dp-color-field-border-control);
+  border-radius: var(--dp-radius-sm);
+  background: var(--dp-color-field-bg-default);
   cursor: pointer;
+  appearance: none;
+}
+
+.limit__box input:checked {
+  border-color: var(--dp-color-field-bg-selected);
+  background: var(--dp-color-field-bg-selected);
+}
+
+.limit__box input:focus-visible {
+  outline: 2px solid var(--dp-color-border-focus);
+  outline-offset: 2px;
+}
+
+.limit__check {
+  position: absolute;
+  inset: 3px;
+  display: none;
+  color: var(--dp-color-field-icon-selected);
+  pointer-events: none;
+}
+
+.limit__box input:checked + .limit__check {
+  display: flex;
 }
 
 .limit__option-title {
@@ -57,33 +103,41 @@
 }
 
 .limit__footer {
-  padding: 12px 16px 16px;
-  border-top: 1px solid var(--color-neutral-light);
+  padding: 16px;
+  border-top: 1px solid var(--dp-color-border-weak);
 }
 
+/* Botão secundário (amarelo) do DS: 40px, radius lg, 14 semibold. */
 .limit__submit {
   width: 100%;
-  height: 36px;
+  height: 40px;
+  padding: 0 16px;
   border: 0;
-  border-radius: 8px;
-  background: var(--color-brand-primary-base);
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-button-bg-secondary-default);
+  color: var(--dp-color-button-text-secondary-default);
+  font-family: var(--dp-font-body);
+  font-size: 14px;
   font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
   cursor: pointer;
 }
 
 .limit__submit:hover:not(:disabled) {
-  background: var(--color-brand-primary-strong);
+  background: var(--dp-color-button-bg-secondary-hover);
+}
+
+.limit__submit:active:not(:disabled) {
+  background: var(--dp-color-button-bg-secondary-pressed);
 }
 
 .limit__submit:disabled {
-  background: var(--color-brand-primary-soft);
-  color: var(--color-neutral-base);
+  background: var(--dp-color-button-bg-disabled);
+  color: var(--dp-color-button-text-secondary-disabled);
   cursor: not-allowed;
 }
 
 .limit__submit:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-button-border-secondary-focus);
   outline-offset: 2px;
 }

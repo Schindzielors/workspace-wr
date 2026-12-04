@@ -4,6 +4,7 @@ import { afterRenderEffect, Component, computed, DestroyRef, ElementRef, inject,
 import { WorkspaceTab, WorkspaceTabGroup } from '../../features/workspace/model/workspace-tab.model';
 import { WorkspaceTabsService } from '../../features/workspace/service/workspace-tabs.service';
 import { Icon } from '../../shared/icon/icon';
+import { Tooltip } from '../../shared/tooltip/tooltip';
 
 /** Item da barra: uma aba sozinha ou duas abas unidas (tela dividida). */
 interface ItemBarra {
@@ -22,7 +23,7 @@ const CORES_GRUPO = 6;
 
 @Component({
   selector: 'app-tabs',
-  imports: [NgTemplateOutlet, Icon],
+  imports: [NgTemplateOutlet, Icon, Tooltip],
   templateUrl: './tabs.html',
   styleUrl: './tabs.scss'
 })

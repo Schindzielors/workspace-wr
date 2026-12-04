@@ -217,6 +217,12 @@
   background: var(--dp-color-bg-tint-weak);
 }
 
+/* Menu aberto (Figma "Conectores"): fundo bg/primary/strong. */
+.header__icon-button--ativo,
+.header__icon-button--ativo:not(:disabled):hover {
+  background: var(--dp-color-bg-primary-strong);
+}
+
 .header__icon-button:not(:disabled):active {
   background: var(--dp-color-bg-tint-medium);
 }
