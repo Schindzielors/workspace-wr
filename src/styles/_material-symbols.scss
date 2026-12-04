@@ -1,0 +1,35 @@
+/*
+ * Ícones: Google Material Symbols (Outlined), a família do Angular Material.
+ * Lista: https://fonts.google.com/icons
+ *
+ * A fonte fica em src/styles/fonts/material-symbols (sem pacote npm e sem depender
+ * do Google Fonts): o build copia para dist/media e serve pelo próprio Workspace
+ * (o caminho do url() é relativo a este arquivo). Licença Apache 2.0 na
+ * mesma pasta. Para atualizar, baixe o "material-symbols-outlined.woff2" mais
+ * novo e substitua o arquivo.
+ */
+@font-face {
+  font-family: 'Material Symbols Outlined';
+  font-style: normal;
+  font-weight: 100 700;
+  font-display: block;
+  src: url('./fonts/material-symbols/material-symbols-outlined.woff2') format('woff2');
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'liga';
+}
