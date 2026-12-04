@@ -9,7 +9,7 @@
   border-radius: 16px;
   background:
     radial-gradient(120% 80% at 100% 0%, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0) 55%),
-    linear-gradient(160deg, #2b68b3 0%, #2560ab 55%, #215aa3 100%);
+    linear-gradient(160deg, var(--dp-color-institutional-600) 0%, var(--dp-color-institutional-700) 55%, var(--dp-color-institutional-800) 100%);
   color: #fff;
 }
 
