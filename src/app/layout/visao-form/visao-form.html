@@ -1,6 +1,7 @@
 <!-- Busca em todos os níveis -->
 <div class="visao-form__search-area">
   <label class="visao-form__search">
+    <app-icon name="search" [size]="20" />
     <input #buscaInput type="text" role="combobox" autocomplete="off" spellcheck="false"
       placeholder="Buscar" aria-label="Buscar grupo, empresa ou filial"
       aria-controls="visao-resultados"
@@ -8,7 +9,6 @@
       [attr.aria-activedescendant]="mostrarResultados() && resultados().length ? 'visao-resultado-' + indiceBusca() : null"
       (input)="atualizarTermo($event)" (keydown)="onBuscaKeydown($event)"
       (focus)="buscaAtiva.set(true)" (blur)="buscaAtiva.set(false)" />
-    <app-icon name="search" [size]="16" />
   </label>
 
   @if (mostrarResultados()) {
@@ -36,7 +36,7 @@
 </div>
 
 <!-- Campos em cascata -->
-<app-select label="Nível de Grupo" placeholder="Selecione o Grupo"
+<app-select label="Nível de grupo" placeholder="Selecione o grupo"
   [options]="opcoesGrupo()" [value]="idGrupo()" (valueChange)="escolherGrupo($event)" />
 
 <app-select label="Nível de empresa" placeholder="Selecione a empresa"

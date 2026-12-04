@@ -67,7 +67,8 @@ export class VisaoForm {
       .map(no => ({ no, caminho: this.visaoService.ancestrais(no), tipo: ROTULO_TIPO[no.tipo] }));
   });
 
-  readonly mostrarResultados = computed(() => this.buscaAtiva() || !!this.termo());
+  /** A lista aparece ao digitar (Figma: campo fechado ao abrir o painel). */
+  readonly mostrarResultados = computed(() => this.buscaAtiva() && !!this.termo().trim());
 
   constructor() {
     afterNextRender(() => {
@@ -107,6 +108,7 @@ export class VisaoForm {
   atualizarTermo(event: Event): void {
     this.termo.set((event.target as HTMLInputElement).value);
     this.indiceBusca.set(0);
+    this.buscaAtiva.set(true);
   }
 
   /** Preenche grupo, empresa e filial a partir do resultado escolhido. */

@@ -1,18 +1,31 @@
 <div class="backdrop" (click)="fechar.emit()" aria-hidden="true"></div>
 
+<!-- Figma "Trocar Visão - Grupo" -->
 <section class="picker" role="dialog" aria-modal="true" aria-labelledby="visao-titulo"
   aria-describedby="visao-descricao">
-  <header class="picker__header">
-    <div>
-      <h2 class="picker__title" id="visao-titulo">Trocar visão</h2>
-      <p class="picker__subtitle" id="visao-descricao">Baseado no seu nível de acesso</p>
-    </div>
-    <button type="button" class="picker__close" aria-label="Fechar" title="Fechar" (click)="fechar.emit()">
-      <app-icon name="close" [size]="16" />
-    </button>
-  </header>
-
   <div class="picker__body">
+    <header class="picker__header">
+      <div class="picker__heading">
+        <h2 class="picker__title" id="visao-titulo">Trocar visão</h2>
+        <p class="picker__subtitle" id="visao-descricao">Baseado no seu nível de acesso</p>
+      </div>
+      <button type="button" class="picker__close" aria-label="Fechar" title="Fechar" (click)="fechar.emit()">
+        <app-icon name="close" [size]="20" />
+      </button>
+    </header>
+
+    <!-- Local atual: logo + empresa + filial -->
+    <div class="picker__current">
+      <span class="picker__company">
+        <span class="picker__logo" aria-hidden="true">WR</span>
+        <span class="picker__company-names">
+          <span class="picker__company-name">{{ visaoService.rotulo()?.titulo ?? 'Workspace WR' }}</span>
+          <span class="picker__company-branch">{{ visaoService.rotulo()?.subtitulo ?? 'Datapar' }}</span>
+        </span>
+      </span>
+      <span class="picker__current-label">Local atual</span>
+    </div>
+
     <app-visao-form [focarBusca]="true" [(idGrupo)]="idGrupo" [(idEmpresa)]="idEmpresa"
       [(idFilial)]="idFilial" />
   </div>

@@ -21,7 +21,7 @@
         [attr.aria-label]="aba.rotulo" [title]="aba.rotulo"
         (click)="selecionarFiltro(aba.filtro)">
         @if (aba.icon) {
-          <app-icon [name]="aba.icon" [size]="18" />
+          <app-icon [name]="aba.icon" [size]="16" />
         } @else {
           {{ aba.rotulo }}
         }
@@ -30,6 +30,8 @@
   </div>
 
   <!-- Resultados -->
+  <!-- Lista com degradê de 78px no fim (Figma). -->
+  <div class="palette__body" [class.palette__body--vazio]="!grupos().length">
   <div #results id="busca-resultados" class="palette__results" role="listbox" aria-label="Resultados">
     @for (grupo of grupos(); track grupo.nome) {
       <div class="palette__group" role="group" [attr.aria-label]="grupo.nome">
@@ -41,37 +43,50 @@
             [class.palette__item--disabled]="item.acao.tipo === 'nenhuma'"
             [attr.aria-selected]="idAtivo() === idDoItem(grupo, item)"
             [attr.aria-disabled]="item.acao.tipo === 'nenhuma' ? true : null"
+            [attr.title]="item.caminho ? item.titulo + ' — ' + item.caminho : null"
             (mousemove)="ativarPorMouse(grupo, item)"
             (click)="escolher(item)">
             <app-icon class="palette__item-icon" [name]="item.icon" [size]="16" />
             <span class="palette__item-title">{{ item.titulo }}</span>
-            @if (item.caminho) {
-              <span class="palette__item-path">{{ item.caminho }}</span>
-            }
           </div>
         }
       </div>
     } @empty {
-      <p class="palette__empty">
+      <!-- Figma "Modal - Busca não encontrada" -->
+      <div class="palette__empty" role="status">
+        <span class="palette__empty-icon" aria-hidden="true">
+          <span class="palette__empty-icon-frame">
+            <span class="palette__empty-icon-inner"><app-icon name="search" [size]="18" /></span>
+          </span>
+        </span>
+        <div class="palette__empty-text">
+          <p class="palette__empty-title">Nenhum resultado encontrado</p>
+          <p class="palette__empty-description">
+            @if (termo()) {
+              Não encontramos resultados para sua busca. Tente ajustar os termos ou utilizar outras palavras-chave.
+            } @else {
+              Nada para mostrar neste filtro.
+            }
+          </p>
+        </div>
         @if (termo()) {
-          Nenhum resultado para "{{ termo() }}".
-        } @else {
-          Nada para mostrar neste filtro.
+          <button type="button" class="palette__empty-clear" (click)="limparBusca()">Limpar busca</button>
         }
-      </p>
+      </div>
     }
+  </div>
   </div>
 
   <!-- Atalhos -->
   <footer class="palette__footer" aria-hidden="true">
     <span class="palette__hint">
-      <kbd><app-icon name="swap_vert" [size]="14" /></kbd> Navegação
+      <kbd><app-icon name="swap_vert" [size]="16" /></kbd> Navegação
     </span>
     <span class="palette__hint">
-      <kbd><app-icon name="keyboard_return" [size]="14" /></kbd> Abrir
+      <kbd><app-icon name="keyboard_return" [size]="16" /></kbd> Abrir
     </span>
     <span class="palette__hint">
-      Fechar <kbd>esc</kbd>
+      Fechar <kbd class="palette__kbd-text">esc</kbd>
     </span>
   </footer>
 </div>
