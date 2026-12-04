@@ -1,4 +1,4 @@
-/* Modais do "Esqueci minha senha" (prints do layout). */
+/* Figma "Modal - Redefinir senha" e "Modal - Solicitação enviada" (400px). */
 :host {
   position: fixed;
   inset: 0;
@@ -7,6 +7,7 @@
   align-items: center;
   justify-content: center;
   padding: 16px;
+  font-family: var(--dp-font-body);
 }
 
 .backdrop {
@@ -16,157 +17,205 @@
   animation: fade-in 140ms ease-out;
 }
 
-/* Cartão branco com anel claro em volta. */
+/* Cartão: borda weak, radius 12, anel de 4px. */
 .modal {
   position: relative;
   width: min(400px, 100%);
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
   border-radius: 12px;
-  background: #fff;
-  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.5), 0 20px 48px rgba(3, 7, 18, 0.2);
+  background: var(--dp-color-bg-static-white);
+  box-shadow: 0 0 0 4px rgba(243, 244, 246, 0.32), 0 20px 48px rgba(3, 7, 18, 0.2);
   animation: modal-in 160ms ease-out;
 }
 
+/* padding 16, gap 16 entre textos e campo. */
 .modal__corpo {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 20px 16px 16px;
+  gap: 16px;
+  padding: 16px;
 }
 
+.modal__textos {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+/* paragraph/md/medium. */
 .modal__titulo {
   margin: 0;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-lg);
+  color: var(--dp-color-text-strongest);
+  font-size: 16px;
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-text);
-}
-
-.modal__descricao {
-  margin: 0 0 12px;
-  color: var(--color-neutral-strong);
-  font-size: var(--font-size-md);
   line-height: 1.5;
 }
 
-.modal__erro {
-  margin: 8px 0 0;
-  color: var(--color-feedback-error-intense);
-  font-size: var(--font-size-sm);
+/* paragraph/sm/regular, text/medium. */
+.modal__descricao {
+  margin: 0;
+  color: var(--dp-color-text-medium);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
+/* Figma: descrição do "Redefinir senha" com 311px. */
+.modal__corpo .modal__descricao {
+  max-width: 311px;
+}
+
+.modal__erro {
+  margin: 0;
+  color: var(--dp-color-text-danger-strong);
+  font-size: 14px;
+}
+
+/* Rodapé: borda em cima, padding 16, dois botões de 40px com gap 16. */
 .modal__rodape {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
   padding: 16px;
-  border-top: 1px solid var(--color-neutral-light);
+  border-top: 1px solid var(--dp-color-border-weak);
 }
 
-/* "Solicitação enviada": tudo centralizado. */
+/* "Solicitação enviada": centralizado, padding 16, gap 24 até o botão. */
 .modal--sucesso {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  width: min(400px, 100%);
-  padding: 20px 24px 16px;
+  gap: 24px;
+  padding: 16px;
   text-align: center;
 }
 
-.modal--sucesso .modal__descricao {
-  margin-bottom: 20px;
+.modal__topo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
 }
 
+/* Selo: moldura border/weaker (radius 12, padding 4) + quadro 40px primary/weakest. */
 .modal__selo {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--dp-color-border-weaker);
+  border-radius: 12px;
+}
+
+.modal__selo-icone {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 12px;
-  border: 1px solid var(--color-neutral-light);
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
   border-radius: 8px;
-  box-shadow: 0 1px 2px rgba(3, 7, 18, 0.06);
-  color: var(--color-brand-secondary-base);
+  background: var(--dp-color-bg-primary-weakest);
+  color: var(--dp-color-icon-primary-strong);
+  box-shadow:
+    0 1px 1.5px rgba(52, 64, 84, 0.16),
+    0 5px 2.5px rgba(52, 64, 84, 0.08),
+    0 12px 3px rgba(52, 64, 84, 0.02),
+    inset 0 -0.5px 0.5px rgba(52, 64, 84, 0.08);
 }
 
-/* Campo */
+/* Campo (DS "Field" Small). */
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .campo__label {
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-strongest);
+  font-size: 14px;
   font-weight: var(--font-weight-medium);
+  line-height: 1.5;
 }
 
 .campo__input {
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--color-neutral-maximum);
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-md);
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-field-border-default);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-field-bg-default);
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
   outline: none;
 }
 
 .campo__input::placeholder {
-  color: var(--color-neutral-subtle-2);
+  color: var(--dp-color-field-text-placeholder);
+  opacity: 1;
+}
+
+.campo__input:hover {
+  border-color: var(--dp-color-field-border-hover);
 }
 
 .campo__input:focus {
-  border-color: var(--color-brand-secondary-base);
-  box-shadow: 0 0 0 3px var(--color-brand-secondary-soft);
+  border-color: var(--dp-color-field-border-focus);
 }
 
-/* Botões */
+/* Botões do DS: 40px, radius lg, 14 semibold. */
 .botao {
-  height: 38px;
+  height: 40px;
   padding: 0 16px;
-  border-radius: 8px;
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-md);
+  border-radius: var(--dp-radius-lg);
+  font-family: inherit;
+  font-size: 14px;
   font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
   cursor: pointer;
 }
 
+/* Secundário (amarelo). */
 .botao--primario {
   border: 0;
-  background: var(--color-brand-primary-base);
-  color: var(--color-neutral-maximum);
+  background: var(--dp-color-button-bg-secondary-default);
+  color: var(--dp-color-button-text-secondary-default);
 }
 
 .botao--primario:hover:not(:disabled) {
-  background: var(--color-brand-primary-strong);
+  background: var(--dp-color-button-bg-secondary-hover);
+}
+
+.botao--primario:active:not(:disabled) {
+  background: var(--dp-color-button-bg-secondary-pressed);
 }
 
 .botao--primario:disabled {
-  opacity: 0.55;
+  background: var(--dp-color-button-bg-disabled);
+  color: var(--dp-color-button-text-secondary-disabled);
   cursor: not-allowed;
 }
 
+/* Contorno (Cancelar): borda weak, texto strongest. */
 .botao--secundario {
-  border: 1px solid var(--color-neutral-light);
-  background: var(--color-neutral-very-soft);
-  color: var(--color-neutral-maximum);
+  border: 1px solid var(--dp-color-border-weak);
+  background: transparent;
+  color: var(--dp-color-text-strongest);
 }
 
 .botao--secundario:hover {
-  background: var(--color-neutral-soft);
+  background: var(--dp-color-bg-weaker);
 }
 
+/* "Fechar" do sucesso: 105px. */
 .botao--compacto {
-  height: 36px;
-  padding: 0 20px;
+  min-width: 105px;
 }
 
 .botao:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
   outline-offset: 2px;
 }
 

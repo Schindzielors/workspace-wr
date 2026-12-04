@@ -1,27 +1,30 @@
-/* Tela de login (prints do layout, sem Figma ainda). */
+/* Telas de acesso — Figma "1. Login", "4.0 Redefinir Senha", "3. Escolher visão". */
 :host {
   display: block;
   height: 100vh;
-  background: var(--color-neutral-very-soft);
+  background: var(--dp-color-bg);
+  font-family: var(--dp-font-body);
 }
 
+/* padding 12, gap 12; coluna do formulário 612 + banner 792. */
 .login {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  grid-template-columns: minmax(0, 612fr) minmax(0, 792fr);
   gap: 12px;
   height: 100%;
   padding: 12px;
+  box-sizing: border-box;
 }
 
 /* ---------------------------------------------------------------- */
-/* Lado esquerdo: topo, formulário e rodapé                          */
+/* Lado esquerdo: topo, formulário e rodapé (padding 24)             */
 /* ---------------------------------------------------------------- */
 
 .login__lado {
   display: flex;
   flex-direction: column;
   min-height: 0;
-  padding: 24px 24px 0;
+  padding: 24px;
   overflow-y: auto;
 }
 
@@ -30,13 +33,20 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  --logo-size: 28px;
 }
 
+.login__logo {
+  display: block;
+  width: 117px;
+  height: 28px;
+}
+
+/* paragraph/sm/medium, text/primary/strong. */
 .login__slogan {
-  color: var(--color-brand-secondary-strong);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-primary-strong);
+  font-size: 14px;
   font-weight: var(--font-weight-medium);
+  line-height: 1.5;
 }
 
 .login__conteudo {
@@ -47,16 +57,17 @@
   padding: 40px 0;
 }
 
+/* paragraph/xs: © e "Versão:" em text/medium, número medium em text/strong. */
 .login__rodape {
   display: flex;
   justify-content: space-between;
-  padding: 12px 0 0;
-  color: var(--color-neutral-strong);
-  font-size: var(--font-size-sm);
+  color: var(--dp-color-text-medium);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .login__rodape strong {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strong);
   font-weight: var(--font-weight-medium);
 }
 
@@ -65,7 +76,7 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Formulário                                                        */
+/* Formulário: 380px; cabeçalho, divisória e campos com gap 24       */
 /* ---------------------------------------------------------------- */
 
 .form {
@@ -73,147 +84,187 @@
   flex-direction: column;
   gap: 16px;
   width: min(380px, 100%);
-  /* Selects e busca do app-visao-form no tamanho do login. */
-  --select-height: 40px;
-  --select-font-size: var(--font-size-md);
-  --select-label-font-size: var(--font-size-md);
 }
 
 .form__cabecalho {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding-bottom: 24px;
-  border-bottom: 1px solid var(--color-neutral-light);
-  margin-bottom: 8px;
+  gap: 8px;
 }
 
 .form__cabecalho--centro {
   align-items: center;
+  gap: 16px;
   text-align: center;
 }
 
+.form__textos {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Divisória: 1px border/weak, 24px antes e depois. */
+.form__divisor {
+  width: 100%;
+  height: 1px;
+  margin: 8px 0;
+  border: 0;
+  background: var(--dp-color-border-weak);
+}
+
+/* Selo: moldura border/weaker (radius 12, padding 4) + quadro 40px primary/weakest. */
 .form__selo {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--dp-color-border-weaker);
+  border-radius: 12px;
+}
+
+.form__selo-icone {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 16px;
-  border: 1px solid var(--color-neutral-light);
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
   border-radius: 8px;
-  background: #fff;
-  box-shadow: 0 1px 2px rgba(3, 7, 18, 0.06);
-  color: var(--color-brand-secondary-base);
+  background: var(--dp-color-bg-primary-weakest);
+  color: var(--dp-color-icon-primary-strong);
+  box-shadow:
+    0 1px 1.5px rgba(52, 64, 84, 0.16),
+    0 5px 2.5px rgba(52, 64, 84, 0.08),
+    0 12px 3px rgba(52, 64, 84, 0.02),
+    inset 0 -0.5px 0.5px rgba(52, 64, 84, 0.08);
 }
 
+/* heading/2xs: Exo 2 20 semibold. */
 .form__titulo {
   margin: 0;
-  color: var(--color-neutral-maximum);
-  font-family: var(--font-family-display);
-  font-size: var(--font-size-h6);
-  font-weight: var(--font-weight-medium);
-  line-height: 1.4;
+  color: var(--dp-color-text-strongest);
+  font-family: var(--dp-font-heading);
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
 }
 
+/* paragraph/md/regular, text/medium. */
 .form__subtitulo {
   margin: 0;
-  color: var(--color-neutral-strong);
-  font-size: var(--font-size-lg);
+  color: var(--dp-color-text-medium);
+  font-size: 16px;
   line-height: 1.5;
 }
 
+/* "Esqueci minha senha": texto de apoio do campo (12px, text/medium). */
 .form__link {
-  align-self: flex-end;
+  align-self: flex-start;
   padding: 0;
   border: 0;
   background: none;
-  color: var(--color-neutral-maximum);
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-sm);
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  color: var(--dp-color-text-medium);
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.5;
   cursor: pointer;
 }
 
 .form__link:hover {
-  color: var(--color-brand-secondary-strong);
+  color: var(--dp-color-text-primary-strong);
+  text-decoration: underline;
 }
 
+/* Botão secundário Large: 48px, radius lg, 16 semibold; 32px acima. */
 .form__botao {
   height: 48px;
   margin-top: 16px;
+  padding: 0 24px;
   border: 0;
-  border-radius: 6px;
-  background: var(--color-brand-primary-base);
-  color: var(--color-neutral-maximum);
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-lg);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-button-bg-secondary-default);
+  color: var(--dp-color-button-text-secondary-default);
+  font-family: inherit;
+  font-size: 16px;
   font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
   cursor: pointer;
 }
 
 .form__botao:hover:not(:disabled) {
-  background: var(--color-brand-primary-strong);
+  background: var(--dp-color-button-bg-secondary-hover);
+}
+
+.form__botao:active:not(:disabled) {
+  background: var(--dp-color-button-bg-secondary-pressed);
 }
 
 .form__botao:disabled {
-  opacity: 0.6;
+  background: var(--dp-color-button-bg-disabled);
+  color: var(--dp-color-button-text-secondary-disabled);
   cursor: not-allowed;
 }
 
 .form__erro {
   margin: 0;
   padding: 10px 12px;
-  border: 1px solid var(--color-feedback-error-light);
-  border-radius: 8px;
-  background: var(--color-feedback-error-very-soft);
-  color: var(--color-feedback-error-intense);
-  font-size: var(--font-size-md);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-bg-danger-weakest);
+  color: var(--dp-color-text-danger-strong);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 .form__aviso {
   margin: 0;
-  color: var(--color-neutral-strong);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-medium);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 /* ---------------------------------------------------------------- */
-/* Campos                                                            */
+/* Campos (DS "Field" Small)                                         */
 /* ---------------------------------------------------------------- */
 
 .campo {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
 .campo__label {
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-strongest);
+  font-size: 14px;
   font-weight: var(--font-weight-medium);
+  line-height: 1.5;
 }
 
 .campo__input {
   width: 100%;
   height: 40px;
   padding: 0 12px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: #fff;
-  color: var(--color-neutral-maximum);
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-md);
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-field-border-default);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-field-bg-default);
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.5;
   outline: none;
 }
 
 .campo__input::placeholder {
-  color: var(--color-neutral-subtle-2);
+  color: var(--dp-color-field-text-placeholder);
+  opacity: 1;
+}
+
+.campo__input:hover {
+  border-color: var(--dp-color-field-border-hover);
 }
 
 .campo__input:focus {
-  border-color: var(--color-brand-secondary-base);
-  box-shadow: 0 0 0 3px var(--color-brand-secondary-soft);
+  border-color: var(--dp-color-field-border-focus);
 }
 
 .campo__senha {
@@ -221,13 +272,14 @@
 }
 
 .campo__senha .campo__input {
-  padding-right: 40px;
+  padding-right: 44px;
 }
 
+/* Icon/eye 20px, 12px da borda. */
 .campo__olho {
   position: absolute;
   top: 50%;
-  right: 6px;
+  right: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -235,22 +287,63 @@
   height: 28px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: var(--dp-radius-md);
   background: none;
-  color: var(--color-neutral-base);
+  color: var(--dp-color-text-strongest);
   cursor: pointer;
   transform: translateY(-50%);
 }
 
 .campo__olho:hover {
-  color: var(--color-neutral-maximum);
+  background: var(--dp-color-bg-weaker);
 }
 
 .form__link:focus-visible,
 .form__botao:focus-visible,
 .campo__olho:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
   outline-offset: 2px;
+}
+
+/* App-visao-form: campos de 40px e 14px, como os do login. */
+.form__visao {
+  margin-top: 8px;
+}
+
+/* ---------------------------------------------------------------- */
+/* Etapas (DS "Steps")                                               */
+/* ---------------------------------------------------------------- */
+
+.passos {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 24px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Step Small: 24px, radius sm, bg/primary/strong; número 12 medium em text/inverse. */
+.passo {
+  display: flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--dp-radius-sm);
+  background: var(--dp-color-bg-primary-strong);
+  color: var(--dp-color-text-inverse);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+.passos__conector {
+  flex: 1 1 auto;
+  height: 2px;
+  background: var(--dp-color-icon-primary-strong);
 }
 
 /* ---------------------------------------------------------------- */
@@ -260,16 +353,19 @@
 .criterios {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
+/* Exo 2 14 medium, com o ícone de senha (18px). */
 .criterios__titulo {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-strongest);
+  font-family: var(--dp-font-heading);
+  font-size: 14px;
   font-weight: var(--font-weight-medium);
+  line-height: 1.5;
 }
 
 .criterios__lista {
@@ -281,20 +377,22 @@
   list-style: none;
 }
 
+/* caption/2xs: 10px / 16px; ícone 14px. */
 .criterio {
   display: flex;
   align-items: center;
-  gap: 8px;
-  color: var(--color-neutral-intense);
-  font-size: var(--font-size-md);
+  gap: 6px;
+  color: var(--dp-color-text-strongest);
+  font-size: 10px;
+  line-height: 16px;
 }
 
 .criterio--ok {
-  color: var(--color-feedback-success-intense);
+  color: var(--dp-color-icon-success-strong);
 }
 
 .criterio--falha {
-  color: var(--color-feedback-error-intense);
+  color: var(--dp-color-text-danger-strong);
 }
 
 .visualmente-oculto {

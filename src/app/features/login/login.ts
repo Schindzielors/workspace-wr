@@ -5,16 +5,15 @@ import { environment } from '../../../environments/environment';
 import { AuthService } from '../../core/auth/auth.service';
 import { avaliarSenha } from '../../core/auth/senha-criterios';
 import { VisaoForm } from '../../layout/visao-form/visao-form';
-import { BrandLogo } from '../../shared/brand-logo/brand-logo';
 import { Icon } from '../../shared/icon/icon';
 import { WorkspaceVisaoService } from '../workspace/service/workspace-visao.service';
-import { LoginShowcase } from './login-showcase/login-showcase';
+import { LoginBanner } from './login-banner/login-banner';
 import { RedefinirSenha } from './redefinir-senha/redefinir-senha';
 
 type Etapa = 'entrar' | 'nova-senha' | 'visao';
 
 /**
- * Tela de login (prints do layout; o Figma ainda não foi liberado).
+ * Tela de login (Figma "1. Login", "4.0 Redefinir Senha", "3. Escolher visão").
  *
  * Etapas, sempre à esquerda do painel azul:
  * 1. Entrar: login + senha ("Esqueci minha senha" abre o modal);
@@ -24,7 +23,7 @@ type Etapa = 'entrar' | 'nova-senha' | 'visao';
  */
 @Component({
   selector: 'app-login',
-  imports: [BrandLogo, Icon, LoginShowcase, RedefinirSenha, VisaoForm],
+  imports: [Icon, LoginBanner, RedefinirSenha, VisaoForm],
   templateUrl: './login.html',
   styleUrl: './login.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -66,6 +65,12 @@ export class Login {
   readonly idGrupo = signal<string | null>(null);
   readonly idEmpresa = signal<string | null>(null);
   readonly idFilial = signal<string | null>(null);
+  /** Etapas percorridas até a visão (Figma "Steps"); a última é a atual. */
+  private readonly passouNovaSenha = signal(false);
+  readonly passos = computed(() =>
+    ['Entrar', ...(this.passouNovaSenha() ? ['Nova senha'] : []), 'Escolher visão']
+  );
+
   readonly visaoCarregada = computed(
     () => this.visaoService.estrutura().length > 0 && this.visaoService.atual() !== null
   );
@@ -117,6 +122,7 @@ export class Login {
           this.tokenTemporario = resultado.tokenTemporario;
           this.senhaTemporaria = this.senha();
           this.etapa.set('nova-senha');
+          this.passouNovaSenha.set(true);
           this.focar('nova-senha');
         } else {
           this.irParaVisao();

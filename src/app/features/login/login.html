@@ -1,7 +1,7 @@
 <main class="login">
   <section class="login__lado">
     <header class="login__topo">
-      <app-brand-logo />
+      <img class="login__logo" src="images/logo-datapar.svg" alt="Datapar" width="117" height="28" />
       <span class="login__slogan">Gestão de transportes sem limites</span>
     </header>
 
@@ -14,6 +14,7 @@
               <h1 class="form__titulo">Entrar</h1>
               <p class="form__subtitulo">Bem-vindo de volta! Acesse sua conta para continuar.</p>
             </div>
+            <hr class="form__divisor" />
 
             <label class="campo">
               <span class="campo__label">Login</span>
@@ -31,7 +32,7 @@
                 <button type="button" class="campo__olho" (click)="mostrarSenha.set(!mostrarSenha())"
                   [attr.aria-label]="mostrarSenha() ? 'Ocultar senha' : 'Mostrar senha'"
                   [attr.aria-pressed]="mostrarSenha()">
-                  <app-icon [name]="mostrarSenha() ? 'visibility_off' : 'visibility'" [size]="16" />
+                  <app-icon [name]="mostrarSenha() ? 'visibility_off' : 'visibility'" [size]="20" />
                 </button>
               </div>
               <button type="button" class="form__link" (click)="redefinirAberto.set(true)">
@@ -57,10 +58,15 @@
               tabindex="-1" aria-hidden="true" [value]="login()" readonly />
 
             <div class="form__cabecalho form__cabecalho--centro">
-              <span class="form__selo" aria-hidden="true"><app-icon name="check" [size]="20" /></span>
-              <h1 class="form__titulo">Defina sua nova senha</h1>
-              <p class="form__subtitulo">Sua senha é temporária. Crie uma nova senha permanente para continuar.</p>
+              <span class="form__selo" aria-hidden="true">
+                <span class="form__selo-icone"><app-icon name="password" [size]="20" /></span>
+              </span>
+              <div class="form__textos">
+                <h1 class="form__titulo">Defina sua nova senha</h1>
+                <p class="form__subtitulo">Sua senha é temporária. Crie uma nova senha permanente para continuar.</p>
+              </div>
             </div>
+            <hr class="form__divisor" />
 
             <div class="campo">
               <label class="campo__label" for="nova-senha">Nova senha</label>
@@ -72,7 +78,7 @@
                 <button type="button" class="campo__olho" (click)="mostrarNovaSenha.set(!mostrarNovaSenha())"
                   [attr.aria-label]="mostrarNovaSenha() ? 'Ocultar senha' : 'Mostrar senha'"
                   [attr.aria-pressed]="mostrarNovaSenha()">
-                  <app-icon [name]="mostrarNovaSenha() ? 'visibility_off' : 'visibility'" [size]="16" />
+                  <app-icon [name]="mostrarNovaSenha() ? 'visibility_off' : 'visibility'" [size]="20" />
                 </button>
               </div>
             </div>
@@ -87,13 +93,13 @@
                 <button type="button" class="campo__olho" (click)="mostrarConfirmacao.set(!mostrarConfirmacao())"
                   [attr.aria-label]="mostrarConfirmacao() ? 'Ocultar senha' : 'Mostrar senha'"
                   [attr.aria-pressed]="mostrarConfirmacao()">
-                  <app-icon [name]="mostrarConfirmacao() ? 'visibility_off' : 'visibility'" [size]="16" />
+                  <app-icon [name]="mostrarConfirmacao() ? 'visibility_off' : 'visibility'" [size]="20" />
                 </button>
               </div>
             </div>
 
             <div class="criterios" id="criterios">
-              <span class="criterios__titulo"><app-icon name="password" [size]="16" /> Critérios</span>
+              <span class="criterios__titulo"><app-icon name="password" [size]="18" /> Critérios</span>
               <ul class="criterios__lista">
                 @for (criterio of criterios(); track criterio.id) {
                   <li class="criterio"
@@ -122,6 +128,23 @@
         <!-- 3. Visão -->
         @case ('visao') {
           <form class="form" (submit)="confirmarVisao($event)" novalidate>
+            <!-- Figma "Steps": etapas concluídas com check, a atual com o número. -->
+            <ol class="passos" aria-label="Etapas do acesso">
+              @for (passo of passos(); track passo; let i = $index; let ultimo = $last) {
+                <li class="passo" [class.passo--feito]="!ultimo" [attr.aria-current]="ultimo ? 'step' : null">
+                  @if (ultimo) {
+                    {{ i + 1 }}
+                  } @else {
+                    <app-icon name="check" [size]="14" />
+                  }
+                  <span class="visualmente-oculto">{{ passo }}</span>
+                </li>
+                @if (!ultimo) {
+                  <li class="passos__conector" aria-hidden="true"></li>
+                }
+              }
+            </ol>
+
             <div class="form__cabecalho">
               <h1 class="form__titulo">Selecione por onde você quer começar</h1>
               <p class="form__subtitulo">Você pode alterar a qualquer momento dentro da área de trabalho</p>
@@ -153,11 +176,11 @@
 
     <footer class="login__rodape">
       <span>© Datapar {{ ano }}</span>
-      <span>Versão: <strong>{{ versao }}</strong></span>
+      <span class="login__versao">Versão: <strong>{{ versao }}</strong></span>
     </footer>
   </section>
 
-  <app-login-showcase class="login__vitrine" />
+  <app-login-banner class="login__vitrine" />
 </main>
 
 @if (redefinirAberto()) {
