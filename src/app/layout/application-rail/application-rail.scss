@@ -64,3 +64,19 @@
   line-height: var(--line-height-text);
   letter-spacing: var(--letter-spacing-normal);
 }
+
+/* Celular: só os ícones (o nome aparece na dica e no leitor de tela). */
+@media (max-width: 767px) {
+  .application-item {
+    padding: 6px 8px;
+  }
+
+  .application-item__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
