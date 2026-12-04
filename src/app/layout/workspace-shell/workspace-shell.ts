@@ -55,7 +55,17 @@ export class WorkspaceShell implements OnInit {
   private readonly session = inject(WorkspaceSessionService);
 
   readonly applications = signal<WorkspaceApplication[]>([]);
-  readonly menuCollapsed = signal(false);
+
+  /** Celular (até 767px): o menu lateral abre por cima da tela e começa recolhido. */
+  private readonly telaPequena = window.matchMedia?.('(max-width: 767px)');
+
+  readonly menuCollapsed = signal(this.telaPequena?.matches ?? false);
+
+  /** Dica do bloco da empresa: o texto pode estar cortado em telas menores. */
+  readonly tituloVisao = computed(() => {
+    const rotulo = this.visaoService.rotulo();
+    return rotulo ? `Trocar visão: ${rotulo.titulo} - ${rotulo.subtitulo}` : 'Trocar visão';
+  });
 
   /**
    * A Home é a primeira tela do Workspace. Enquanto ela está aberta, o menu
@@ -93,6 +103,12 @@ export class WorkspaceShell implements OnInit {
      */
     effect(() => {
       const tab = this.tabsService.activeTab();
+
+      // No celular o menu fica por cima da tela: recolhe ao abrir uma tela.
+      if (tab && this.telaPequena?.matches) {
+        untracked(() => this.menuCollapsed.set(true));
+      }
+
       // Também reage à chegada das aplicações: ao recarregar a página, a aba
       // restaurada da sessão existe antes de /Projetos responder.
       const applications = this.applications();

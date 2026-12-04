@@ -2,7 +2,7 @@
   <header class="header">
     <!-- Visão atual (grupo/empresa/filial); abre o "Trocar visão". -->
     <button #visaoTrigger type="button" class="header__company" aria-haspopup="dialog"
-      [attr.aria-expanded]="visaoOpen()" title="Trocar visão" (click)="openVisao()">
+      [attr.aria-expanded]="visaoOpen()" [title]="tituloVisao()" (click)="openVisao()">
       <span class="header__company-identity">
         <span class="header__logo" aria-hidden="true">WR</span>
         <span class="header__company-names">
@@ -20,6 +20,18 @@
         [homeActive]="homeActive()"
         (applicationSelected)="selectApplication($event)"
         (homeSelected)="showHome()" />
+
+      <!--
+        Busca global (também com Ctrl+K / ⌘K). Fica no fluxo, entre a navegação
+        e o usuário (centralizada no espaço livre), para nunca cobrir a
+        navegação; em telas menores vira só o ícone.
+      -->
+      <button #searchTrigger type="button" class="header__search" aria-haspopup="dialog"
+        [attr.aria-expanded]="paletteOpen()" aria-keyshortcuts="Control+K Meta+K"
+        title="Buscar (Ctrl+K)" aria-label="Buscar telas, sistemas e comandos" (click)="openPalette()">
+        <span class="header__search-placeholder">Telas, sistemas e comandos...</span>
+        <app-icon name="search" [size]="20" />
+      </button>
 
       <div class="header__user-area">
         <button type="button" class="header__apps" title="Aplicações (em desenvolvimento)"
@@ -42,13 +54,6 @@
       </div>
     </div>
 
-    <!-- Abre a busca global (também com Ctrl+K / ⌘K). -->
-    <button #searchTrigger type="button" class="header__search" aria-haspopup="dialog"
-      [attr.aria-expanded]="paletteOpen()" aria-keyshortcuts="Control+K Meta+K"
-      title="Buscar (Ctrl+K)" (click)="openPalette()">
-      <span class="header__search-placeholder">Telas, sistemas e comandos...</span>
-      <app-icon name="search" [size]="20" />
-    </button>
   </header>
 
   @if (homeActive()) {

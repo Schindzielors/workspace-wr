@@ -508,6 +508,11 @@
     grid-column: auto;
   }
 
+  /* Altura pelo conteúdo: as 3 seções empilhadas, sem passar por cima do rodapé. */
+  .home__columns {
+    flex: 0 0 auto;
+  }
+
   .home__columns app-home-section {
     height: 520px;
   }

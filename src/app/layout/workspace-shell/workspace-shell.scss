@@ -32,6 +32,8 @@
   justify-content: space-between;
   /* 240px, como no Figma: a divisória fica alinhada à borda do sidebar. */
   flex: 0 0 240px;
+  /* Nomes longos de empresa/filial são cortados com "...", sem alargar o bloco. */
+  min-width: 0;
   height: 100%;
   padding: 12px;
   border: 0;
@@ -56,6 +58,7 @@
 }
 
 .header__company-names > * {
+  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
 }
@@ -114,8 +117,7 @@
   display: flex;
   flex: 1 1 0;
   align-items: center;
-  justify-content: space-between;
-  gap: 24px;
+  gap: 16px;
   min-width: 0;
   height: 100%;
   padding: 12px 12px 12px 24px;
@@ -126,16 +128,16 @@
   min-width: 0;
 }
 
-/* "Search bar": 282px, centralizada no header. */
+/*
+ * "Search bar": até 282px, centralizada no espaço livre entre a navegação e o
+ * usuário (margin auto). No fluxo do header, encolhe antes de cobrir os botões.
+ */
 .header__search {
-  position: absolute;
-  top: 12px;
-  left: 50%;
-  transform: translateX(-50%);
   display: flex;
+  flex: 0 10 282px;
   align-items: center;
-  width: 282px;
-  max-width: 24%;
+  min-width: 180px;
+  margin: 0 auto;
   height: 40px;
   border-radius: 8px;
   background: var(--header-control-bg);
@@ -321,13 +323,82 @@
     gap: 12px;
   }
 
+  /* Busca vira só o ícone (abre a mesma busca global). */
   .header__search {
+    flex: 0 0 40px;
+    justify-content: center;
+    min-width: 40px;
+    margin: 0 0 0 auto;
+  }
+
+  .header__search-placeholder {
     display: none;
+  }
+
+  .header__search app-icon {
+    margin-right: 0;
   }
 
   .header__user-info,
   .header__user-caret {
     display: none;
+  }
+}
+
+/* Celular / tablet em pé. */
+@media (max-width: 767px) {
+  .header {
+    margin: 8px 8px 0;
+  }
+
+  /* Só o logo e a setinha; o nome completo fica na dica (title). */
+  .header__company {
+    flex: 0 0 auto;
+    gap: 4px;
+    padding: 12px 8px 12px 12px;
+  }
+
+  .header__company-names {
+    display: none;
+  }
+
+  .header__container {
+    gap: 8px;
+    padding: 12px 8px 12px 12px;
+  }
+
+  .header__user-area {
+    gap: 8px;
+  }
+
+  .header__apps {
+    display: none;
+  }
+
+  /* Menu lateral por cima da tela, para a tela aberta usar a largura toda. */
+  .workspace-body {
+    position: relative;
+  }
+
+  .workspace-body app-application-menu {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 20;
+    width: min(300px, calc(100vw - 48px));
+    min-width: 0;
+    padding: 8px 0 8px 8px;
+    background: transparent;
+    filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.18));
+  }
+
+  .menu-collapsed {
+    flex-basis: 44px;
+    width: 44px;
+    min-width: 44px;
+    height: calc(100% - 16px);
+    margin: 8px 0 8px 8px;
   }
 }
 

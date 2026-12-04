@@ -3,6 +3,7 @@
     <button type="button" class="application-item"
       [class.application-item--active]="homeActive()"
       [attr.aria-current]="homeActive() ? 'page' : null"
+      title="Início"
       (click)="homeSelected.emit()">
       <app-icon name="home" [size]="16" />
       <span class="application-item__label">Início</span>
@@ -12,6 +13,7 @@
       <button type="button" class="application-item"
         [class.application-item--active]="!homeActive() && application.id === activeApplicationId()"
         [attr.aria-current]="!homeActive() && application.id === activeApplicationId() ? 'page' : null"
+        [title]="application.title"
         (click)="selectApplication(application.id)">
         <app-icon [name]="iconFor(application)" [size]="16" />
         <span class="application-item__label">{{ application.shortTitle ?? application.title }}</span>
