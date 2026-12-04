@@ -22,9 +22,8 @@
         (homeSelected)="showHome()" />
 
       <!--
-        Busca global (também com Ctrl+K / ⌘K). Fica no fluxo, entre a navegação
-        e o usuário (centralizada no espaço livre), para nunca cobrir a
-        navegação; em telas menores vira só o ícone.
+        Busca global (também com Ctrl+K / ⌘K). Como no Figma ("Right"), fica à
+        direita, 32px antes dos botões do usuário; em telas menores vira só o ícone.
       -->
       <button #searchTrigger type="button" class="header__search" aria-haspopup="dialog"
         [attr.aria-expanded]="paletteOpen()" aria-keyshortcuts="Control+K Meta+K"
@@ -34,9 +33,16 @@
       </button>
 
       <div class="header__user-area">
-        <button type="button" class="header__apps" title="Aplicações (em desenvolvimento)"
+        <!-- Figma "Header Icon Button": aplicações e notificações. -->
+        <button type="button" class="header__icon-button header__apps" title="Aplicações (em desenvolvimento)"
           aria-label="Aplicações (em desenvolvimento)" disabled>
           <app-icon name="grid_view" [size]="20" />
+        </button>
+
+        <button type="button" class="header__icon-button" title="Notificações" aria-label="Notificações"
+          aria-haspopup="dialog" [attr.aria-expanded]="userPanel() === 'notificacoes'"
+          (click)="openUserPanel('notificacoes')">
+          <app-icon name="notifications" [size]="20" />
         </button>
 
         <!-- Menu do usuário: Configurações, Notificações, Ajuda, Sair. -->

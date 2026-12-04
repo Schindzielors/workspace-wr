@@ -18,13 +18,13 @@
   padding: 4px;
   height: 40px;
   min-width: 0;
-  border-radius: 8px;
+  border-radius: var(--dp-radius-lg);
   background: var(--header-control-bg);
   overflow-x: auto;
   scrollbar-width: thin;
 }
 
-/* "Button header" do Figma: 32px de altura, 6px entre ícone e texto. */
+/* Figma ".Header/NavItem": 32px de altura, padding 6/12, gap 6, raio md, texto text/static-white. */
 .application-item {
   display: flex;
   flex: 0 0 auto;
@@ -34,9 +34,9 @@
   height: 32px;
   padding: 6px 12px;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--dp-radius-md);
   background: transparent;
-  color: var(--color-neutral-very-soft);
+  color: var(--dp-color-text-static-white);
   font: inherit;
   cursor: pointer;
   white-space: nowrap;
@@ -49,7 +49,7 @@
 }
 
 .application-item:not(:disabled):hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--dp-color-bg-tint-weak);
 }
 
 .application-item--active,
