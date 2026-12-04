@@ -7,8 +7,26 @@
 
   @if (!tabsService.activeTab()) {
     <div class="empty-state">
-      <h2>Workspace WR</h2>
-      <p>Selecione uma tela no menu lateral.</p>
+      <ul class="empty-state__rows" aria-hidden="true">
+        @for (linha of linhasVazias; track $index) {
+          <li class="empty-state__row">
+            @for (coluna of colunasVazias; track $index) {
+              <span class="empty-state__cell" [style.--w.px]="coluna[0]" [style.--b.px]="coluna[1]"><span></span></span>
+            }
+          </li>
+        }
+      </ul>
+      <div class="empty-state__glow" aria-hidden="true"></div>
+
+      <div class="empty-state__content">
+        <span class="empty-state__icon" aria-hidden="true">
+          <span class="empty-state__icon-inner"><app-icon name="list" [size]="20" /></span>
+        </span>
+        <div class="empty-state__text">
+          <h2 class="empty-state__title">Nenhuma funcionalidade selecionada</h2>
+          <p class="empty-state__description">Selecione uma funcionalidade e inicie seu trabalho</p>
+        </div>
+      </div>
     </div>
   }
 

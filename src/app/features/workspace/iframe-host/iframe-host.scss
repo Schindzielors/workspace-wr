@@ -1,13 +1,27 @@
+/*
+ * Área de conteúdo branca (Figma "Content Shape" + "Content Container"):
+ * começa colada na linha de guias (a aba ativa encosta nela), 4px de
+ * respiro até a tela, cantos de baixo com 10px.
+ */
 :host {
+  position: relative;
   display: block;
   flex: 1;
   min-height: 0;
   min-width: 0;
-  margin: 0 12px 12px 4px;
+  padding-top: 4px;
   overflow: hidden;
-  border: 1px solid var(--border-default);
-  border-radius: 12px;
-  background: var(--surface-panel);
+  box-sizing: border-box;
+  border-radius: 0 0 10px 10px;
+  background: var(--dp-color-bg-static-white);
+}
+
+/* Sem guias (Figma "WR - Sem seleção"): card com borda e radius xl. */
+:host-context(.main__panel--vazio) {
+  padding-top: 0;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+  background: var(--dp-color-surface-default);
 }
 
 .iframe-container {
@@ -38,39 +52,148 @@
 }
 
 /*
- * Tela dividida: duas colunas, cada aba em um card separado (Figma).
- * A ordem segue a barra de abas (ordem dos slots no DOM).
+ * Tela dividida: duas colunas na mesma área branca, separadas por uma
+ * divisória (color/border/weak). A ordem segue a barra de guias.
  */
-:host(.split) {
-  border: 0;
-  border-radius: 0;
-  background: transparent;
-}
-
 .iframe-container--split {
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
 }
 
-.iframe-container--split .frame-slot--visible {
-  overflow: hidden;
-  border: 1px solid var(--border-default);
-  border-radius: 12px;
-  background: var(--surface-panel);
+.iframe-container--split .frame-slot--visible ~ .frame-slot--visible {
+  border-left: 1px solid var(--dp-color-border-weak);
 }
+
+/* ---------------------------------------------------------------- */
+/* Estado vazio (Figma "WR - Sem seleção")                          */
+/* ---------------------------------------------------------------- */
 
 .empty-state {
+  position: relative;
   grid-column: 1 / -1;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Tabela "fantasma": linhas de 37px a partir de 51px do topo. */
+.empty-state__rows {
+  position: absolute;
+  top: 51px;
+  right: -5px;
+  left: -4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.empty-state__row {
+  display: flex;
+  height: 37px;
+  box-sizing: border-box;
+  border-bottom: 1px solid var(--dp-color-border-weak);
+  background: var(--dp-color-surface-default);
+}
+
+.empty-state__cell {
+  flex: 0 0 var(--w);
+  padding: 12px 0 0 8px;
+  box-sizing: border-box;
+}
+
+.empty-state__cell:first-child {
+  padding-left: 12px;
+}
+
+.empty-state__cell:last-child {
+  flex-grow: 1;
+}
+
+.empty-state__cell span {
+  display: block;
+  width: var(--b);
+  height: 13px;
+  background: var(--dp-color-bg-weaker);
+}
+
+/* Mancha branca desfocada (612 x 243, blur 150) atrás da mensagem. */
+.empty-state__glow {
+  position: absolute;
+  top: calc(50% - 121px);
+  left: calc(50% - 306px);
+  width: 612px;
+  height: 243px;
+  max-width: 100%;
+  background: var(--dp-color-surface-default);
+  filter: blur(48px);
+}
+
+.empty-state__content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-
-  width: 100%;
-  height: 100%;
-
-  color: #555;
+  gap: 32px;
+  width: min(349px, calc(100% - 32px));
+  transform: translate(-50%, -50%);
+  text-align: center;
 }
+
+/* Ícone: moldura 50px (borda weak, radius xl, padding 4) + quadro 40px. */
+.empty-state__icon {
+  display: flex;
+  padding: 4px;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+}
+
+.empty-state__icon-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-bg-primary-weakest);
+  color: var(--dp-color-institutional-600);
+  box-shadow:
+    0 1px 3px rgba(52, 64, 84, 0.16),
+    0 5px 5px rgba(52, 64, 84, 0.08),
+    0 12px 6px rgba(52, 64, 84, 0.02),
+    0 16px 8px rgba(52, 64, 84, 0.01),
+    0 0 0 0 rgba(52, 64, 84, 0.08),
+    inset 0 -0.5px 0.5px rgba(52, 64, 84, 0.08);
+}
+
+.empty-state__text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* heading 20 semibold (Exo 2), text/strongest. */
+.empty-state__title {
+  margin: 0;
+  color: var(--dp-color-text-strongest);
+  font-family: var(--dp-font-heading);
+  font-size: 20px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.3;
+}
+
+/* paragraph/md regular, text/medium. */
+.empty-state__description {
+  max-width: 242px;
+  margin: 0 auto;
+  color: var(--dp-color-text-medium);
+  font-family: var(--dp-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
 /* Loading sobre a área da tela enquanto o iframe da aba ativa carrega. */
 .frame-loading {
   position: absolute;
@@ -81,7 +204,7 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: var(--surface-panel);
+  background: var(--dp-color-bg-static-white);
   animation: frame-loading-in 150ms ease-out;
 }
 

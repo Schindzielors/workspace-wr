@@ -1,5 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import { Component, computed, ElementRef, inject, signal, viewChild } from '@angular/core';
+import { afterRenderEffect, Component, computed, DestroyRef, ElementRef, inject, signal, viewChild } from '@angular/core';
 
 import { WorkspaceTab, WorkspaceTabGroup } from '../../features/workspace/model/workspace-tab.model';
 import { WorkspaceTabsService } from '../../features/workspace/service/workspace-tabs.service';
@@ -11,7 +11,14 @@ interface ItemBarra {
   abas: WorkspaceTab[];
   grupo: WorkspaceTabGroup | null;
   ativo: boolean;
+  /** Cor do marcador da união (índice na paleta; ver tabs.scss). */
+  cor: number;
+  /** Linha divisória antes do item (entre duas guias inativas). */
+  separador: boolean;
 }
+
+/** Quantidade de cores da paleta de uniões (tabs.scss, [data-cor]). */
+const CORES_GRUPO = 6;
 
 @Component({
   selector: 'app-tabs',
@@ -24,6 +31,61 @@ export class Tabs {
   readonly tabsService = inject(WorkspaceTabsService);
 
   private readonly uniaoTrigger = viewChild<ElementRef<HTMLButtonElement>>('uniaoTrigger');
+  private readonly lista = viewChild<ElementRef<HTMLElement>>('lista');
+
+  /** A lista de guias passa da largura da barra (mostra o degradê). */
+  readonly temRolagem = signal(false);
+  /** A lista está rolada até o fim (o degradê encolhe para não cobrir a última). */
+  readonly rolagemNoFim = signal(true);
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    let observer: ResizeObserver | undefined;
+
+    // Depois de cada mudança nas guias: leva a ativa para a área visível e
+    // recalcula a rolagem.
+    afterRenderEffect(() => {
+      this.itens();
+      const lista = this.lista()?.nativeElement;
+
+      if (!lista) {
+        return;
+      }
+
+      if (!observer && typeof ResizeObserver !== 'undefined') {
+        observer = new ResizeObserver(() => this.atualizarRolagem());
+        observer.observe(lista);
+        destroyRef.onDestroy(() => observer?.disconnect());
+      }
+
+      lista.querySelector<HTMLElement>('.tab--active')
+        ?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      this.atualizarRolagem();
+    });
+  }
+
+  atualizarRolagem(): void {
+    const lista = this.lista()?.nativeElement;
+
+    if (!lista) {
+      return;
+    }
+
+    this.temRolagem.set(lista.scrollWidth > lista.clientWidth + 1);
+    this.rolagemNoFim.set(lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 1);
+  }
+
+  /** A roda do mouse (vertical) rola a barra de guias na horizontal. */
+  rolarComRoda(event: WheelEvent): void {
+    const lista = this.lista()?.nativeElement;
+
+    if (!lista || Math.abs(event.deltaX) > Math.abs(event.deltaY) || !this.temRolagem()) {
+      return;
+    }
+
+    event.preventDefault();
+    lista.scrollLeft += event.deltaY;
+  }
 
   /**
    * Itens da barra, na ordem das abas. Abas unidas viram um único chip, na
@@ -34,6 +96,7 @@ export class Tabs {
     const porId = new Map(this.tabsService.tabs().map(tab => [tab.id, tab]));
     const jaIncluidas = new Set<string>();
     const itens: ItemBarra[] = [];
+    const grupos = this.tabsService.groups();
 
     for (const tab of this.tabsService.tabs()) {
       if (jaIncluidas.has(tab.id)) {
@@ -53,9 +116,14 @@ export class Tabs {
         chave: grupo?.id ?? tab.id,
         abas,
         grupo,
-        ativo: abas.some(aba => visiveis.has(aba.id))
+        ativo: abas.some(aba => visiveis.has(aba.id)),
+        cor: grupo ? Math.max(grupos.indexOf(grupo), 0) % CORES_GRUPO : 0,
+        separador: false
       });
     }
+
+    // Divisória só entre duas guias inativas (Figma "WR muitas Guias").
+    itens.forEach((item, i) => item.separador = i > 0 && !item.ativo && !itens[i - 1].ativo);
 
     return itens;
   });
@@ -114,7 +182,7 @@ export class Tabs {
 
     if (botao) {
       this.posicaoUniao.set({
-        top: botao.bottom + 8,
+        top: botao.bottom + 9,
         right: Math.max(window.innerWidth - botao.right, 12)
       });
     }

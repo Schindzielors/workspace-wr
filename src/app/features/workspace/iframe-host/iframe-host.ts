@@ -10,11 +10,12 @@ import {
   SafeResourceUrl
 } from '@angular/platform-browser';
 
+import { Icon } from '../../../shared/icon/icon';
 import { WorkspaceTabsService } from '../service/workspace-tabs.service';
 
 @Component({
   selector: 'app-iframe-host',
-  imports: [],
+  imports: [Icon],
   templateUrl: './iframe-host.html',
   styleUrl: './iframe-host.scss',
   host: {
@@ -22,6 +23,16 @@ import { WorkspaceTabsService } from '../service/workspace-tabs.service';
   }
 })
 export class IframeHost {
+
+  /**
+   * Estado vazio (Figma "WR - Sem seleção"): tabela "fantasma" de 18 linhas.
+   * Cada coluna: [largura, largura da barra cinza] em px, como no Figma.
+   */
+  readonly linhasVazias = Array.from({ length: 18 });
+  readonly colunasVazias: ReadonlyArray<readonly [number, number]> = [
+    [40, 16], [180, 172], [140, 132], [90, 41], [90, 41],
+    [290, 282], [150, 142], [140, 132], [50, 30]
+  ];
 
   /**
    * Serviço responsável pelo gerenciamento das abas abertas no Workspace.

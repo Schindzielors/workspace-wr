@@ -310,8 +310,7 @@
 }
 
 /* Sem menu lateral: a área principal ganha a margem esquerda de 12px. */
-.workspace-body--no-menu .main__tabs,
-.workspace-body--no-menu app-iframe-host {
+.workspace-body--no-menu .main {
   margin-left: 12px;
 }
 
@@ -321,22 +320,34 @@
   flex-direction: column;
   min-width: 0;
   min-height: 0;
+  margin: 12px 12px 12px 4px;
+}
+
+.main__panel {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  border-radius: var(--dp-radius-xl);
+  background: var(--dp-color-bg-weak);
 }
 
 .main__tabs {
   flex: 0 0 auto;
   min-width: 0;
-  height: 50px;
-  margin: 12px 12px 4px 4px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 12px;
-  background: var(--tabs-bar-bg);
-  overflow: hidden;
 }
 
-.main__tabs app-tabs {
-  display: block;
-  min-width: 0;
+/* Sem guias: o conteúdo ocupa o painel todo (card branco com borda). */
+.main__panel--vazio {
+  padding: 0;
+  background: transparent;
+}
+
+/* Figma "Footer Container": logo + versão, 12px abaixo do conteúdo. */
+.workspace-footer {
+  margin: 0 12px 12px;
 }
 
 @media (max-width: 1150px) {

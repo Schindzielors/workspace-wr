@@ -86,11 +86,24 @@
         <app-application-menu [application]="menuApplication()" (collapseRequested)="toggleMenu()" />
       }
     }
+    <!--
+      Figma "WR muitas Guias": painel cinza (color/bg/weak, padding 2, radius xl)
+      com a linha de guias e o conteúdo branco. Sem guias abertas (Figma "WR -
+      Sem seleção"), só o conteúdo, com o estado vazio.
+    -->
     <main class="main">
-      <div class="main__tabs"><app-tabs /></div>
-      <app-iframe-host />
+      <div class="main__panel" [class.main__panel--vazio]="!tabsService.tabs().length">
+        @if (tabsService.tabs().length) {
+          <app-tabs class="main__tabs" />
+        }
+        <app-iframe-host />
+      </div>
     </main>
   </div>
+
+  @if (!homeActive()) {
+    <app-rodape class="workspace-footer" />
+  }
 </div>
 
 @if (paletteOpen()) {

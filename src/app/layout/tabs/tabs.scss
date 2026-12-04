@@ -3,61 +3,142 @@
   min-width: 0;
 }
 
-/* Abas (com rolagem) + botão de unir fixo à direita. */
+/*
+ * Figma "WR muitas Guias" / "WR Guias unidas" (Frame 2147235519):
+ * linha de 34px sobre o fundo cinza do painel (color/bg/weak); gap 4 entre
+ * as guias; a guia ativa é uma "aba" branca que encosta no conteúdo.
+ */
 .tabs-bar {
-  display: flex;
-  align-items: center;
+  position: relative;
   min-width: 0;
+  height: 34px;
 }
 
 .tabs {
-  flex: 1 1 auto;
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
+  height: 100%;
   min-width: 0;
-  height: 50px;
-  padding: 9px;
-  box-sizing: border-box;
+  padding-right: 40px; /* a última guia passa por baixo do botão de unir */
   overflow-x: auto;
   overflow-y: hidden;
-  scrollbar-width: thin;
-  scrollbar-color: #cbd3df transparent;
+  scrollbar-width: none;
 }
 
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+/* Divisória entre guias inativas: 1 x 18, color/bg/weaker. */
+.tabs__divider {
+  flex: 0 0 1px;
+  width: 1px;
+  height: 18px;
+  background: var(--dp-color-bg-weaker);
+}
+
+/* ---------------------------------------------------------------- */
+/* Guia                                                             */
+/* ---------------------------------------------------------------- */
+
 .tab {
+  position: relative;
   display: flex;
   flex: 0 0 auto;
   align-items: center;
-  gap: 8px;
-  height: 32px;
-  max-width: 240px;
-  padding: 0 8px 0 12px;
+  height: 100%;
+}
+
+.tab__body {
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+/*
+ * Guia ativa (Figma "Component 1" / vetor "aba"): corpo branco com cantos
+ * superiores de 10px, 4px de respiro em volta do "Tab nav" e curvas
+ * côncavas na base, que ligam a aba à área de conteúdo.
+ */
+.tab--active {
+  --aba-curva-esq: 4px;
+  --aba-curva-dir: 4px;
+
+  margin: 0 var(--aba-curva-dir) 0 var(--aba-curva-esq);
+}
+
+.tab--active .tab__body {
+  position: relative;
+  align-items: flex-start;
+  /* 1px a mais embaixo: cobre a emenda com o conteúdo. */
+  height: calc(100% + 1px);
+  margin-bottom: -1px;
+  padding: 4px 4px 0;
+  border-radius: 10px 10px 0 0;
+  background: var(--dp-color-bg-static-white);
+}
+
+.tab--active .tab__body::before,
+.tab--active .tab__body::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  pointer-events: none;
+}
+
+.tab--active .tab__body::before {
+  left: calc(var(--aba-curva-esq) * -1);
+  width: var(--aba-curva-esq);
+  height: var(--aba-curva-esq);
+  background: radial-gradient(circle at 0 0, transparent calc(var(--aba-curva-esq) - 0.5px), var(--dp-color-bg-static-white) var(--aba-curva-esq));
+}
+
+.tab--active .tab__body::after {
+  right: calc(var(--aba-curva-dir) * -1);
+  width: var(--aba-curva-dir);
+  height: var(--aba-curva-dir);
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--aba-curva-dir) - 0.5px), var(--dp-color-bg-static-white) var(--aba-curva-dir));
+}
+
+/* Primeira guia (Figma "Tab first"): encostada à esquerda, sem curva; curva de 10px à direita. */
+.tab--active.tab--first {
+  --aba-curva-dir: 10px;
+
+  margin-left: 0;
+}
+
+.tab--active.tab--first .tab__body::before {
+  display: none;
+}
+
+/* Figma "Tab nav": padding 4/8, gap 4, radius lg; paragraph/xs/medium. */
+.tab__nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 26px;
+  padding: 4px 8px;
   box-sizing: border-box;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: var(--tab-inactive-bg);
-  color: var(--tab-inactive-text);
-  transition: background 150ms ease, border-color 150ms ease;
+  border-radius: var(--dp-radius-lg);
+  color: var(--dp-color-text-medium);
+  transition: background 150ms ease, color 150ms ease;
 }
 
-.tab:hover {
-  background: var(--color-neutral-soft);
+.tab:not(.tab--active) .tab__nav:hover {
+  background: var(--dp-color-bg-weaker);
+  color: var(--dp-color-text-strong);
 }
 
-.tab--active,
-.tab--active:hover {
-  background: var(--tab-active-bg);
-  border-color: var(--tab-active-bg);
-  color: var(--tab-active-text);
+.tab--active .tab__nav {
+  color: var(--dp-color-text-strongest);
 }
 
 .tab__select {
   display: flex;
-  flex: 0 1 auto;
   align-items: center;
   min-width: 0;
-  height: 100%;
+  height: 18px;
   padding: 0;
   border: 0;
   background: transparent;
@@ -67,51 +148,52 @@
 }
 
 .tab__title {
+  max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
-  font-size: var(--font-size-sm);
-  font-weight: 500;
-  line-height: 18px;
+  font-family: var(--dp-font-body);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+/* Ícones de 10px no Figma (Phosphor); 12px no Material dão o mesmo traço. */
+.tab__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
 .tab__action {
   display: flex;
-  flex: 0 0 14px;
   align-items: center;
   justify-content: center;
-  width: 14px;
-  height: 22px;
+  width: 12px;
+  height: 18px;
   padding: 0;
   border: 0;
-  border-radius: 4px;
+  border-radius: var(--dp-radius-xs, 2px);
   background: transparent;
   color: inherit;
   cursor: pointer;
+  opacity: 0.85;
 }
 
 .tab__action:hover {
-  background: rgba(128, 145, 166, 0.22);
-}
-
-.tab__action svg {
-  width: 14px;
-  height: 14px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 1.7;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  opacity: 1;
+  color: var(--dp-color-text-strongest);
 }
 
 .tab__select:focus-visible,
-.tab__action:focus-visible {
+.tab__action:focus-visible,
+.tab-union-closed:focus-visible {
   outline: 2px solid var(--dp-color-border-focus);
-  outline-offset: 2px;
+  outline-offset: 1px;
 }
 
 /* Enquanto a aba carrega, o ícone de atualizar gira. */
-.tab__reload--loading svg {
+.tab__reload--loading app-icon {
   animation: tab-reload-spin 800ms linear infinite;
 }
 
@@ -122,60 +204,174 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tab__reload--loading svg {
+  .tab__reload--loading app-icon {
     animation-duration: 2s;
   }
 }
 
 /* ---------------------------------------------------------------- */
-/* Abas unidas: um chip com as duas (Figma "WR Guias unidas")        */
+/* Guias unidas                                                     */
 /* ---------------------------------------------------------------- */
 
-.tab--group {
-  max-width: 440px;
+/*
+ * Paleta dos marcadores (Figma: azul institutional-500 e roxo evolution-400;
+ * borda = a cor 20% mais escura). A linha embaixo da união ativa usa o tom
+ * 600 da mesma cor (azul = color/bg/primary/strong).
+ */
+[data-cor] {
+  --cor-grupo: var(--dp-color-institutional-500);
+  --cor-grupo-linha: var(--dp-color-institutional-600);
+}
+
+[data-cor='1'] {
+  --cor-grupo: var(--dp-color-evolution-400);
+  --cor-grupo-linha: var(--dp-color-evolution-600);
+}
+
+[data-cor='2'] {
+  --cor-grupo: var(--dp-color-energy-400);
+  --cor-grupo-linha: var(--dp-color-energy-600);
+}
+
+[data-cor='3'] {
+  --cor-grupo: var(--dp-color-impulse-300);
+  --cor-grupo-linha: var(--dp-color-impulse-600);
+}
+
+[data-cor='4'] {
+  --cor-grupo: var(--dp-color-horizon-400);
+  --cor-grupo-linha: var(--dp-color-horizon-600);
+}
+
+[data-cor='5'] {
+  --cor-grupo: var(--dp-color-connection-400);
+  --cor-grupo-linha: var(--dp-color-connection-600);
+}
+
+/* Marcador: 13 x 18, radius sm. */
+.tab__chip {
+  display: block;
+  flex: 0 0 13px;
+  width: 13px;
+  height: 18px;
+  box-sizing: border-box;
+  border: 1px solid color-mix(in srgb, var(--cor-grupo) 80%, black);
+  border-radius: var(--dp-radius-sm);
+  background: var(--cor-grupo);
+}
+
+/*
+ * União ativa (Figma "Tab Union"): marcador sobre o cinza, 8px antes da aba
+ * branca com as duas guias; linha de 1px na base, do marcador até o fim.
+ */
+.tab--union {
+  --aba-curva-esq: 3px;
+  --aba-curva-dir: 8px;
+
+  gap: 8px;
+  margin-left: 0;
+  padding-left: 4px;
+}
+
+.tab--union .tab__chip {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.tab--union::after {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  right: calc(var(--aba-curva-dir) * -1);
+  bottom: 0;
+  left: 4px;
+  height: 1px;
+  background: var(--cor-grupo-linha);
+  pointer-events: none;
+}
+
+/* Divisória entre as duas guias da união: 1 x 18, color/bg/weaker. */
+.tab__divider {
+  flex: 0 0 1px;
+  width: 1px;
+  height: 18px;
+  margin-top: 4px;
+  background: var(--dp-color-bg-weaker);
+}
+
+/* União recolhida (Figma "Tab Union close"): botão 17 x 22 com o marcador. */
+.tab-union-closed {
+  display: flex;
+  flex: 0 0 17px;
+  align-items: center;
+  justify-content: center;
+  width: 17px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dp-radius-sm);
+  background: transparent;
   cursor: pointer;
 }
 
-.tab--group .tab__select {
-  max-width: 160px;
-}
-
-.tab__divider {
-  flex: 0 0 1px;
-  align-self: stretch;
-  margin: 6px 2px;
-  background: currentColor;
-  opacity: 0.25;
+.tab-union-closed:hover {
+  background: var(--dp-color-bg-weaker);
 }
 
 /* ---------------------------------------------------------------- */
-/* Botão "Unir guias"                                               */
+/* Botão "Unir guias" (Figma "Guia Button")                          */
 /* ---------------------------------------------------------------- */
+
+/* Degradê de 210px (color/bg/weak a partir de 28%) sobre o fim da lista. */
+.tabs__union {
+  position: absolute;
+  top: 3px;
+  right: 0;
+  display: flex;
+  justify-content: flex-end;
+  width: 28px;
+  padding: 2px;
+  background: linear-gradient(to left, var(--dp-color-bg-weak) 28.22%, transparent);
+  pointer-events: none;
+  transition: width 150ms ease;
+}
+
+.tabs-bar--rolagem:not(.tabs-bar--fim) .tabs__union {
+  width: 210px;
+}
 
 .tabs__union-trigger {
   display: flex;
   align-items: center;
   justify-content: center;
-  flex: 0 0 32px;
-  width: 32px;
-  height: 32px;
-  margin-right: 9px;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
   padding: 0;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: var(--tab-inactive-bg);
-  color: var(--color-neutral-intense);
+  box-sizing: border-box;
+  border: 0.75px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-md);
+  background: var(--dp-color-surface-default);
+  color: var(--dp-color-text-strongest);
   cursor: pointer;
+  pointer-events: auto;
 }
 
-.tabs__union-trigger:hover:not(:disabled),
-.tabs__union-trigger--open {
-  background: var(--color-neutral-soft);
+.tabs__union-trigger:hover:not(:disabled) {
+  background: var(--dp-color-bg-weaker);
+}
+
+/* Aberto (Figma "Hover"): sem borda, fundo color/bg/weak, ícone x. */
+.tabs__union-trigger--open,
+.tabs__union-trigger--open:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--dp-color-bg-weak);
 }
 
 .tabs__union-trigger:disabled {
-  color: var(--color-neutral-subtle);
+  color: var(--dp-color-text-weak, var(--dp-color-text-medium));
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .tabs__union-trigger:focus-visible {
@@ -184,7 +380,7 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Painel "Guias abertas"                                           */
+/* Painel "Guias abertas" (Figma "Trocar Visão - Grupo")             */
 /* ---------------------------------------------------------------- */
 
 .union-backdrop {
@@ -198,132 +394,190 @@
   z-index: 1000;
   display: flex;
   flex-direction: column;
-  width: 248px;
+  width: 180px;
   max-height: calc(100vh - 160px);
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 12px;
-  background: var(--surface-panel);
-  box-shadow: 0 16px 48px rgba(3, 7, 18, 0.16), 0 2px 6px rgba(3, 7, 18, 0.06);
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 0.75px solid var(--dp-color-border-weak);
+  border-radius: 9px;
+  background: var(--dp-color-surface-default);
+  box-shadow: 0 0 0 3px rgba(243, 244, 246, 0.32);
+  font-family: var(--dp-font-body);
   animation: union-in 120ms ease-out;
 }
 
 .union__header {
-  padding: 16px 16px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 12px 0;
 }
 
 .union__title {
   margin: 0;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-md);
-  font-weight: var(--font-weight-semibold);
-  line-height: var(--line-height-text);
+  color: var(--dp-color-text-strongest);
+  font-size: 12px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
 }
 
 .union__subtitle {
-  margin: 2px 0 0;
-  color: var(--color-neutral-base);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-text);
+  margin: 0;
+  color: var(--dp-color-text-medium);
+  font-size: 10.5px;
+  font-weight: var(--font-weight-regular);
+  line-height: 1.5;
 }
 
-/* ~5 guias visíveis, com rolagem. */
+/* Lista com rolagem (indicador de 3px, color/bg/weak); ~5 guias visíveis. */
 .union__list {
-  max-height: 180px;
-  margin: 0;
-  padding: 4px 8px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 150px;
+  margin: 12px 0;
+  padding: 0 6px 0 12px;
   overflow-y: auto;
   list-style: none;
   scrollbar-width: thin;
-  scrollbar-color: var(--color-neutral-light) transparent;
+  scrollbar-color: var(--dp-color-bg-weak) transparent;
 }
 
+.union__list::-webkit-scrollbar {
+  width: 3px;
+}
+
+.union__list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--dp-color-bg-weak);
+}
+
+/* Checkbox do DS: 20px, radius sm, borda 2px; marcado = field/bg/selected + check. */
 .union__option {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 6px 8px;
-  border-radius: 6px;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-text);
+  gap: 6px;
+  min-width: 0;
   cursor: pointer;
 }
 
-.union__option:hover {
-  background: var(--color-neutral-soft);
+.union__box {
+  position: relative;
+  display: flex;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
 }
 
-.union__option input {
-  width: 16px;
-  height: 16px;
+.union__box input {
+  width: 20px;
+  height: 20px;
   margin: 0;
-  accent-color: var(--color-brand-secondary-base);
+  box-sizing: border-box;
+  border: 2px solid var(--dp-color-field-border-control);
+  border-radius: var(--dp-radius-sm);
+  background: var(--dp-color-field-bg-default);
   cursor: pointer;
+  appearance: none;
+}
+
+.union__box input:checked {
+  border-color: var(--dp-color-field-bg-selected);
+  background: var(--dp-color-field-bg-selected);
+}
+
+.union__box input:focus-visible {
+  outline: 2px solid var(--dp-color-border-focus);
+  outline-offset: 2px;
+}
+
+.union__check {
+  position: absolute;
+  inset: 3px;
+  display: none;
+  color: var(--dp-color-field-icon-selected, #fff);
+  pointer-events: none;
+}
+
+.union__box input:checked + .union__check {
+  display: flex;
 }
 
 .union__option-title {
-  min-width: 0;
   overflow: hidden;
+  color: var(--dp-color-text-strongest);
+  font-size: 14px;
+  line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .union__empty {
-  margin: 0;
-  padding: 8px 16px 12px;
-  color: var(--color-neutral-base);
-  font-size: var(--font-size-sm);
+  margin: 12px;
+  color: var(--dp-color-text-medium);
+  font-size: 12px;
+  line-height: 1.5;
 }
 
 .union__footer {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 12px 16px 16px;
-  border-top: 1px solid var(--color-neutral-light);
+  padding: 12px;
+  border-top: 0.75px solid var(--dp-color-border-weak);
 }
 
+/* Botão secundário (amarelo) do DS: 30px, radius lg, 10.5 semibold. */
 .union__submit {
   width: 100%;
-  height: 36px;
+  height: 30px;
+  padding: 0 12px;
   border: 0;
-  border-radius: 8px;
-  background: var(--color-brand-primary-base);
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-sm);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-button-bg-secondary-default);
+  color: var(--dp-color-button-text-secondary-default);
+  font-family: inherit;
+  font-size: 10.5px;
   font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
   cursor: pointer;
 }
 
 .union__submit:hover:not(:disabled) {
-  background: var(--color-brand-primary-strong);
+  background: var(--dp-color-button-bg-secondary-hover);
+}
+
+.union__submit:active:not(:disabled) {
+  background: var(--dp-color-button-bg-secondary-pressed);
 }
 
 .union__submit:disabled {
-  background: var(--color-brand-primary-soft);
-  color: var(--color-neutral-base);
+  background: var(--dp-color-button-bg-disabled);
+  color: var(--dp-color-button-text-secondary-disabled);
   cursor: not-allowed;
-}
-
-.union__separate {
-  width: 100%;
-  height: 32px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: transparent;
-  color: var(--color-neutral-intense);
-  font-size: var(--font-size-sm);
-  cursor: pointer;
-}
-
-.union__separate:hover {
-  background: var(--color-neutral-soft);
 }
 
 .union__submit:focus-visible,
 .union__separate:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-button-border-secondary-focus, var(--dp-color-border-focus));
   outline-offset: 2px;
+}
+
+.union__separate {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dp-color-text-medium);
+  font-family: inherit;
+  font-size: 10.5px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.union__separate:hover {
+  color: var(--dp-color-text-strongest);
 }
 
 @keyframes union-in {

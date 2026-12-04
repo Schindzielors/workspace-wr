@@ -1,0 +1,35 @@
+:host {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.footer {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 20px;
+}
+
+.footer__logo {
+  display: block;
+  width: 84px;
+  height: 20px;
+}
+
+.footer__version {
+  display: flex;
+  gap: 4px;
+  font-size: var(--font-size-sm);
+  line-height: var(--line-height-text);
+}
+
+/* paragraph/xs: rótulo regular text/strong, número medium text/strongest. */
+.footer__version-label {
+  color: var(--dp-color-text-strong);
+}
+
+.footer__version-number {
+  color: var(--dp-color-text-strongest);
+  font-weight: var(--font-weight-medium);
+}
