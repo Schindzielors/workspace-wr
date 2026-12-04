@@ -1,0 +1,29 @@
+<div class="backdrop" (click)="fechar.emit()" aria-hidden="true"></div>
+
+<nav class="apps-menu" aria-label="Aplicações" [style.top.px]="top()" [style.right.px]="right()">
+  <button type="button" class="apps-menu__card" (click)="escolhido.emit('conectores')">
+    <span class="apps-menu__text">
+      <span class="apps-menu__heading">
+        <span class="apps-menu__icon" aria-hidden="true">
+          <span class="apps-menu__icon-inner"><app-icon name="usb" [size]="16" /></span>
+        </span>
+        <span class="apps-menu__title">Conectores</span>
+      </span>
+      <span class="apps-menu__description">Acesse o rodopar para cadastrar, ajustar e remover informações.</span>
+    </span>
+    <span class="apps-menu__go" aria-hidden="true"><app-icon name="arrow_outward" [size]="20" /></span>
+  </button>
+
+  <button type="button" class="apps-menu__card" (click)="escolhido.emit('paineis')">
+    <span class="apps-menu__text">
+      <span class="apps-menu__heading">
+        <span class="apps-menu__icon" aria-hidden="true">
+          <span class="apps-menu__icon-inner"><app-icon name="grid_on" [size]="16" /></span>
+        </span>
+        <span class="apps-menu__title">Painéis</span>
+      </span>
+      <span class="apps-menu__description">Acesse seus painéis para gerenciar, solicitar novos ou desativar.</span>
+    </span>
+    <span class="apps-menu__go" aria-hidden="true"><app-icon name="arrow_outward" [size]="20" /></span>
+  </button>
+</nav>

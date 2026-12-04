@@ -34,12 +34,13 @@
 
       <div class="header__user-area">
         <!-- Figma "Header Icon Button": aplicações e notificações. -->
-        <button type="button" class="header__icon-button header__apps" title="Aplicações (em desenvolvimento)"
-          aria-label="Aplicações (em desenvolvimento)" disabled>
+        <button #appsTrigger type="button" class="header__icon-button header__apps" appTooltip="Conectores e painéis"
+          aria-label="Conectores e painéis" aria-haspopup="dialog" [attr.aria-expanded]="appsOpen()"
+          [class.header__icon-button--ativo]="appsOpen()" (click)="toggleApps()">
           <app-icon name="grid_view" [size]="20" />
         </button>
 
-        <button type="button" class="header__icon-button" title="Notificações" aria-label="Notificações"
+        <button type="button" class="header__icon-button" appTooltip="Notificações" aria-label="Notificações"
           aria-haspopup="dialog" [attr.aria-expanded]="userPanel() === 'notificacoes'"
           (click)="openUserPanel('notificacoes')">
           <app-icon name="notifications" [size]="20" />
@@ -109,6 +110,11 @@
 @if (paletteOpen()) {
   <app-command-palette [applications]="applications()"
     (escolhido)="runPaletteAction($event)" (fechar)="closePalette()" />
+}
+
+@if (appsOpen()) {
+  <app-apps-menu [top]="appsPosicao().top" [right]="appsPosicao().right"
+    (escolhido)="abrirDaHome($event)" (fechar)="closeApps()" />
 }
 
 @if (visaoOpen()) {

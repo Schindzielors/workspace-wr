@@ -1,0 +1,48 @@
+/* Tooltip do DS (Figma "Toltip"); inserido no body pela diretiva appTooltip. */
+.dp-tooltip {
+  position: fixed;
+  z-index: 2000;
+  max-width: 194px;
+  padding: 4px 8px;
+  box-sizing: border-box;
+  border-radius: var(--dp-radius-sm);
+  background: var(--dp-color-bg-strongest);
+  color: var(--dp-color-text-inverse);
+  font-family: var(--dp-font-body);
+  font-size: 10px;
+  font-weight: 400;
+  line-height: 16px;
+  pointer-events: none;
+  animation: dp-tooltip-in 100ms ease-out;
+}
+
+/* Seta do Figma (10 x 8, ponta arredondada), centrada no elemento. */
+.dp-tooltip::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: var(--seta-x, 50%);
+  width: 10px;
+  height: 8px;
+  background: inherit;
+  clip-path: path('M0.2 1.6C-0.29 0.94 0.18 0 1 0H9C9.83 0 10.3 0.94 9.8 1.6L5.8 6.93C5.4 7.47 4.6 7.47 4.2 6.93L0.2 1.6Z');
+  transform: translate(-50%, -1px);
+}
+
+.dp-tooltip--embaixo::after {
+  top: auto;
+  bottom: 100%;
+  transform: translate(-50%, 1px) rotate(180deg);
+}
+
+@keyframes dp-tooltip-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dp-tooltip {
+    animation: none;
+  }
+}

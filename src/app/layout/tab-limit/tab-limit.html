@@ -10,9 +10,12 @@
     @for (tab of tabsService.tabs(); track tab.id; let i = $index) {
       <li>
         <label class="limit__option">
-          <input type="checkbox" [checked]="selecionadas().has(tab.id)"
-            [attr.data-autofocus]="i === 0 ? '' : null"
-            (change)="alternar(tab.id)" />
+          <span class="limit__box">
+            <input type="checkbox" [checked]="selecionadas().has(tab.id)"
+              [attr.data-autofocus]="i === 0 ? '' : null"
+              (change)="alternar(tab.id)" />
+            <app-icon class="limit__check" name="check" [size]="14" aria-hidden="true" />
+          </span>
           <span class="limit__option-title" [title]="tab.title">{{ tab.title }}</span>
         </label>
       </li>
@@ -22,7 +25,7 @@
   <footer panel-footer class="limit__footer">
     <button type="button" class="limit__submit" [disabled]="!selecionadas().size" (click)="confirmar()"
       [attr.aria-label]="'Fechar ' + selecionadas().size + ' guia(s) e abrir a nova'">
-      Selecionar
+      Fechar guias selecionadas
     </button>
   </footer>
 </app-panel>

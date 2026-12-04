@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 
 import { MAX_ABAS, WorkspaceTabsService } from '../../features/workspace/service/workspace-tabs.service';
+import { Icon } from '../../shared/icon/icon';
 import { Panel } from '../../shared/panel/panel';
 
 /**
@@ -12,7 +13,7 @@ import { Panel } from '../../shared/panel/panel';
  */
 @Component({
   selector: 'app-tab-limit',
-  imports: [Panel],
+  imports: [Panel, Icon],
   templateUrl: './tab-limit.html',
   styleUrl: './tab-limit.scss',
   changeDetection: ChangeDetectionStrategy.OnPush

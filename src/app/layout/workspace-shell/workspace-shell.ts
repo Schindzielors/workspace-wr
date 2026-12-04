@@ -3,6 +3,8 @@ import { Component, computed, effect, ElementRef, inject, OnInit, signal, untrac
 import { ApplicationRail } from '../application-rail/application-rail';
 import { ApplicationMenu } from '../application-menu/application-menu';
 import { Tabs } from '../tabs/tabs';
+import { AppsMenu, AppsMenuDestino } from '../apps-menu/apps-menu';
+import { Tooltip } from '../../shared/tooltip/tooltip';
 import { Rodape } from '../../shared/rodape/rodape';
 import { Icon } from '../../shared/icon/icon';
 import { Home, HomeTelaSolicitada } from '../../features/home/home';
@@ -42,7 +44,9 @@ import { urlDaTela } from '../../features/workspace/utils/workspace-url';
     UserNotifications,
     TabLimit,
     Avatar,
-    Rodape
+    Rodape,
+    AppsMenu,
+    Tooltip
   ],
   templateUrl: './workspace-shell.html',
   styleUrl: './workspace-shell.scss',
@@ -309,6 +313,48 @@ export class WorkspaceShell implements OnInit {
 
   showHome(): void {
     this.homeActive.set(true);
+  }
+
+  // ---------------------------------------------------------------------
+  // Botão de aplicações (Figma "Conectores"): atalhos para a Home
+  // ---------------------------------------------------------------------
+
+  private readonly appsTrigger = viewChild<ElementRef<HTMLButtonElement>>('appsTrigger');
+  readonly appsOpen = signal(false);
+  readonly appsPosicao = signal({ top: 88, right: 12 });
+
+  toggleApps(): void {
+    if (this.appsOpen()) {
+      this.closeApps();
+      return;
+    }
+
+    // 12px abaixo do botão, alinhado à direita dele (Figma).
+    const botao = this.appsTrigger()?.nativeElement.getBoundingClientRect();
+
+    if (botao) {
+      this.appsPosicao.set({
+        top: botao.bottom + 12,
+        right: Math.max(window.innerWidth - botao.right, 12)
+      });
+    }
+
+    this.appsOpen.set(true);
+  }
+
+  closeApps(): void {
+    this.appsOpen.set(false);
+    this.appsTrigger()?.nativeElement.focus();
+  }
+
+  /** Abre a Home e leva até a seção escolhida (Conectores ou Painéis). */
+  abrirDaHome(destino: AppsMenuDestino): void {
+    this.appsOpen.set(false);
+    this.showHome();
+
+    setTimeout(() =>
+      document.getElementById(`home-${destino}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+    );
   }
 
   /** Abre, a partir da Home, uma tela de uma aplicação em uma aba. */
