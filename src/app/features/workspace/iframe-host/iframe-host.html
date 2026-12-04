@@ -11,7 +11,7 @@
         @for (linha of linhasVazias; track $index) {
           <li class="empty-state__row">
             @for (coluna of colunasVazias; track $index) {
-              <span class="empty-state__cell" [style.--w.px]="coluna[0]" [style.--b.px]="coluna[1]"><span></span></span>
+              <span class="empty-state__cell" [style.--w]="coluna[0]" [style.--b]="coluna[1]"><span></span></span>
             }
           </li>
         }
