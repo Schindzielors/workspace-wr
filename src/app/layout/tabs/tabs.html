@@ -1,36 +1,62 @@
-<div class="tabs-bar">
-  <div class="tabs" role="tablist" aria-label="Abas abertas">
-    @for (item of itens(); track item.chave) {
+<!--
+  Figma "WR muitas Guias" / "WR Guias unidas": a guia ativa é uma "aba" branca
+  ligada à área de conteúdo; as inativas ficam sobre o fundo cinza. Uniões
+  ativas mostram o marcador colorido + as duas guias; inativas, só o marcador.
+-->
+<div class="tabs-bar" [class.tabs-bar--rolagem]="temRolagem()" [class.tabs-bar--fim]="rolagemNoFim()">
+  <div #lista class="tabs" role="tablist" aria-label="Abas abertas"
+    (scroll)="atualizarRolagem()" (wheel)="rolarComRoda($event)">
+    @for (item of itens(); track item.chave; let primeiro = $first) {
+      @if (item.separador) {
+        <span class="tabs__divider" aria-hidden="true"></span>
+      }
+
       @if (item.grupo) {
-        <!-- Abas unidas (tela dividida): um chip com as duas. -->
-        <div class="tab tab--group" [class.tab--active]="item.ativo"
-          (click)="$event.target === $event.currentTarget && activate(item.abas[0].id)"
-          [attr.aria-label]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title">
-          @for (tab of item.abas; track tab.id; let ultimo = $last) {
-            <ng-container [ngTemplateOutlet]="conteudoAba" [ngTemplateOutletContext]="{ $implicit: tab, ativo: item.ativo }" />
-            @if (!ultimo) {
-              <span class="tab__divider" aria-hidden="true"></span>
-            }
-          }
-        </div>
+        @if (item.ativo) {
+          <div class="tab tab--active tab--union" [attr.data-cor]="item.cor"
+            [attr.aria-label]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title">
+            <span class="tab__chip" aria-hidden="true"></span>
+            <div class="tab__body">
+              @for (tab of item.abas; track tab.id; let ultimo = $last) {
+                <ng-container [ngTemplateOutlet]="conteudoAba" [ngTemplateOutletContext]="{ $implicit: tab, ativo: true }" />
+                @if (!ultimo) {
+                  <span class="tab__divider" aria-hidden="true"></span>
+                }
+              }
+            </div>
+          </div>
+        } @else {
+          <!-- União recolhida (Figma "Tab Union close"): só o marcador. -->
+          <button type="button" class="tab-union-closed" role="tab" aria-selected="false"
+            [attr.data-cor]="item.cor"
+            [title]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title"
+            [attr.aria-label]="'Abrir guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title"
+            (click)="activate(item.abas[0].id)">
+            <span class="tab__chip" aria-hidden="true"></span>
+          </button>
+        }
       } @else {
-        <div class="tab" [class.tab--active]="item.ativo">
-          <ng-container [ngTemplateOutlet]="conteudoAba" [ngTemplateOutletContext]="{ $implicit: item.abas[0], ativo: item.ativo }" />
+        <div class="tab" [class.tab--active]="item.ativo" [class.tab--first]="primeiro">
+          <div class="tab__body">
+            <ng-container [ngTemplateOutlet]="conteudoAba" [ngTemplateOutletContext]="{ $implicit: item.abas[0], ativo: item.ativo }" />
+          </div>
         </div>
       }
     }
   </div>
 
-  <!-- Unir guias (tela dividida) -->
-  <button #uniaoTrigger type="button" class="tabs__union-trigger"
-    [class.tabs__union-trigger--open]="uniaoAberta()"
-    aria-haspopup="dialog" [attr.aria-expanded]="uniaoAberta()"
-    [disabled]="!podeAbrirUniao()"
-    [title]="podeAbrirUniao() ? 'Unir guias (tela dividida)' : 'Abra pelo menos 2 guias para unir'"
-    [attr.aria-label]="uniaoAberta() ? 'Fechar união de guias' : 'Unir guias'"
-    (click)="alternarUniao()">
-    <app-icon [name]="uniaoAberta() ? 'close' : 'content_copy'" [size]="16" />
-  </button>
+  <!-- Unir guias (Figma "Guia Button"), sobre um degradê à direita. -->
+  <div class="tabs__union">
+    <button #uniaoTrigger type="button" class="tabs__union-trigger"
+      [class.tabs__union-trigger--open]="uniaoAberta()"
+      aria-haspopup="dialog" [attr.aria-expanded]="uniaoAberta()"
+      [disabled]="!podeAbrirUniao()"
+      [title]="podeAbrirUniao() ? 'Unir guias (tela dividida)' : 'Abra pelo menos 2 guias para unir'"
+      [attr.aria-label]="uniaoAberta() ? 'Fechar união de guias' : 'Unir guias'"
+      (click)="alternarUniao()">
+      <app-icon [name]="uniaoAberta() ? 'close' : 'select_window'" [size]="14" />
+    </button>
+  </div>
 </div>
 
 @if (uniaoAberta()) {
@@ -48,9 +74,12 @@
         @for (tab of abasDisponiveis(); track tab.id; let i = $index) {
           <li>
             <label class="union__option">
-              <input type="checkbox" [checked]="selecionadas().includes(tab.id)"
-                [attr.data-autofocus]="i === 0 ? '' : null"
-                (change)="alternarSelecao(tab.id)" />
+              <span class="union__box">
+                <input type="checkbox" [checked]="selecionadas().includes(tab.id)"
+                  [attr.data-autofocus]="i === 0 ? '' : null"
+                  (change)="alternarSelecao(tab.id)" />
+                <app-icon class="union__check" name="check" [size]="14" aria-hidden="true" />
+              </span>
               <span class="union__option-title" [title]="tab.title">{{ tab.title }}</span>
             </label>
           </li>
@@ -74,26 +103,25 @@
 }
 
 <ng-template #conteudoAba let-tab let-ativo="ativo">
-  <button type="button" class="tab__select" role="tab"
-    [attr.aria-selected]="ativo"
-    [attr.title]="tab.title" (click)="activate(tab.id)">
-    <span class="tab__title">{{ tab.title }}</span>
-  </button>
-  <button type="button" class="tab__action tab__reload"
-    [class.tab__reload--loading]="tabsService.isLoading(tab.id)"
-    [attr.aria-label]="'Atualizar ' + tab.title" title="Atualizar"
-    (click)="reload($event, tab.id)">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M20 11a8 8 0 1 0-2.3 5.7" />
-      <path d="M20 4v7h-7" />
-    </svg>
-  </button>
-  <button type="button" class="tab__action tab__close"
-    [attr.aria-label]="'Fechar ' + tab.title" title="Fechar"
-    (click)="close($event, tab.id)">
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <path d="M6 6l12 12" />
-      <path d="M18 6 6 18" />
-    </svg>
-  </button>
+  <!-- Figma "Tab nav": título + atualizar + fechar. -->
+  <div class="tab__nav">
+    <button type="button" class="tab__select" role="tab"
+      [attr.aria-selected]="ativo"
+      [attr.title]="tab.title" (click)="activate(tab.id)">
+      <span class="tab__title">{{ tab.title }}</span>
+    </button>
+    <span class="tab__actions">
+      <button type="button" class="tab__action tab__reload"
+        [class.tab__reload--loading]="tabsService.isLoading(tab.id)"
+        [attr.aria-label]="'Atualizar ' + tab.title" title="Atualizar"
+        (click)="reload($event, tab.id)">
+        <app-icon name="refresh" [size]="12" />
+      </button>
+      <button type="button" class="tab__action tab__close"
+        [attr.aria-label]="'Fechar ' + tab.title" title="Fechar"
+        (click)="close($event, tab.id)">
+        <app-icon name="close" [size]="12" />
+      </button>
+    </span>
+  </div>
 </ng-template>

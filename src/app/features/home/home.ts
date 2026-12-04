@@ -2,7 +2,7 @@ import { CdkDrag, CdkDragDrop, CdkDragHandle, CdkDragPlaceholder, CdkDropList, m
 import { ChangeDetectionStrategy, Component, computed, inject, OnInit, output, signal } from '@angular/core';
 
 import { Icon } from '../../shared/icon/icon';
-import { environment } from '../../../environments/environment';
+import { Rodape } from '../../shared/rodape/rodape';
 import { HomeSection } from './home-section/home-section';
 import { HomeService } from './service/home.service';
 import { WorkspaceFavorito } from '../workspace/model/workspace-favorito.model';
@@ -34,7 +34,7 @@ export interface HomeTelaSolicitada {
  */
 @Component({
   selector: 'app-home',
-  imports: [Icon, HomeSection, CdkDropList, CdkDrag, CdkDragHandle, CdkDragPlaceholder],
+  imports: [Icon, HomeSection, Rodape, CdkDropList, CdkDrag, CdkDragHandle, CdkDragPlaceholder],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -64,7 +64,6 @@ export class Home implements OnInit {
   readonly conectores = signal<HomeConector[] | null>(null);
   readonly paineis = signal<HomePainel[] | null>(null);
 
-  readonly versao = environment.version;
 
   protected readonly statusLabel: Record<HomeConectorStatus, string> = {
     'ativo': 'Ativo',

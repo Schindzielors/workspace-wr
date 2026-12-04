@@ -3,6 +3,7 @@ import { Component, computed, effect, ElementRef, inject, OnInit, signal, untrac
 import { ApplicationRail } from '../application-rail/application-rail';
 import { ApplicationMenu } from '../application-menu/application-menu';
 import { Tabs } from '../tabs/tabs';
+import { Rodape } from '../../shared/rodape/rodape';
 import { Icon } from '../../shared/icon/icon';
 import { Home, HomeTelaSolicitada } from '../../features/home/home';
 import { CommandPalette } from '../command-palette/command-palette';
@@ -40,7 +41,8 @@ import { urlDaTela } from '../../features/workspace/utils/workspace-url';
     UserSettings,
     UserNotifications,
     TabLimit,
-    Avatar
+    Avatar,
+    Rodape
   ],
   templateUrl: './workspace-shell.html',
   styleUrl: './workspace-shell.scss',
