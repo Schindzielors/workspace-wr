@@ -67,7 +67,7 @@
   <div class="workspace-body" [class.workspace-body--menu-collapsed]="menuCollapsed()"
     [class.workspace-body--no-menu]="!showSideMenu()"
     [hidden]="homeActive()">
-    <!-- Aplicações sem menu (ex.: Rodopar) não têm menu lateral. -->
+    <!-- Em aplicações sem menu (ex.: Rodopar) continua o menu da última com menu (WR). -->
     @if (showSideMenu()) {
       @if (menuCollapsed()) {
         <aside class="menu-collapsed" aria-label="Menu recolhido">
@@ -77,7 +77,7 @@
       </aside>
       }
       @if (!menuCollapsed()) {
-        <app-application-menu [application]="activeApplication()" (collapseRequested)="toggleMenu()" />
+        <app-application-menu [application]="menuApplication()" (collapseRequested)="toggleMenu()" />
       }
     }
     <main class="main">
