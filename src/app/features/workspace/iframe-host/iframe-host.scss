@@ -75,10 +75,14 @@
   overflow: hidden;
 }
 
-/* Tabela "fantasma": linhas de 37px a partir de 51px do topo. */
+/*
+ * Tabela "fantasma": 18 linhas de 37px, centralizada na área (no Figma,
+ * 51px acima e abaixo em 768px de altura).
+ */
 .empty-state__rows {
   position: absolute;
-  top: 51px;
+  top: 50%;
+  transform: translateY(-50%);
   right: -5px;
   left: -4px;
   margin: 0;
@@ -94,8 +98,13 @@
   background: var(--dp-color-surface-default);
 }
 
+/*
+ * Colunas proporcionais à tabela do Figma (1170px): ocupam a largura toda
+ * em qualquer tela, com as barras na mesma proporção dentro de cada coluna.
+ */
 .empty-state__cell {
-  flex: 0 0 var(--w);
+  flex: 0 0 calc(var(--w) * 100% / 1170);
+  min-width: 0;
   padding: 12px 0 0 8px;
   box-sizing: border-box;
 }
@@ -104,15 +113,16 @@
   padding-left: 12px;
 }
 
-.empty-state__cell:last-child {
-  flex-grow: 1;
-}
-
 .empty-state__cell span {
   display: block;
-  width: var(--b);
+  width: calc(var(--b) * 100% / (var(--w) - 8));
+  max-width: 100%;
   height: 13px;
   background: var(--dp-color-bg-weaker);
+}
+
+.empty-state__cell:first-child span {
+  width: 16px;
 }
 
 /* Mancha branca desfocada (612 x 243, blur 150) atrás da mensagem. */
