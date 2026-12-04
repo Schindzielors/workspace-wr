@@ -1,9 +1,12 @@
-/* Source: Figma Style Guide > 6 · Typography */
+/*
+ * Tipografia - Datapar DS (Figma > Typography): Exo 2 nos títulos
+ * (heading/*) e Plus Jakarta Sans no resto (paragraph/*, caption/*).
+ * Tamanhos da coluna "Workspace" da escala do DS.
+ */
 :root {
-  --font-family-sans: "Google Sans", Arial, sans-serif;
-  --font-family-display: "Google Sans", Arial, sans-serif;
-  /* Caption/xs/medium usa Inter no Figma. */
-  --font-family-caption: "Inter", Arial, sans-serif;
+  --font-family-sans: var(--dp-font-body);
+  --font-family-display: var(--dp-font-heading);
+  --font-family-caption: var(--dp-font-body);
   --font-size-xs: 10px;
   --font-size-sm: 12px;
   --font-size-md: 14px;

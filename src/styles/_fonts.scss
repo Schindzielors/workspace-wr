@@ -1,0 +1,27 @@
+/*
+ * Fontes do Datapar DS, servidas pelo próprio Workspace (sem pacote npm e sem
+ * Google Fonts). O build copia os arquivos para dist/media.
+ *
+ * - Exo 2: títulos (--dp-font-heading)
+ * - Plus Jakarta Sans: textos, botões, campos e legendas (--dp-font-body)
+ *
+ * Origem: arquivos variáveis (eixo de peso) do Google Fonts entregues pela
+ * Insany (pasta "Tipografias"), convertidos para woff2 e limitados ao
+ * alfabeto latino com acentos (pyftsubset, fontTools). Licença OFL em cada
+ * pasta.
+ */
+@font-face {
+  font-family: 'Exo 2';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./fonts/exo-2/exo-2-variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Plus Jakarta Sans';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('./fonts/plus-jakarta-sans/plus-jakarta-sans-variable.woff2') format('woff2');
+}
