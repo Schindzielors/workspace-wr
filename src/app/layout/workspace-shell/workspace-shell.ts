@@ -290,6 +290,21 @@ export class WorkspaceShell implements OnInit {
     });
   }
 
+  /**
+   * "Adicionar favoritos" da Home: abre a primeira aplicação com menu (WR),
+   * com o menu lateral aberto, para o usuário marcar a estrela nas telas.
+   */
+  abrirMenuParaFavoritar(): void {
+    const aplicacao = this.applications().find(application => application.possuiMenu);
+
+    if (!aplicacao) {
+      return;
+    }
+
+    this.menuCollapsed.set(false);
+    this.selectApplication(aplicacao.id);
+  }
+
   showHome(): void {
     this.homeActive.set(true);
   }

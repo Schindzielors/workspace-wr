@@ -70,6 +70,8 @@ export class HomeService {
         return 'em-analise';
       case 'AGUARDANDO_CONFIGURACAO':
         return 'aguardando-configuracao';
+      case 'DISPONIVEL':
+        return 'disponivel';
       default:
         return 'inativo';
     }

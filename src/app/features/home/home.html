@@ -1,7 +1,7 @@
 <div class="home">
-  <div class="home__top">
-    <!-- Figma "Greeting Container" -->
-    <section class="greeting">
+  <!-- Figma "Header user" > "Greeting Container" -->
+  <section class="greeting">
+    <div class="greeting__message">
       <h1 class="greeting__title">
         @if (usuario(); as usuario) {
           Olá, {{ usuario.nome }}!
@@ -9,28 +9,20 @@
           Olá!
         }
       </h1>
-      <p class="greeting__message">
-        Boas-vindas, sua plataforma completa para todo seu processo de logística
-      </p>
-    </section>
+      <p class="greeting__text">Acompanhe sua operação de transporte e logística.</p>
+    </div>
+    <img class="greeting__truck" src="images/home/saudacao-caminhao.png" alt="" width="170" height="69" />
+  </section>
 
-    <!-- Figma "Banner" -->
-    <aside class="banner" aria-label="Datapar">
-      <p class="banner__text">
-        <span class="banner__text--muted">Gestão inteligente de </span>
-        <span>logística e operações.</span>
-      </p>
-      <span class="logo banner__logo" aria-hidden="true">datapar</span>
-    </aside>
-  </div>
-
-  <div class="home__columns">
+<div class="home__columns">
     <!-- Favoritos -->
     <app-home-section
       icon="star"
       titulo="Favoritos"
       descricao="Tenha um acesso rápido as suas funcionalidades favoritas que você mais utiliza no dia a dia."
-      [total]="favoritos()?.length ?? null">
+      [total]="favoritos()?.length ?? null"
+      [acao]="favoritos()?.length === 0 ? 'Adicionar favoritos' : undefined"
+      (acaoClicada)="adicionarFavoritos.emit()">
       @if (erroFavoritos()) {
         <p class="load-error">Não foi possível carregar os favoritos.</p>
       }
@@ -45,7 +37,7 @@
                 <div class="nav-item">
                   <span class="nav-item__handle" cdkDragHandle
                     title="Arraste para reordenar" aria-label="Arraste para reordenar">
-                    <app-icon name="drag_indicator" [size]="20" />
+                    <app-icon name="menu" [size]="20" />
                   </span>
                   <button type="button" class="nav-item__open" [title]="favorito.titulo"
                     (click)="abrirFavorito(favorito)">
@@ -66,16 +58,38 @@
             }
           </ul>
         } @else {
-          <div class="empty">
-            <span class="empty__icon"><app-icon name="star" [size]="20" /></span>
-            <p class="empty__title">Nenhum favorito adicionado</p>
-            <p class="empty__text">Clique na estrela ao lado de uma tela no menu para acessá-la rapidamente por aqui.</p>
+          <!-- Figma "Home - Primeiro acesso Full": ilustração de lista vazia -->
+          <div class="empty-illustration" role="img"
+            aria-label="Nenhum favorito adicionado. Clique na estrela ao lado de uma tela no menu para adicionar.">
+            @for (escala of escalasIlustracao; track $index) {
+              <div class="skeleton skeleton--favorito" [class.skeleton--destaque]="$index === 2"
+                [style.--s]="escala">
+                <div class="skeleton__path"><span></span><span></span><span></span></div>
+                <span class="skeleton__line"></span>
+              </div>
+            }
           </div>
         }
       }
     </app-home-section>
 
     <!-- Conectores -->
+    @if (conectores()?.length === 0) {
+      <!-- Figma "Home - Sem Conectores para uso" > "Card banner" -->
+      <section class="connectors-banner" aria-label="Conectores">
+        <img class="connectors-banner__image" src="images/home/conectores-fundo.png" alt="" (error)="esconderImagem($event)" />
+        <span class="connectors-banner__gradient"></span>
+        <img class="connectors-banner__image" src="images/home/conectores-caminhao.png" alt="" (error)="esconderImagem($event)" />
+        <div class="connectors-banner__content">
+          <div class="connectors-banner__text">
+            <h2 class="connectors-banner__title">Conectores</h2>
+            <p class="connectors-banner__description">Solicite a ativação dos conectores e tenha uma melhor experiência dentro do sistema.</p>
+          </div>
+          <button type="button" class="connectors-banner__button" disabled
+            title="Solicitar ativação (em desenvolvimento)">Solicitar Ativação</button>
+        </div>
+      </section>
+    } @else {
     <app-home-section
       icon="usb"
       titulo="Conectores"
@@ -98,6 +112,8 @@
                       <span class="connector__logo">
                         @if (conector.logoUrl) {
                           <img [src]="conector.logoUrl" alt="" />
+                        } @else {
+                          <app-icon name="extension" [size]="20" />
                         }
                       </span>
                     </span>
@@ -115,28 +131,25 @@
                   <button type="button" class="connector__button" disabled
                     title="Ver conector (em desenvolvimento)">
                     Ver conector
+                    <app-icon name="chevron_right" [size]="16" />
                   </button>
                 </div>
               </li>
             }
           </ul>
         } @else {
-          <div class="empty">
-            <span class="empty__icon"><app-icon name="usb" [size]="20" /></span>
-            <p class="empty__title">Nenhum conector disponível</p>
-            <p class="empty__text">Em breve novos recursos e integrações para o seu sistema.</p>
-          </div>
         }
       }
     </app-home-section>
+    }
 
     <!-- Painéis -->
     <app-home-section
-      icon="apps"
+      icon="grid_on"
       titulo="Painéis"
       descricao="Tenha um acesso rápido aos seus painéis favoritos que mais utiliza no dia a dia."
       [total]="paineis()?.length ?? null"
-      acao="Acessar Painéis"
+      [acao]="paineis()?.length === 0 ? 'Solicitar Painéis' : 'Acessar Painéis'"
       [acaoDesabilitada]="true">
       @if (erros().paineis) {
         <p class="load-error">Não foi possível carregar os painéis.</p>
@@ -148,18 +161,26 @@
               <li>
                 <button type="button" class="nav-item nav-item--painel" [title]="painel.titulo"
                   [disabled]="!podeAbrirPainel(painel)" (click)="abrirPainel(painel)">
-                  <app-icon class="nav-item__handle" name="drag_indicator" [size]="20" />
+                  <app-icon class="nav-item__handle" name="menu" [size]="20" />
                   <span class="nav-item__title">{{ painel.titulo }}</span>
                 </button>
               </li>
             }
           </ul>
         } @else {
-          <!-- Texto do Figma "Home - Sem painel favoritado" -->
-          <div class="empty">
-            <span class="empty__icon"><app-icon name="apps" [size]="20" /></span>
-            <p class="empty__title">Nenhum Painel criado</p>
-            <p class="empty__text">Solicite a criação de um painel para agilizar o seu dia a dia.</p>
+          <!-- Figma "Home - Sem painel favoritado": ilustração de tabela vazia -->
+          <div class="empty-illustration" role="img"
+            aria-label="Nenhum painel criado. Solicite a criação de um painel para agilizar o seu dia a dia.">
+            @for (escala of escalasIlustracao; track $index) {
+              <div class="skeleton skeleton--painel" [class.skeleton--destaque]="$index === 2"
+                [style.--s]="escala">
+                <span class="skeleton__cell skeleton__cell--square"></span>
+                <span class="skeleton__cell skeleton__cell--grow"></span>
+                <span class="skeleton__cell skeleton__cell--md"></span>
+                <span class="skeleton__cell skeleton__cell--grow"></span>
+                <span class="skeleton__cell skeleton__cell--sm"></span>
+              </div>
+            }
           </div>
         }
       }
@@ -168,7 +189,7 @@
 
   <!-- Figma "Footer Container" -->
   <footer class="footer">
-    <span class="logo footer__logo" aria-label="Datapar">datapar</span>
+    <img class="footer__logo" src="images/logo-datapar.svg" alt="Datapar" width="84" height="20" />
     <span class="footer__version">
       <span class="footer__version-label">Versão:</span>
       <span class="footer__version-number">{{ versao }}</span>

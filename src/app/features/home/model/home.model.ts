@@ -15,7 +15,8 @@ export type HomeConectorStatus =
   | 'ativo'
   | 'em-analise'
   | 'inativo'
-  | 'aguardando-configuracao';
+  | 'aguardando-configuracao'
+  | 'disponivel';
 
 /** Recurso/integração disponível para o sistema (card da coluna Conectores). */
 export interface HomeConector {

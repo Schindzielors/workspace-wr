@@ -47,6 +47,12 @@ export class Home implements OnInit {
   /** Pede ao Workspace para abrir uma tela (favorito ou painel). */
   readonly telaSolicitada = output<HomeTelaSolicitada>();
 
+  /** "Adicionar favoritos" (lista vazia): o shell abre o menu da aplicação. */
+  readonly adicionarFavoritos = output<void>();
+
+  /** Escala das 5 linhas das ilustrações de lista vazia (Figma: 64%, 82%, 100%). */
+  protected readonly escalasIlustracao = [0.639, 0.82, 1, 0.82, 0.639];
+
   /** `null` enquanto carrega. */
   /** Saudação com o primeiro nome do perfil (muda ao salvar em Configurações). */
   readonly usuario = computed<HomeUsuario | null>(() =>
@@ -64,7 +70,8 @@ export class Home implements OnInit {
     'ativo': 'Ativo',
     'em-analise': 'Em análise',
     'inativo': 'Inativo',
-    'aguardando-configuracao': 'Aguardando configuração'
+    'aguardando-configuracao': 'Aguardando configuração',
+    'disponivel': 'Disponível'
   };
 
   /** Colunas cuja chamada à API falhou. */
@@ -116,6 +123,11 @@ export class Home implements OnInit {
   }
 
   /** Painéis só abrem quando a API informar aplicação e rota. */
+  /** Imagem decorativa que ainda não foi colocada em public/images: some em vez de aparecer quebrada. */
+  esconderImagem(evento: Event): void {
+    (evento.target as HTMLImageElement).hidden = true;
+  }
+
   podeAbrirPainel(painel: HomePainel): boolean {
     return !!painel.sistema && !!painel.rota;
   }
