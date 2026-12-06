@@ -76,7 +76,7 @@
   margin-bottom: -1px;
   padding: 4px 4px 0;
   border-radius: 10px 10px 0 0;
-  background: var(--dp-color-bg-static-white);
+  background: var(--dp-color-surface-default);
 }
 
 .tab--active .tab__body::before,
@@ -91,14 +91,14 @@
   left: calc(var(--aba-curva-esq) * -1);
   width: var(--aba-curva-esq);
   height: var(--aba-curva-esq);
-  background: radial-gradient(circle at 0 0, transparent calc(var(--aba-curva-esq) - 0.5px), var(--dp-color-bg-static-white) var(--aba-curva-esq));
+  background: radial-gradient(circle at 0 0, transparent calc(var(--aba-curva-esq) - 0.5px), var(--dp-color-surface-default) var(--aba-curva-esq));
 }
 
 .tab--active .tab__body::after {
   right: calc(var(--aba-curva-dir) * -1);
   width: var(--aba-curva-dir);
   height: var(--aba-curva-dir);
-  background: radial-gradient(circle at 100% 0, transparent calc(var(--aba-curva-dir) - 0.5px), var(--dp-color-bg-static-white) var(--aba-curva-dir));
+  background: radial-gradient(circle at 100% 0, transparent calc(var(--aba-curva-dir) - 0.5px), var(--dp-color-surface-default) var(--aba-curva-dir));
 }
 
 /* Primeira guia (Figma "Tab first"): encostada à esquerda, sem curva; curva de 10px à direita. */
