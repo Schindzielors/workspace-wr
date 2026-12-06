@@ -341,9 +341,22 @@
   line-height: 1.5;
 }
 
+/* Próxima etapa: bg/weak com borda weak, número em text/strong. */
+.passo--proximo {
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  background: var(--dp-color-bg-weak);
+  color: var(--dp-color-text-strong);
+}
+
+/* Conector: 2px, border/weak; azul (icon/primary) depois de etapa feita. */
 .passos__conector {
   flex: 1 1 auto;
   height: 2px;
+  background: var(--dp-color-border-weak);
+}
+
+.passos__conector--feito {
   background: var(--dp-color-icon-primary-strong);
 }
 
@@ -403,6 +416,304 @@
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------- */
+/* Verificação em duas etapas                                        */
+/* ---------------------------------------------------------------- */
+
+/* paragraph/sm/regular, text/strong. */
+.form__texto {
+  margin: 0;
+  color: var(--dp-color-text-strong);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* Caixa das opções: borda weak, radius 12, padding 8, gap 8. */
+.mfa-apps {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: 12px;
+  background: var(--dp-color-surface-default);
+}
+
+/* Botão contorno 40px: ícone 16 + 14 semibold. */
+.mfa-app {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: transparent;
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+  text-align: left;
+  cursor: pointer;
+}
+
+.mfa-app:hover {
+  background: var(--dp-color-bg-weaker);
+}
+
+/* QR code: caixa radius 12; corpo padding 16 gap 12; rodapé com borda. */
+.qr {
+  display: flex;
+  flex-direction: column;
+  margin-top: 8px;
+  overflow: hidden;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: 12px;
+  background: var(--dp-color-surface-default);
+}
+
+.qr__corpo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+/* Moldura branca de 112px (padding 6.5, radius 8) com o QR de 97px. */
+.qr__imagem {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 112px;
+  padding: 6.5px;
+  box-sizing: border-box;
+  border: 0.8px solid #e2e8f0;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.qr__imagem img {
+  display: block;
+  width: 97px;
+  height: 97px;
+  image-rendering: pixelated;
+}
+
+.qr__spinner {
+  width: 28px;
+  height: 28px;
+  box-sizing: border-box;
+  border: 3px solid var(--dp-color-bg-primary-weakest);
+  border-top-color: var(--dp-color-bg-primary-strong);
+  border-radius: 50%;
+  animation: qr-giro 800ms linear infinite;
+}
+
+@keyframes qr-giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.qr__textos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  text-align: center;
+}
+
+/* paragraph/md/medium. */
+.qr__titulo {
+  margin: 0;
+  color: var(--dp-color-text-strongest);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+}
+
+.qr__chave {
+  margin: 0;
+  color: var(--dp-color-text-medium);
+  font-size: 14px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+
+.qr__rodape {
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  border-top: 1px solid var(--dp-color-border-weaker);
+}
+
+/* Botão contorno pequeno: padding 6/12, radius lg, 12 semibold. */
+.botao-contorno {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: transparent;
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.botao-contorno:hover:not(:disabled) {
+  background: var(--dp-color-bg-weaker);
+}
+
+.botao-contorno:disabled {
+  color: var(--dp-color-text-weak);
+  cursor: not-allowed;
+}
+
+/* "Dúvidas? Veja como fazer": botão de texto azul, 14 semibold, 12px abaixo do QR. */
+.form__ajuda {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 8px;
+  height: 40px;
+  margin-top: -4px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--dp-radius-lg);
+  background: transparent;
+  color: var(--dp-color-text-primary-strong);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-semibold);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.form__ajuda app-icon {
+  color: var(--dp-color-text-strongest);
+}
+
+.form__ajuda:hover {
+  background: var(--dp-color-bg-primary-weakest);
+}
+
+/* Código: 6 caixas de 56px (radius lg) distribuídas na largura; erro 2px vermelho. */
+.codigo {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.codigo__caixas {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.codigo__caixa {
+  width: 56px;
+  min-width: 0;
+  height: 56px;
+  padding: 0;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: transparent;
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  text-align: center;
+  outline: none;
+  caret-color: var(--dp-color-text-primary-strong);
+}
+
+.codigo__caixa:hover {
+  border-color: var(--dp-color-field-border-hover);
+}
+
+.codigo__caixa:focus {
+  border: 2px solid var(--dp-color-field-border-focus);
+}
+
+.codigo__caixa--erro,
+.codigo__caixa--erro:focus,
+.codigo__caixa--erro:hover {
+  border: 2px solid var(--dp-color-border-danger-strong);
+}
+
+.codigo__erro {
+  margin: 0;
+  color: var(--dp-color-text-danger-strong);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* Dica com relógio (18px): 14 regular, text/medium. */
+.form__dica {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: -4px 0 0;
+  color: var(--dp-color-text-medium);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* "Voltar": Icon Button 40px + texto, acima do rodapé. */
+.login__voltar {
+  display: flex;
+  margin-bottom: 16px;
+}
+
+.login__voltar-botao {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: var(--font-weight-medium);
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.login__voltar-icone {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+}
+
+.login__voltar-botao:hover .login__voltar-icone {
+  background: var(--dp-color-bg-weaker);
+}
+
+.mfa-app:focus-visible,
+.botao-contorno:focus-visible,
+.form__ajuda:focus-visible,
+.login__voltar-botao:focus-visible {
+  outline: 2px solid var(--dp-color-border-focus);
+  outline-offset: 2px;
 }
 
 /* Telas menores: só o formulário. */
