@@ -68,7 +68,11 @@ export interface DoisFatoresValidarRespostaDto {
   expiraEm?: number;
 }
 
-/** POST /api/WorkspaceLogin/NovaSenha (com o Bearer da senha temporária) */
+/**
+ * POST /api/WorkspaceLogin/NovaSenha (com o Bearer da senha temporária).
+ * Resposta: mesmo formato de LoginRespostaDto (token definitivo, ou ticket +
+ * exigeDoisFatores quando precisa do código).
+ */
 export interface NovaSenhaRequestDto {
   /** Senha temporária digitada no login. */
   senhaAtual: string;
