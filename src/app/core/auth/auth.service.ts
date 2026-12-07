@@ -145,17 +145,26 @@ export class AuthService {
 
   /**
    * POST /api/WorkspaceLogin/NovaSenha com o token da senha temporária.
-   * Depois segue como um login normal (pode pedir a verificação em duas etapas).
+   * A resposta tem o mesmo formato do login; depois segue como um login normal
+   * (pode pedir a verificação em duas etapas).
    */
   definirNovaSenha(tokenTemporario: string, senhaTemporaria: string, novaSenha: string): Observable<AuthLoginResultado> {
     const body: NovaSenhaRequestDto = { senhaAtual: senhaTemporaria, novaSenha };
 
-    return this.http.post<void>(`${this.urlLogin}/NovaSenha`, body, { headers: this.bearer(tokenTemporario) }).pipe(
-      catchError(erro =>
-        throwError(() => new Error(this.mensagemDe(erro, 'Não foi possível salvar a nova senha. Tente novamente.')))
-      ),
-      switchMap(() => this.concluirLogin(tokenTemporario, null))
-    );
+    return this.http
+      .post<LoginRespostaDto | null>(`${this.urlLogin}/NovaSenha`, body, { headers: this.bearer(tokenTemporario) })
+      .pipe(
+        catchError(erro =>
+          throwError(() => new Error(this.mensagemDe(erro, 'Não foi possível salvar a nova senha. Tente novamente.')))
+        ),
+        // A API responde igual ao login (token ou ticket + exigeDoisFatores).
+        // Sem corpo, segue com o token da senha temporária, como antes.
+        switchMap(resposta =>
+          resposta?.accessToken
+            ? this.concluirLogin(resposta.accessToken, resposta)
+            : this.concluirLogin(tokenTemporario, null)
+        )
+      );
   }
 
   // ---------------------------------------------------------------------
