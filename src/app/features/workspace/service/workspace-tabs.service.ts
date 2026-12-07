@@ -162,9 +162,13 @@ export class WorkspaceTabsService {
     return [...group.tabIds].sort((a, b) => ordem.indexOf(a) - ordem.indexOf(b));
   });
 
-  /** Grupo (tela dividida) da aba, se houver. */
+  /** Grupo (tela dividida) da aba, se houver (só com as duas abas ainda abertas). */
   groupOf(tabId: string): WorkspaceTabGroup | undefined {
-    return this._groups().find(group => group.tabIds.includes(tabId));
+    const abertas = new Set(this._tabs().map(tab => tab.id));
+
+    return this._groups().find(group =>
+      group.tabIds.includes(tabId) && group.tabIds.every(id => abertas.has(id))
+    );
   }
 
   /**

@@ -12,14 +12,10 @@ interface ItemBarra {
   abas: WorkspaceTab[];
   grupo: WorkspaceTabGroup | null;
   ativo: boolean;
-  /** Cor do marcador da união (índice na paleta; ver tabs.scss). */
-  cor: number;
   /** Linha divisória antes do item (entre duas guias inativas). */
   separador: boolean;
 }
 
-/** Quantidade de cores da paleta de uniões (tabs.scss, [data-cor]). */
-const CORES_GRUPO = 6;
 
 @Component({
   selector: 'app-tabs',
@@ -97,17 +93,17 @@ export class Tabs {
     const porId = new Map(this.tabsService.tabs().map(tab => [tab.id, tab]));
     const jaIncluidas = new Set<string>();
     const itens: ItemBarra[] = [];
-    const grupos = this.tabsService.groups();
 
     for (const tab of this.tabsService.tabs()) {
       if (jaIncluidas.has(tab.id)) {
         continue;
       }
 
-      const grupo = this.tabsService.groupOf(tab.id) ?? null;
-      const abas = grupo
-        ? grupo.tabIds.map(id => porId.get(id)!).filter(Boolean)
-        : [tab];
+      const grupoDaAba = this.tabsService.groupOf(tab.id) ?? null;
+      const abasDoGrupo = grupoDaAba ? grupoDaAba.tabIds.map(id => porId.get(id)!).filter(Boolean) : [];
+      // União só com as duas guias abertas; senão, a guia aparece sozinha.
+      const grupo = abasDoGrupo.length === 2 ? grupoDaAba : null;
+      const abas = grupo ? abasDoGrupo : [tab];
 
       // Mesma ordem da tela dividida: a que vem antes na barra fica à esquerda.
       abas.sort((a, b) => this.tabsService.tabs().indexOf(a) - this.tabsService.tabs().indexOf(b));
@@ -118,7 +114,6 @@ export class Tabs {
         abas,
         grupo,
         ativo: abas.some(aba => visiveis.has(aba.id)),
-        cor: grupo ? Math.max(grupos.indexOf(grupo), 0) % CORES_GRUPO : 0,
         separador: false
       });
     }

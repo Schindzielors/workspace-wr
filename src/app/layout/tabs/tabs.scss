@@ -186,8 +186,7 @@
 }
 
 .tab__select:focus-visible,
-.tab__action:focus-visible,
-.tab-union-closed:focus-visible {
+.tab__action:focus-visible {
   outline: 2px solid var(--dp-color-border-focus);
   outline-offset: 1px;
 }
@@ -210,112 +209,34 @@
 }
 
 /* ---------------------------------------------------------------- */
-/* Guias unidas                                                     */
+/* Guias unidas (coladas, com divisória entre as duas)               */
 /* ---------------------------------------------------------------- */
 
-/*
- * Paleta dos marcadores (Figma: azul institutional-500 e roxo evolution-400;
- * borda = a cor 20% mais escura). A linha embaixo da união ativa usa o tom
- * 600 da mesma cor (azul = color/bg/primary/strong).
- */
-[data-cor] {
-  --cor-grupo: var(--dp-color-institutional-500);
-  --cor-grupo-linha: var(--dp-color-institutional-600);
-}
-
-[data-cor='1'] {
-  --cor-grupo: var(--dp-color-evolution-400);
-  --cor-grupo-linha: var(--dp-color-evolution-600);
-}
-
-[data-cor='2'] {
-  --cor-grupo: var(--dp-color-energy-400);
-  --cor-grupo-linha: var(--dp-color-energy-600);
-}
-
-[data-cor='3'] {
-  --cor-grupo: var(--dp-color-impulse-300);
-  --cor-grupo-linha: var(--dp-color-impulse-600);
-}
-
-[data-cor='4'] {
-  --cor-grupo: var(--dp-color-horizon-400);
-  --cor-grupo-linha: var(--dp-color-horizon-600);
-}
-
-[data-cor='5'] {
-  --cor-grupo: var(--dp-color-connection-400);
-  --cor-grupo-linha: var(--dp-color-connection-600);
-}
-
-/* Marcador: 13 x 18, radius sm. */
-.tab__chip {
-  display: block;
-  flex: 0 0 13px;
-  width: 13px;
-  height: 18px;
-  box-sizing: border-box;
-  border: 1px solid color-mix(in srgb, var(--cor-grupo) 80%, black);
-  border-radius: var(--dp-radius-sm);
-  background: var(--cor-grupo);
-}
-
-/*
- * União ativa (Figma "Tab Union"): marcador sobre o cinza, 8px antes da aba
- * branca com as duas guias; linha de 1px na base, do marcador até o fim.
- */
-.tab--union {
-  --aba-curva-esq: 3px;
-  --aba-curva-dir: 8px;
-
-  gap: 8px;
-  margin-left: 0;
-  padding-left: 4px;
-}
-
-.tab--union .tab__chip {
-  align-self: flex-start;
-  margin-top: 4px;
-}
-
-.tab--union::after {
-  content: '';
-  position: absolute;
-  z-index: 1;
-  right: calc(var(--aba-curva-dir) * -1);
-  bottom: 0;
-  left: 4px;
-  height: 1px;
-  background: var(--cor-grupo-linha);
-  pointer-events: none;
-}
-
-/* Divisória entre as duas guias da união: 1 x 18, color/bg/weaker. */
+/* Divisória entre as duas guias da união: 1 x 18. */
 .tab__divider {
   flex: 0 0 1px;
   width: 1px;
   height: 18px;
+  background: var(--dp-color-border-weaker);
+}
+
+.tab--active .tab__divider {
   margin-top: 4px;
+}
+
+/* União inativa: as duas guias juntas num fundo claro (bg/weaker). */
+.tab--union:not(.tab--active) .tab__body {
+  height: 26px;
+  border-radius: var(--dp-radius-lg);
   background: var(--dp-color-bg-weaker);
 }
 
-/* União recolhida (Figma "Tab Union close"): botão 17 x 22 com o marcador. */
-.tab-union-closed {
-  display: flex;
-  flex: 0 0 17px;
-  align-items: center;
-  justify-content: center;
-  width: 17px;
-  height: 22px;
-  padding: 0;
-  border: 0;
-  border-radius: var(--dp-radius-sm);
-  background: transparent;
-  cursor: pointer;
+.tab--union:not(.tab--active) .tab__divider {
+  background: var(--dp-color-border-weak);
 }
 
-.tab-union-closed:hover {
-  background: var(--dp-color-bg-weaker);
+.tab--union:not(.tab--active) .tab__nav:hover {
+  background: var(--dp-color-surface-default);
 }
 
 /* ---------------------------------------------------------------- */

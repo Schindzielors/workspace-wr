@@ -1,7 +1,8 @@
 <!--
   Figma "WR muitas Guias" / "WR Guias unidas": a guia ativa é uma "aba" branca
-  ligada à área de conteúdo; as inativas ficam sobre o fundo cinza. Uniões
-  ativas mostram o marcador colorido + as duas guias; inativas, só o marcador.
+  ligada à área de conteúdo; as inativas ficam sobre o fundo cinza. Guias
+  unidas aparecem coladas (sem o marcador colorido do Figma, removido a
+  pedido do Bruno).
 -->
 <div class="tabs-bar" [class.tabs-bar--rolagem]="temRolagem()" [class.tabs-bar--fim]="rolagemNoFim()">
   <div #lista class="tabs" role="tablist" aria-label="Abas abertas"
@@ -12,29 +13,21 @@
       }
 
       @if (item.grupo) {
-        @if (item.ativo) {
-          <div class="tab tab--active tab--union" [attr.data-cor]="item.cor"
-            [attr.aria-label]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title">
-            <span class="tab__chip" aria-hidden="true"></span>
-            <div class="tab__body">
-              @for (tab of item.abas; track tab.id; let ultimo = $last) {
-                <ng-container [ngTemplateOutlet]="conteudoAba" [ngTemplateOutletContext]="{ $implicit: tab, ativo: true }" />
-                @if (!ultimo) {
-                  <span class="tab__divider" aria-hidden="true"></span>
-                }
+        <!--
+          Guias unidas: as duas ficam coladas, com uma divisória entre elas.
+          Ativa: dentro da mesma aba branca. Inativa: juntas num fundo claro.
+        -->
+        <div class="tab tab--union" [class.tab--active]="item.ativo" [class.tab--first]="primeiro && item.ativo"
+          role="group" [attr.aria-label]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title">
+          <div class="tab__body">
+            @for (tab of item.abas; track tab.id; let ultimo = $last) {
+              <ng-container [ngTemplateOutlet]="conteudoAba" [ngTemplateOutletContext]="{ $implicit: tab, ativo: item.ativo }" />
+              @if (!ultimo) {
+                <span class="tab__divider" aria-hidden="true"></span>
               }
-            </div>
+            }
           </div>
-        } @else {
-          <!-- União recolhida (Figma "Tab Union close"): só o marcador. -->
-          <button type="button" class="tab-union-closed" role="tab" aria-selected="false"
-            [attr.data-cor]="item.cor"
-            [appTooltip]="'Guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title"
-            [attr.aria-label]="'Abrir guias unidas: ' + item.abas[0].title + ' e ' + item.abas[1].title"
-            (click)="activate(item.abas[0].id)">
-            <span class="tab__chip" aria-hidden="true"></span>
-          </button>
-        }
+        </div>
       } @else {
         <div class="tab" [class.tab--active]="item.ativo" [class.tab--first]="primeiro">
           <div class="tab__body">
