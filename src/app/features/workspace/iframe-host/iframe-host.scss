@@ -13,7 +13,7 @@
   overflow: hidden;
   box-sizing: border-box;
   border-radius: 0 0 10px 10px;
-  background: var(--dp-color-bg-static-white);
+  background: var(--dp-color-surface-default);
 }
 
 /* Sem guias (Figma "WR - Sem seleção"): card com borda e radius xl. */
@@ -61,6 +61,19 @@
 
 .iframe-container--split .frame-slot--visible ~ .frame-slot--visible {
   border-left: 1px solid var(--dp-color-border-weak);
+}
+
+/* Celular: as duas telas da união ficam uma embaixo da outra. */
+@media (max-width: 767px) {
+  .iframe-container--split {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+  }
+
+  .iframe-container--split .frame-slot--visible ~ .frame-slot--visible {
+    border-top: 1px solid var(--dp-color-border-weak);
+    border-left: 0;
+  }
 }
 
 /* ---------------------------------------------------------------- */
@@ -214,24 +227,25 @@
   align-items: center;
   justify-content: center;
   gap: 16px;
-  background: var(--dp-color-bg-static-white);
+  background: var(--dp-color-surface-default);
   animation: frame-loading-in 150ms ease-out;
 }
 
 .frame-loading__spinner {
   width: 36px;
   height: 36px;
-  border: 3px solid var(--color-brand-secondary-light);
-  border-top-color: var(--color-brand-secondary-base);
+  border: 3px solid var(--dp-color-bg-primary-weakest);
+  border-top-color: var(--dp-color-bg-primary-strong);
   border-radius: 50%;
   animation: frame-loading-spin 800ms linear infinite;
 }
 
 .frame-loading__text {
   margin: 0;
-  color: var(--color-neutral-base);
-  font-size: var(--font-size-md);
-  line-height: var(--line-height-text);
+  color: var(--dp-color-text-medium);
+  font-family: var(--dp-font-body);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 @keyframes frame-loading-spin {

@@ -132,7 +132,7 @@
 }
 
 .nav-item:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
   outline-offset: 2px;
 }
 
@@ -170,7 +170,7 @@
 }
 
 .nav-item__open:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
   outline-offset: 2px;
   border-radius: 6px;
 }
@@ -196,9 +196,9 @@
 
 .drag-item__placeholder {
   height: 45px;
-  border: 1px dashed var(--color-brand-secondary-subtle);
+  border: 1px dashed var(--dp-color-border-primary-weak);
   border-radius: 8px;
-  background: var(--color-brand-secondary-very-soft);
+  background: var(--dp-color-bg-primary-weakest);
 }
 
 .list--favoritos.cdk-drop-list-dragging .drag-item:not(.cdk-drag-placeholder) {

@@ -15,7 +15,7 @@ const ATRASO_MS = 400;
   selector: '[appTooltip]',
   host: {
     '(mouseenter)': 'agendar()',
-    '(focusin)': 'agendar()',
+    '(focusin)': 'aoFocar($event)',
     '(mouseleave)': 'esconder()',
     '(focusout)': 'esconder()',
     '(click)': 'esconder()',
@@ -38,6 +38,15 @@ export class Tooltip {
 
     if (this.appTooltip()) {
       this.timer = setTimeout(() => this.mostrar(), ATRASO_MS);
+    }
+  }
+
+  /** Pelo teclado só: foco vindo de clique não abre o tooltip. */
+  aoFocar(event: FocusEvent): void {
+    const alvo = event.target as HTMLElement | null;
+
+    if (alvo?.matches(':focus-visible')) {
+      this.agendar();
     }
   }
 

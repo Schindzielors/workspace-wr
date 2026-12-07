@@ -25,7 +25,7 @@
   box-sizing: border-box;
   border: 1px solid var(--dp-color-border-weak);
   border-radius: 12px;
-  background: var(--dp-color-bg-static-white);
+  background: var(--dp-color-surface-default);
   box-shadow: 0 0 0 4px rgba(243, 244, 246, 0.32), 0 20px 48px rgba(3, 7, 18, 0.2);
   animation: modal-in 160ms ease-out;
 }

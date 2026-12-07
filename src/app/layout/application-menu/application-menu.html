@@ -8,12 +8,12 @@
 
       <div class="sidebar__tools">
         <label class="sidebar__search">
+          <app-icon name="search" [size]="20" />
           <input type="search" aria-label="Pesquisar menus" placeholder="Pesquisar"
             [value]="searchTerm()" (input)="updateSearch($event)" />
-          <app-icon name="search" [size]="18" />
         </label>
         <button type="button" class="sidebar__collapse" (click)="collapseRequested.emit()"
-          title="Ocultar menu" aria-label="Ocultar menu">
+          appTooltip="Ocultar menu" aria-label="Ocultar menu">
           <app-icon name="keyboard_double_arrow_left" [size]="16" />
         </button>
       </div>

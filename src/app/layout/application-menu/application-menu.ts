@@ -9,10 +9,11 @@ import { WorkspaceFavorito } from '../../features/workspace/model/workspace-favo
 import { urlDaTela } from '../../features/workspace/utils/workspace-url';
 import { Icon, IconName } from '../../shared/icon/icon';
 import { applicationIcon } from '../../shared/icon/application-icon';
+import { Tooltip } from '../../shared/tooltip/tooltip';
 
 @Component({
   selector: 'app-application-menu',
-  imports: [NgTemplateOutlet, Icon],
+  imports: [NgTemplateOutlet, Icon, Tooltip],
   templateUrl: './application-menu.html',
   styleUrl: './application-menu.scss'
 })

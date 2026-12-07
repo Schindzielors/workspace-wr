@@ -1,4 +1,4 @@
-/* Sidebar — Figma "Sidebar / Property 1=Open" (2731:48389). */
+/* Sidebar — Figma "Sidebar" (WR - Sem seleção / WR muitas Guias). */
 :host {
   display: block;
   /* 12px de margem + 240px do sidebar, alinhado ao bloco empresa do header. */
@@ -8,7 +8,7 @@
   flex-shrink: 0;
   padding: 12px 0 12px 12px;
   box-sizing: border-box;
-  background: var(--color-neutral-very-soft);
+  background: var(--dp-color-bg);
 }
 
 .sidebar {
@@ -16,10 +16,11 @@
   width: 100%;
   height: 100%;
   overflow: hidden;
-  background: var(--sidebar-bg);
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 12px;
-  color: var(--color-neutral-maximum);
+  background: var(--dp-color-surface-raised);
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-xl);
+  color: var(--dp-color-text-strongest);
+  font-family: var(--dp-font-body);
   box-sizing: border-box;
 }
 
@@ -31,7 +32,7 @@
   bottom: 0;
   left: 0;
   height: 60px;
-  background: linear-gradient(to bottom, transparent, var(--sidebar-bg));
+  background: linear-gradient(to bottom, transparent, var(--dp-color-surface-raised));
   pointer-events: none;
 }
 
@@ -45,18 +46,18 @@
   overflow-y: auto;
   /* Barra discreta: o Figma não mostra barra de rolagem no sidebar. */
   scrollbar-width: thin;
-  scrollbar-color: var(--color-neutral-light) transparent;
+  scrollbar-color: var(--dp-color-bg-weak) transparent;
 }
 
-/* Título: ícone da aplicação + nome, Text/MD/Medium. */
+/* Título: ícone da aplicação (16) + nome, paragraph/sm/medium. */
 .sidebar__heading {
   display: flex;
   align-items: center;
   gap: 8px;
-  color: var(--color-neutral-maximum);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-strongest);
+  font-size: 14px;
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-text);
+  line-height: 1.5;
 }
 
 .sidebar__tools {
@@ -65,25 +66,24 @@
   gap: 12px;
 }
 
-/* "Search bar / Size=Md, Style=Light". */
+/* DS "Search": 40px, bg/weaker, borda weak, radius lg, lupa 20 à esquerda. */
 .sidebar__search {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   gap: 8px;
   flex: 1 1 auto;
   min-width: 0;
-  height: 34px;
-  padding: 6px 12px;
-  border: 1px solid var(--color-neutral-light);
-  border-radius: 8px;
-  background: var(--color-neutral-soft);
-  color: var(--color-neutral-base);
+  height: 40px;
+  padding: 0 12px;
+  box-sizing: border-box;
+  border: 1px solid var(--dp-color-border-weak);
+  border-radius: var(--dp-radius-lg);
+  background: var(--dp-color-bg-weaker);
+  color: var(--dp-color-text-strongest);
 }
 
 .sidebar__search:focus-within {
-  outline: 2px solid var(--color-neutral-subtle-2);
-  outline-offset: 1px;
+  border-color: var(--dp-color-field-border-focus);
 }
 
 .sidebar__search input {
@@ -93,16 +93,21 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--color-neutral-maximum);
-  font-family: var(--font-family-sans);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-strongest);
+  font-family: inherit;
+  font-size: 14px;
   font-weight: var(--font-weight-regular);
-  line-height: var(--line-height-paragraph-sm);
+  line-height: 1.5;
 }
 
 .sidebar__search input::placeholder {
-  color: var(--color-neutral-base);
+  color: var(--dp-color-field-text-placeholder);
   opacity: 1;
+}
+
+/* Sem o "x" nativo do input de busca (o Figma não tem). */
+.sidebar__search input::-webkit-search-cancel-button {
+  display: none;
 }
 
 .sidebar__collapse {
@@ -111,16 +116,16 @@
   justify-content: center;
   flex: 0 0 16px;
   width: 16px;
-  height: 34px;
+  height: 40px;
   padding: 0;
   border: 0;
   background: transparent;
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
   cursor: pointer;
 }
 
 .sidebar__collapse:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
   outline-offset: 2px;
 }
 
@@ -130,7 +135,7 @@
   min-width: 0;
 }
 
-/* "Side bar Items / Title": 12px medium, 8px de padding vertical. */
+/* Título da seção: paragraph/xs/medium em text/medium; caret 14 text/weak. */
 .sidebar__section-title {
   display: flex;
   align-items: center;
@@ -140,12 +145,23 @@
   padding: 8px 0;
   border: 0;
   background: transparent;
-  color: var(--color-neutral-subtle-2);
-  font-size: var(--font-size-sm);
+  color: var(--dp-color-text-medium);
+  font-family: inherit;
+  font-size: 12px;
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-text);
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
+}
+
+.sidebar__section-title app-icon {
+  color: var(--dp-color-text-weak);
+}
+
+.sidebar__section-title:focus-visible {
+  outline: 2px solid var(--dp-color-border-focus);
+  outline-offset: -2px;
+  border-radius: var(--dp-radius-sm);
 }
 
 /* Grupos de primeiro nível, separados por linha de 1px e 12px de espaço. */
@@ -165,7 +181,7 @@
   border: 0;
   background: repeating-linear-gradient(
     to right,
-    var(--color-neutral-light) 0 4px,
+    var(--dp-color-border-weak) 0 4px,
     transparent 4px 8px
   );
 }
@@ -186,15 +202,15 @@
   border: 0;
   background: transparent;
   font: inherit;
-  font-size: var(--font-size-md);
+  font-size: 14px;
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-text);
+  line-height: 1.5;
   text-align: left;
   cursor: pointer;
 }
 
 .menu-item:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
   outline-offset: -2px;
   border-radius: 4px;
 }
@@ -207,10 +223,10 @@
   text-overflow: ellipsis;
 }
 
-/* Pastas ("Categoria"): FolderOpen azul, texto escuro, caret à direita. */
+/* Pastas ("Categoria"): folder-open 18 azul, texto strongest, caret 14. */
 .menu-item--folder {
   gap: 8px;
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
 }
 
 .menu-item--nested {
@@ -218,18 +234,29 @@
 }
 
 .menu-item__folder-icon {
-  color: var(--color-brand-secondary-base);
+  flex: 0 0 auto;
+  color: var(--dp-color-icon-primary-strong);
 }
 
 .menu-item__caret {
-  color: var(--color-neutral-maximum);
+  flex: 0 0 auto;
+  color: var(--dp-color-text-strongest);
 }
 
-/* Telas ("Subcategoria"): linha-guia vertical e texto cinza. */
+/* Telas ("Subcategoria"): linha-guia vertical e texto text/medium. */
 .menu-item--leaf {
   gap: 12px;
   align-self: stretch;
-  color: var(--color-neutral-base);
+  color: var(--dp-color-text-medium);
+}
+
+/* No Figma o nome da tela quebra em até 2 linhas (depois, reticências). */
+.menu-item--leaf .menu-item__title {
+  display: -webkit-box;
+  white-space: normal;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
 }
 
 .menu-item__guide {
@@ -252,22 +279,22 @@
 .menu-item__guide::before {
   top: 0;
   bottom: 0;
-  border-left: 1px solid var(--color-neutral-subtle);
+  border-left: 1px solid var(--dp-color-border-weak);
 }
 
 .menu-item--leaf:hover {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
 }
 
 /* Estado "Select": texto escuro e trecho de 2px azul na linha-guia. */
 .menu-item--leaf.active {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
 }
 
 .menu-item--leaf.active .menu-item__guide::after {
   top: 4px;
   bottom: 4px;
-  border-left: 2px solid var(--color-brand-secondary-base);
+  border-left: 2px solid var(--dp-color-icon-primary-strong);
 }
 
 /* ---------------------------------------------------------------- */
@@ -297,17 +324,17 @@
 }
 
 .favorite-item:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
   outline-offset: -2px;
   border-radius: 4px;
 }
 
-/* "Local / Local": Text/SM/Regular, neutral/subtle 2. */
+/* "Local / Local": paragraph/xs/regular, text/medium. */
 .favorite-item__path {
   overflow: hidden;
-  color: var(--color-neutral-subtle-2);
-  font-size: var(--font-size-sm);
-  line-height: var(--line-height-text);
+  color: var(--dp-color-text-medium);
+  font-size: 12px;
+  line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
@@ -316,20 +343,20 @@
   padding: 0 2px;
 }
 
-/* Título: Text/MD/Medium, neutral/intense. */
+/* Título: paragraph/sm/medium, text/strongest. */
 .favorite-item__title {
   overflow: hidden;
-  color: var(--color-neutral-intense);
-  font-size: var(--font-size-md);
+  color: var(--dp-color-text-strongest);
+  font-size: 14px;
   font-weight: var(--font-weight-medium);
-  line-height: var(--line-height-text);
+  line-height: 1.5;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .favorite-item:hover .favorite-item__title,
 .favorite-item.active .favorite-item__title {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-primary-strong);
 }
 
 /* Linha da tela no menu: botão da tela + estrela à direita (14px). */
@@ -344,9 +371,9 @@
   flex: 1 1 auto;
 }
 
-/* Fav=true: texto neutral/strong (entre o normal e o selecionado). */
+/* Fav=true: texto text/strong (entre o normal e o selecionado). */
 .menu-row--favorite .menu-item--leaf:not(.active) {
-  color: var(--color-neutral-strong);
+  color: var(--dp-color-text-strong);
 }
 
 .menu-favorite {
@@ -360,7 +387,7 @@
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: var(--color-neutral-subtle-2);
+  color: var(--dp-color-text-weak);
   cursor: pointer;
   /* Sem favorito, a estrela só aparece ao passar o mouse ou com foco. */
   opacity: 0;
@@ -373,16 +400,16 @@
 }
 
 .menu-favorite:hover {
-  color: var(--color-neutral-maximum);
+  color: var(--dp-color-text-strongest);
 }
 
 .menu-favorite:focus-visible {
-  outline: 2px solid var(--color-feedback-info-strong);
+  outline: 2px solid var(--dp-color-border-focus);
 }
 
 /* Favoritada: estrela preenchida e amarela (brand primary), sempre visível. */
 .menu-row--favorite .menu-favorite,
 .menu-row--favorite .menu-favorite:hover {
   opacity: 1;
-  color: var(--color-brand-primary-base);
+  color: var(--dp-color-button-bg-secondary-default);
 }
