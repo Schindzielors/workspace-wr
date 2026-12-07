@@ -1,0 +1,58 @@
+<div class="backdrop" (click)="fechar.emit()" aria-hidden="true"></div>
+
+<section class="modal" role="dialog" aria-modal="true" aria-labelledby="como-titulo">
+  @if (app(); as atual) {
+    <!-- Passo a passo de um aplicativo -->
+    <header class="modal__cabecalho">
+      <button type="button" class="modal__icone-botao" aria-label="Voltar para a lista de aplicativos"
+        (click)="escolher(null)" data-foco>
+        <app-icon name="arrow_back" [size]="20" />
+      </button>
+      <div class="modal__textos">
+        <h2 class="modal__titulo" id="como-titulo">Como configurar</h2>
+        <p class="modal__subtitulo">{{ guias[atual].nome }}</p>
+      </div>
+      <button type="button" class="modal__icone-botao" aria-label="Fechar" (click)="fechar.emit()">
+        <app-icon name="close" [size]="20" />
+      </button>
+    </header>
+
+    <div class="modal__corpo">
+      <ol class="passos">
+        @for (passo of guias[atual].passos; track $index) {
+          <li class="passo">
+            <span class="passo__numero" aria-hidden="true">{{ $index + 1 }}</span>
+            <span class="passo__texto">{{ passo }}</span>
+          </li>
+        }
+      </ol>
+
+      @if (guias[atual].rodape) {
+        <hr class="modal__divisor" />
+        <p class="modal__nota">{{ guias[atual].rodape }}</p>
+      }
+    </div>
+  } @else {
+    <!-- Lista de aplicativos -->
+    <header class="modal__cabecalho">
+      <div class="modal__textos">
+        <h2 class="modal__titulo modal__titulo--destaque" id="como-titulo">Como configurar seu aplicativo</h2>
+        <p class="modal__subtitulo">Selecione o aplicativo para ver o passo a passo.</p>
+      </div>
+      <button type="button" class="modal__icone-botao modal__icone-botao--sem-borda" aria-label="Fechar"
+        (click)="fechar.emit()">
+        <app-icon name="close" [size]="20" />
+      </button>
+    </header>
+
+    <div class="modal__corpo">
+      @for (item of apps; track item; let primeiro = $first) {
+        <button type="button" class="app" (click)="escolher(item)" [attr.data-foco]="primeiro ? '' : null">
+          <app-icon [name]="guias[item].icone" [size]="20" />
+          {{ guias[item].nome }}
+        </button>
+      }
+      <p class="modal__nota">Você também pode usar outro aplicativo autenticador compatível.</p>
+    </div>
+  }
+</section>

@@ -125,25 +125,121 @@
           </form>
         }
 
-        <!-- 3. Visão -->
+        <!-- 3a. Verificação: escolher o aplicativo (primeiro acesso) -->
+        @case ('mfa-app') {
+          <form class="form" (submit)="$event.preventDefault(); irParaQr()" novalidate>
+            <ng-container [ngTemplateOutlet]="etapas" />
+
+            <div class="form__cabecalho">
+              <h1 class="form__titulo">Verificação em duas etapas</h1>
+              <p class="form__subtitulo">Para continuar, instale um aplicativo autenticador no seu celular.</p>
+            </div>
+            <hr class="form__divisor" />
+
+            <p class="form__texto">Você pode usar uma destas opções:</p>
+            <div class="mfa-apps">
+              <button type="button" class="mfa-app" (click)="abrirComoFazer('datapar')">
+                <app-icon name="smartphone" [size]="16" /> App Datapar
+              </button>
+              <button type="button" class="mfa-app" (click)="abrirComoFazer('microsoft')">
+                <app-icon name="window" [size]="16" /> Microsoft Authenticator
+              </button>
+            </div>
+
+            <button type="submit" class="form__botao">Continuar</button>
+          </form>
+        }
+
+        <!-- 3b. Verificação: QR code (primeiro acesso) -->
+        @case ('mfa-qr') {
+          <form class="form" (submit)="$event.preventDefault(); irParaCodigo()" novalidate>
+            <ng-container [ngTemplateOutlet]="etapas" />
+
+            <div class="form__cabecalho">
+              <h1 class="form__titulo">Configure seu aplicativo autenticador</h1>
+              <p class="form__subtitulo">No celular, abra o autenticador e escaneie o QR code para conectar sua conta.</p>
+            </div>
+
+            <div class="qr">
+              <div class="qr__corpo">
+                <div class="qr__imagem" [class.qr__imagem--carregando]="carregandoQr()">
+                  @if (qr()?.qrCode; as imagem) {
+                    <img [src]="imagem" alt="QR code para adicionar a conta no aplicativo autenticador" width="97" height="97" />
+                  } @else if (carregandoQr()) {
+                    <span class="qr__spinner" role="status" aria-label="Gerando QR code"></span>
+                  }
+                </div>
+                <div class="qr__textos">
+                  <p class="qr__titulo">Não consegue escanear?</p>
+                  <p class="qr__chave">{{ qr()?.chave ? chaveFormatada(qr()!.chave) : '—' }}</p>
+                </div>
+              </div>
+              <div class="qr__rodape">
+                <button type="button" class="botao-contorno" [disabled]="!qr()?.chave" (click)="copiarChave()">
+                  <app-icon [name]="chaveCopiada() ? 'check' : 'content_copy'" [size]="16" />
+                  {{ chaveCopiada() ? 'Chave copiada' : 'Copiar chave' }}
+                </button>
+              </div>
+            </div>
+
+            <button type="button" class="form__ajuda" (click)="abrirComoFazer(null)">
+              <app-icon name="help" [size]="16" /> Dúvidas? Veja como fazer <app-icon name="help" [size]="16" />
+            </button>
+
+            @if (erro()) {
+              <p class="form__erro" role="alert">{{ erro() }}</p>
+            }
+
+            <button type="submit" class="form__botao" [disabled]="!qr()">Continuar</button>
+          </form>
+        }
+
+        <!-- 3c. Verificação: código de 6 dígitos -->
+        @case ('mfa-codigo') {
+          <form class="form" (submit)="validarCodigo($event)" novalidate>
+            @if (mfaPrimeiroAcesso()) {
+              <ng-container [ngTemplateOutlet]="etapas" />
+            }
+
+            <div class="form__cabecalho">
+              <h1 class="form__titulo">Confirme o código</h1>
+              <p class="form__subtitulo" id="codigo-instrucao">Digite o código de 6 dígitos abaixo:</p>
+            </div>
+
+            <div class="codigo">
+              <div class="codigo__caixas" role="group" aria-labelledby="codigo-instrucao">
+                @for (digito of digitos(); track $index; let i = $index) {
+                  <input class="codigo__caixa" [class.codigo__caixa--erro]="codigoInvalido()" [id]="'codigo-' + i"
+                    type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6"
+                    [attr.autocomplete]="i === 0 ? 'one-time-code' : 'off'"
+                    [attr.aria-label]="'Dígito ' + (i + 1) + ' de 6'"
+                    [attr.aria-invalid]="codigoInvalido()"
+                    [attr.aria-describedby]="codigoInvalido() ? 'codigo-erro' : null"
+                    [value]="digito" (input)="digitar($event, i)" (keydown)="teclaNoDigito($event, i)"
+                    (paste)="colarCodigo($event, i)" (focus)="$any($event.target).select()" />
+                }
+              </div>
+              @if (codigoInvalido()) {
+                <p class="codigo__erro" id="codigo-erro" role="alert">Código inválido</p>
+              }
+            </div>
+
+            <p class="form__dica"><app-icon name="schedule" [size]="18" /> O código muda a cada 30 segundos</p>
+
+            @if (erro()) {
+              <p class="form__erro" role="alert">{{ erro() }}</p>
+            }
+
+            <button type="submit" class="form__botao" [disabled]="!codigoCompleto() || enviando()">
+              {{ enviando() ? 'Validando...' : (mfaPrimeiroAcesso() ? 'Ativar e continuar' : 'Continuar') }}
+            </button>
+          </form>
+        }
+
+        <!-- 4. Visão -->
         @case ('visao') {
           <form class="form" (submit)="confirmarVisao($event)" novalidate>
-            <!-- Figma "Steps": etapas concluídas com check, a atual com o número. -->
-            <ol class="passos" aria-label="Etapas do acesso">
-              @for (passo of passos(); track passo; let i = $index; let ultimo = $last) {
-                <li class="passo" [class.passo--feito]="!ultimo" [attr.aria-current]="ultimo ? 'step' : null">
-                  @if (ultimo) {
-                    {{ i + 1 }}
-                  } @else {
-                    <app-icon name="check" [size]="14" />
-                  }
-                  <span class="visualmente-oculto">{{ passo }}</span>
-                </li>
-                @if (!ultimo) {
-                  <li class="passos__conector" aria-hidden="true"></li>
-                }
-              }
-            </ol>
+            <ng-container [ngTemplateOutlet]="etapas" />
 
             <div class="form__cabecalho">
               <h1 class="form__titulo">Selecione por onde você quer começar</h1>
@@ -174,6 +270,16 @@
       }
     </div>
 
+    <!-- Figma: "Voltar" abaixo do formulário nas etapas da verificação. -->
+    @if (etapa() === 'mfa-app' || etapa() === 'mfa-qr' || etapa() === 'mfa-codigo') {
+      <div class="login__voltar">
+        <button type="button" class="login__voltar-botao" (click)="voltar()">
+          <span class="login__voltar-icone" aria-hidden="true"><app-icon name="arrow_back" [size]="20" /></span>
+          Voltar
+        </button>
+      </div>
+    }
+
     <footer class="login__rodape">
       <span>© Datapar {{ ano }}</span>
       <span class="login__versao">Versão: <strong>{{ versao }}</strong></span>
@@ -186,3 +292,27 @@
 @if (redefinirAberto()) {
   <app-redefinir-senha [loginInicial]="login()" (fechar)="redefinirAberto.set(false)" />
 }
+
+@if (comoFazerAberto()) {
+  <app-veja-como-fazer [inicial]="comoFazerApp()" (fechar)="comoFazerAberto.set(false)" />
+}
+
+<!-- Figma "Steps": feito (check), atual (número azul), próximo (número cinza). -->
+<ng-template #etapas>
+  <ol class="passos" aria-label="Etapas do acesso">
+    @for (passo of passos(); track passo.rotulo; let i = $index; let ultimo = $last) {
+      <li class="passo" [class.passo--proximo]="passo.status === 'proximo'"
+        [attr.aria-current]="passo.status === 'atual' ? 'step' : null">
+        @if (passo.status === 'feito') {
+          <app-icon name="check" [size]="14" />
+        } @else {
+          {{ i + 1 }}
+        }
+        <span class="visualmente-oculto">{{ passo.rotulo }}</span>
+      </li>
+      @if (!ultimo) {
+        <li class="passos__conector" [class.passos__conector--feito]="passo.status === 'feito'" aria-hidden="true"></li>
+      }
+    }
+  </ol>
+</ng-template>

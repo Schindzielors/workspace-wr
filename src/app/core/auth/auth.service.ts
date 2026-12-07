@@ -1,16 +1,28 @@
 import { HttpClient, HttpErrorResponse, HttpHeaders } from '@angular/common/http';
 import { computed, inject, Injectable, signal } from '@angular/core';
-import { catchError, map, Observable, throwError } from 'rxjs';
+import { catchError, map, Observable, of, switchMap, throwError } from 'rxjs';
 
 import { appConfig } from '../config/app-config';
-import { AuthErroDto, LoginRequestDto, LoginRespostaDto, NovaSenhaRequestDto, ResetarSenhaRequestDto } from './auth.dto';
+import {
+  AuthErroDto,
+  DoisFatoresConfigurarDto,
+  DoisFatoresStatusDto,
+  DoisFatoresValidarRequestDto,
+  DoisFatoresValidarRespostaDto,
+  LoginRequestDto,
+  LoginRespostaDto,
+  NovaSenhaRequestDto,
+  ResetarSenhaRequestDto
+} from './auth.dto';
 
 export type AuthEstado = 'anonimo' | 'autenticado';
 
 /** Resultado do login para a tela decidir a próxima etapa. */
 export type AuthLoginResultado =
   | { tipo: 'autenticado' }
-  | { tipo: 'senha-temporaria'; tokenTemporario: string };
+  | { tipo: 'senha-temporaria'; tokenTemporario: string }
+  /** Falta o código do autenticador; `configurado: false` = primeiro acesso (QR code). */
+  | { tipo: 'dois-fatores'; tokenTemporario: string; configurado: boolean };
 
 /** Token da sessão (fora do prefixo `workspace.v1.` das abas). */
 const CHAVE_TOKEN = 'workspace.auth.token';
@@ -115,38 +127,112 @@ export class AuthService {
     const body: LoginRequestDto = { login: login.trim(), senha };
 
     return this.http.post<LoginRespostaDto>(this.urlLogin, body).pipe(
-      map(resposta => {
+      catchError(erro => throwError(() => new Error(this.mensagemDe(erro, 'Login ou senha inválidos.')))),
+      switchMap(resposta => {
         if (!resposta?.accessToken) {
-          throw new Error('Resposta da API sem accessToken.');
+          return throwError(() => new Error('Resposta da API sem accessToken.'));
         }
 
         if (resposta.senhaTemporaria) {
           // Ainda não entra: o token só é usado para definir a nova senha.
-          return { tipo: 'senha-temporaria' as const, tokenTemporario: resposta.accessToken };
+          return of({ tipo: 'senha-temporaria' as const, tokenTemporario: resposta.accessToken });
         }
 
-        this.iniciarSessao(resposta.accessToken);
-        this.anunciarToken(resposta.accessToken);
-        return { tipo: 'autenticado' as const };
-      }),
-      catchError(erro => throwError(() => new Error(this.mensagemDe(erro, 'Login ou senha inválidos.'))))
+        return this.concluirLogin(resposta.accessToken, resposta);
+      })
     );
   }
 
-  /** POST /api/WorkspaceLogin/NovaSenha com o token da senha temporária; depois entra. */
-  definirNovaSenha(tokenTemporario: string, senhaTemporaria: string, novaSenha: string): Observable<void> {
+  /**
+   * POST /api/WorkspaceLogin/NovaSenha com o token da senha temporária.
+   * Depois segue como um login normal (pode pedir a verificação em duas etapas).
+   */
+  definirNovaSenha(tokenTemporario: string, senhaTemporaria: string, novaSenha: string): Observable<AuthLoginResultado> {
     const body: NovaSenhaRequestDto = { senhaAtual: senhaTemporaria, novaSenha };
-    const headers = new HttpHeaders({ Authorization: `Bearer ${tokenTemporario}` });
 
-    return this.http.post<void>(`${this.urlLogin}/NovaSenha`, body, { headers }).pipe(
-      map(() => {
-        this.iniciarSessao(tokenTemporario);
-        this.anunciarToken(tokenTemporario);
-      }),
+    return this.http.post<void>(`${this.urlLogin}/NovaSenha`, body, { headers: this.bearer(tokenTemporario) }).pipe(
       catchError(erro =>
         throwError(() => new Error(this.mensagemDe(erro, 'Não foi possível salvar a nova senha. Tente novamente.')))
-      )
+      ),
+      switchMap(() => this.concluirLogin(tokenTemporario, null))
     );
+  }
+
+  // ---------------------------------------------------------------------
+  // Verificação em duas etapas (aplicativo autenticador, TOTP)
+  // ---------------------------------------------------------------------
+
+  /** Primeiro acesso: gera a chave e o QR code do autenticador. */
+  configurarDoisFatores(tokenTemporario: string): Observable<DoisFatoresConfigurarDto> {
+    return this.http
+      .post<DoisFatoresConfigurarDto>(`${this.urlLogin}/DoisFatores/Configurar`, {}, { headers: this.bearer(tokenTemporario) })
+      .pipe(
+        catchError(erro =>
+          throwError(() => new Error(this.mensagemDe(erro, 'Não foi possível gerar o QR code. Tente novamente.')))
+        )
+      );
+  }
+
+  /**
+   * Confere o código de 6 dígitos. Certo: inicia a sessão com o token
+   * definitivo. Errado: erro com a mensagem "Código inválido".
+   */
+  validarCodigo(tokenTemporario: string, codigo: string): Observable<void> {
+    const body: DoisFatoresValidarRequestDto = { codigo };
+
+    return this.http
+      .post<DoisFatoresValidarRespostaDto | null>(`${this.urlLogin}/DoisFatores/Validar`, body, {
+        headers: this.bearer(tokenTemporario)
+      })
+      .pipe(
+        map(resposta => this.entrarCom(resposta?.accessToken || tokenTemporario)),
+        catchError(erro => {
+          const invalido = erro instanceof HttpErrorResponse && [400, 401, 422].includes(erro.status);
+          return throwError(() => new Error(invalido ? 'Código inválido' : this.mensagemDe(erro, 'Não foi possível validar o código.')));
+        })
+      );
+  }
+
+  /**
+   * Termina o login: se a verificação em duas etapas for exigida, devolve
+   * `dois-fatores` (sem iniciar a sessão); senão, entra.
+   *
+   * Aceita os dois formatos combinados com a API:
+   * 1. `exigeDoisFatores` / `doisFatoresConfigurado` na resposta do login;
+   * 2. sem esses campos, `GET /DoisFatores` (404 = ainda não existe: entra).
+   */
+  private concluirLogin(token: string, resposta: LoginRespostaDto | null): Observable<AuthLoginResultado> {
+    const status$: Observable<DoisFatoresStatusDto> =
+      typeof resposta?.exigeDoisFatores === 'boolean'
+        ? of({ exige: resposta.exigeDoisFatores, configurado: resposta.doisFatoresConfigurado ?? false })
+        : this.http.get<DoisFatoresStatusDto | null>(`${this.urlLogin}/DoisFatores`, { headers: this.bearer(token) }).pipe(
+          map(status => ({ exige: !!status?.exige, configurado: !!status?.configurado })),
+          catchError(erro =>
+            erro instanceof HttpErrorResponse && erro.status === 404
+              ? of({ exige: false, configurado: false })
+              : throwError(() => new Error(this.mensagemDe(erro, 'Não foi possível concluir o login. Tente novamente.')))
+          )
+        );
+
+    return status$.pipe(
+      map(status => {
+        if (status.exige) {
+          return { tipo: 'dois-fatores' as const, tokenTemporario: token, configurado: status.configurado };
+        }
+
+        this.entrarCom(token);
+        return { tipo: 'autenticado' as const };
+      })
+    );
+  }
+
+  private entrarCom(token: string): void {
+    this.iniciarSessao(token);
+    this.anunciarToken(token);
+  }
+
+  private bearer(token: string): HttpHeaders {
+    return new HttpHeaders({ Authorization: `Bearer ${token}` });
   }
 
   /** "Esqueci minha senha": POST /api/WorkspaceLogin/ResetarSenha. */
