@@ -2,7 +2,7 @@ import { afterNextRender, ChangeDetectionStrategy, Component, ElementRef, inject
 
 import { Icon, IconName } from '../../../shared/icon/icon';
 
-export type AppAutenticador = 'datapar' | 'microsoft';
+export type AppAutenticador = 'datapar' | 'google';
 
 interface Guia {
   nome: string;
@@ -11,7 +11,10 @@ interface Guia {
   rodape?: string;
 }
 
-/** Textos do Figma ("Modal - Veja como fazer - App Datapar / Microsoft Authenticator"). */
+/**
+ * Textos do Figma ("Modal - Veja como fazer"). O Figma usa o Microsoft
+ * Authenticator; o Workspace usa o Google Authenticator (mesmo padrão do App Datapar).
+ */
 const GUIAS: Record<AppAutenticador, Guia> = {
   datapar: {
     nome: 'App Datapar',
@@ -24,17 +27,17 @@ const GUIAS: Record<AppAutenticador, Guia> = {
       'Clique em Continuar e insira o código de 6 dígitos gerado.'
     ]
   },
-  microsoft: {
-    nome: 'Microsoft Authenticator',
-    icone: 'window',
+  google: {
+    nome: 'Google Authenticator',
+    icone: 'shield_lock',
     passos: [
-      'Abra o Microsoft Authenticator.',
-      'Toque em + para adicionar uma conta.',
-      'Selecione Outra conta.',
+      'Abra o Google Authenticator.',
+      'Toque em + para adicionar um código.',
+      'Selecione Ler código QR.',
       'Feche esta janela e escaneie o QR code exibido na tela.',
       'Clique em Continuar e insira o código de 6 dígitos gerado.'
     ],
-    rodape: 'Não consegue escanear? Copie a chave na tela e procure a opção de inserção manual no aplicativo.'
+    rodape: 'Não consegue escanear? No aplicativo, toque em + > Inserir chave de configuração e digite a chave exibida na tela.'
   }
 };
 
@@ -55,7 +58,7 @@ export class VejaComoFazer {
   readonly inicial = input<AppAutenticador | null>(null);
   readonly fechar = output<void>();
 
-  readonly apps: AppAutenticador[] = ['datapar', 'microsoft'];
+  readonly apps: AppAutenticador[] = ['datapar', 'google'];
   readonly guias = GUIAS;
   readonly app = signal<AppAutenticador | null>(null);
 
