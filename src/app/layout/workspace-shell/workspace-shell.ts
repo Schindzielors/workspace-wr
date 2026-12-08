@@ -401,6 +401,8 @@ export class WorkspaceShell implements OnInit {
       return;
     }
 
+    const vinhaDaHome = this.homeActive();
+
     this.homeActive.set(false);
     this.activeApplicationId.set(application.id);
 
@@ -419,9 +421,12 @@ export class WorkspaceShell implements OnInit {
       return;
     }
 
-    // Com menu (ex.: WR): volta para a última aba da aplicação, se houver;
-    // senão, a área principal mostra o estado vazio até escolher uma tela.
-    this.activateLastTabOf(application);
+    // Com menu (ex.: WR): clicar no WR só mostra o menu. A aba que está na
+    // tela (ex.: Rodopar) continua com o foco até o usuário abrir outra tela.
+    // Vindo da Home (ou sem aba na tela), volta para a última aba do WR.
+    if (vinhaDaHome || !this.tabsService.activeTab()) {
+      this.activateLastTabOf(application);
+    }
 
     this.loadMenus(application);
   }
