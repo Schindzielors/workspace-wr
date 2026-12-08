@@ -39,6 +39,10 @@
         Abas de sistemas sem a lib (integrada = false, ex.: Rodopar/TSplus)
         ficam sem nome: o TSplus usa o window.name para passar o login.
       -->
+      <!--
+        allow: libera tela cheia (botão de fullscreen das telas do Portal WR) e
+        copiar/colar pela área de transferência dentro das telas.
+      -->
       <iframe
         [attr.name]="tab.integrada === false ? null : 'dtp-workspace'"
         class="workspace-frame"
@@ -48,6 +52,8 @@
           tabsService.reloadVersion(tab.id)
         )"
         [title]="tab.title"
+        allow="fullscreen; clipboard-read; clipboard-write"
+        allowfullscreen
         (load)="onFrameLoad(tab.id, $event)">
       </iframe>
 
